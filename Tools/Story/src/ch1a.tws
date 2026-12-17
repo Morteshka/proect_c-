@@ -1,0 +1,452 @@
+# Глава 1 «Потеря», часть 1 (сессия 117): прогулка, обучение, рынок, отец вернулся, ужин, блокнот, проводы, нападение
+mission ch1a "Глава 1. Потеря"
+side KL
+seed 1
+start black
+rules economy=off waves=off ai=off trains=off gas=off morale=off fog=on dialogue_camera=on supplies=0
+
+speaker ivan "Иван" KL officer voice=irina pitch=-2 look=ivan
+speaker roma "Рома" KL officer voice=irina pitch=-4 look=roma
+speaker rmom "Мама Ромы" KL officer voice=irina pitch=1 look=rmom
+speaker mom "Мама" KL officer voice=irina pitch=0 look=mom
+speaker dad "Отец" KL soldier voice=dmitri pitch=-1 look=dad
+speaker trader "Торговка" KL officer voice=irina pitch=2 look=woman_c
+speaker smith "Сапожник" KL officer voice=ruslan pitch=-2 look=man_c
+
+# h — дома с крышами, r — комната (стены в разрезе), . — улица, + — дверь; m прилавок, t стол с лавками, s табурет,
+# c стул, b кровать, k очаг, p полки, u коврик, e сундук, a шкаф, w колодец, n скамья, z мешки, d грибной ящик,
+# v поленница, l фонарь, j фонарный столб, x ящики, o бочка, f кормушка, g грибы; буквы — места
+map:
+  ######################################################
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh##
+  #..A....l.....P.......l.............l...o.x.......hh##
+  #.B.........n...............z...............j.....hh##
+  #hhh.L.hhhhhhhhh..hhhhhhhhhhhhhhh...hhhhhhhhhh.V.hhh##
+  #hhh...hhhhhhhhh..hhhhhhhhhhhhhhh.l.hhhhhhhhhh...hhh##
+  #hhh...hhhhhhhhho.hhhhhhhhhhhhhhh...hhhhhhhhhh.j.hhh##
+  #hhh.l.hhhhhhhhh..hhhhhhhhhhhhhhh...hhhhhhhhhh...hhh##
+  #hhh...hhhhhhhhh.zhhhhhhhhhhhhhhh...hhhhhhhhhh...hhh##
+  #hhh...hhhhhhhhh..hhhhhhhhhhhhhhh...hhhhhhhhhh...hhh##
+  #hhh...hhhhhhj...z..o...................x.jhhh..zhhh##
+  #hhhj..hhhhhh..m...m...m...N..m...m...m....hhh...hhh##
+  #hhh...hhhhhh..............................hhh...hhh##
+  #hhh..........x..........n.M.....d...............hhh##
+  #hhh.............o...g.....w.............z.......hhh##
+  #hhh...hhhhhh................n.............hhh...hhh##
+  #hhh...hhhhhh..m...m...m..Cm...m...m...m...hhhl..hhh##
+  #hhh...hhhhhhjn............G.............djhhh...hhh##
+  #hhh..lhhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhh...hhh##
+  #hhh...hhhhhhhhhhhhhh.l.hhhhhhhhhhhhhhhhhhhhhh..ohhh##
+  #hhh.v.hhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhh...hhh##
+  #hhh...hhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhh...hhh##
+  #....O...l...............S..j.W........D.l.......hhh##
+  #..o..........x......H...........d..F.......o....hhh##
+  #hhh...hhhhhhhhhhhhhh+hhhhhhhhhhhhhhh+hhhhhhhh.U.hhh##
+  #hhhhhhhhhhhhhhhhhrprrrkbhhhhhhhhhhhhIrrvkpbph...hhh##
+  #hhhhhhhhhhhhhhhhhbrrRrrrhhhhhhhhhhhhrrrrrrrbh...hhh##
+  #hhhhhhhhhhhhhhhhhrrtrrrrhhhhhhhhhhhhrrtrrKreh.j.hhh##
+  #hhhhhhhhhhhhhhhhhlrrrruehhhhhhhhhhhhluTrrrrrh...hhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhcQrrrYabh..xhhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh!hh...hhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh....f..x.hhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhho........hhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh........Z..z..hhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhh.......J.v...hhhhhhhhhhh##
+  ############################.E........################
+  ############################z.v..o....################
+  ######################################################
+  ######################################################
+
+units:
+  player civilian @A tag=ivan name=Иван look=ivan scale=0.8 immortal
+  player civilian @B tag=roma name=Рома look=roma noselect immortal
+  player civilian x7 @P tag=crowd1 noselect wander radius=7 look=man_a|woman_c|man_b|girl|man_d|woman_d|kid_c
+  player civilian x9 @M tag=crowd2 noselect wander radius=6 look=woman_d|man_c|woman_c|man_a|kid_c|man_b|girl|woman_c|man_d
+  player civilian x5 @W tag=crowd3 noselect wander radius=7 look=man_b|woman_c|man_a|kid_c|woman_d
+  player civilian x2 @N tag=sitters noselect look=man_d|woman_d
+  player civilian @N+1,1 tag=trader noselect look=woman_c name=Торговка
+  player civilian x7 @M+0,1 tag=sellers noselect look=man_b|woman_d|man_a|woman_c|man_d|woman_d|man_b
+  player civilian @N+-2,1 tag=smith noselect look=man_c name=Сапожник
+  player civilian @R tag=rmom noselect look=rmom name=Мама Ромы
+  player civilian @K tag=mom noselect look=mom scale=1 name=Мама
+
+on start:
+  journal_reset
+  lore @A+4,0 "Доска ламповщика" "С зарубки до зарубки — одна смена. С пустым фонарём на верхний ход не пускать. Семьи ночной смены получают вторую мерку масла бесплатно.\nКто забрал лампу номер семь, верните хотя бы стекло. Новых из литейной не будет до весны." model=notice page=0
+  lore @N+-3,1 "Объявление на рынке" "Грибы взвешиваем без корзины. По четвергам принимаем в уплату печные кирпичи и целые ремни.\nКлюч от колодца у Марфы. Воду разрешено брать в долг. Прошлогодний долг за воду вычеркнут." model=notice page=1
+  lore @I+1,1 "Мамина записка" "Ване. Хлеб под полотенцем, соль на верхней полке. Пока отца нет, засов проверяй сам.\nЕсли услышишь за стеной стук, сперва послушай. У сапожника молоток стучит часто, а у соседей всегда три раза." model=letter page=2
+  hud none
+  peace
+  cinema on
+  camera @A yaw=180
+  sit tag=sitters @M+-2,0 anim=Civ_SitTalk
+  face tag=trader @N
+  face tag=smith @N
+  tend tag=sellers
+  anim tag=mom Civ_Look
+  fade in 3 "Глава 1" "Потеря"
+  wait 3.5
+  face tag=roma to=ivan
+  hint "Чтобы пропустить текущую реплику, щёлкните по её тексту." 10
+  say roma "Ваня, догоняй! Кто последний до рынка — тот тухлый гриб!" mood=shout
+  wait lines
+  order tag=roma run @N
+  cinema off
+  objective o1 "Догнать Рому — он побежал на рынок"
+  point tag=ivan "Это Иван"
+  hint "Щёлкните левой кнопкой по Ивану — так вы его выберете" 60
+
+on selected tag=ivan:
+  hud selection bars
+  point @N+-1,1 "Рынок"
+  hint "ПКМ по дороге к рынку — идти. Двойной щелчок — бежать. WASD — двигать камеру, Q/E — поворачивать." 60
+
+on running tag=ivan:
+  hint "Рынок за поворотом. Ведите камеру клавишами WASD, поворачивайте Q/E. Колесо меняет приближение." 15
+
+on all (area @N+-1,1 175 tag=ivan) (area @N 175 tag=roma):
+  point off
+  complete o1
+  cinema on
+  order tag=ivan stop
+  order tag=roma stop
+  face tag=roma to=trader
+  face tag=ivan to=trader
+  face tag=trader to=ivan
+  say trader "Мальчишки, не носитесь у прилавков! Яйца побьёте!" mood=urgent frame=ivan,roma
+  say ivan "Простите, тётя Марфа! Мы аккуратно!" mood=urgent frame=trader,roma
+  wait lines
+  face tag=roma to=ivan
+  face tag=ivan to=roma
+  say roma "В кого попадут — тот проиграл! Держи!" mood=shout frame=ivan
+  wait lines
+  camera @M+0,1 zoom=2400 yaw=0
+  cinema off
+  select tag=ivan
+  stones tag=roma at=ivan
+  flag game
+  objective o2 "Спрятаться за прилавком"
+  point @G dy=-0.32 "За прилавок!"
+  hint "Рома кидается камешками! Отведите Ивана за прилавок — правой кнопкой по земле прямо за ним" 30
+
+on all (flag game) (area @G 95 tag=ivan dy=-0.32) (cover tag=ivan from=roma):
+  point off
+  complete o2
+  order tag=ivan stop
+  camera @G zoom=1450 yaw=0
+  anim tag=ivan Civ_CrouchIdle
+  say ivan "Мимо! Не попадёшь!" mood=shout
+  stones tag=roma off
+  wait lines
+  camera @M+0,1 zoom=2400 yaw=0
+  anim tag=ivan none
+  stonetarget tag=roma
+  objective o3 "Попасть в Рому камешком"
+  point tag=roma "Правой кнопкой — бросить"
+  hint "Иван выделен — щёлкните правой кнопкой по Роме, и Иван кинет камень" 30
+
+on hit tag=roma:
+  hint "" 0
+  point off
+  stones tag=roma off
+  stonetarget tag=roma off
+  complete o3
+  say roma "Ай!" mood=shout dur=1.5
+  flag hitdone
+  objective o4 "Подойти к Роме — узнать, как он"
+  point tag=roma
+
+on all (flag hitdone) (near tag=ivan to=roma dist=240):
+  point off
+  complete o4
+  cinema on
+  order tag=ivan stop
+  order tag=roma stop
+  face tag=ivan to=roma
+  face tag=roma to=ivan
+  say ivan "Ром, ты как? Сильно я тебя?" mood=calm
+  say roma "Да это царапина! Чтобы стать солдатом — это пустяк." mood=calm
+  say ivan "Солдатом… Говорят, в полк с четырнадцати берут." mood=calm
+  say roma "Вот подрасту — и сразу в строй. Будем гулей бить!" mood=urgent
+  wait lines
+  face tag=smith to=roma
+  face tag=roma to=smith
+  face tag=ivan to=smith
+  say smith "Рано вам ещё в строй, вояки. Ноги сперва отрастите." mood=calm frame=ivan,roma
+  say roma "Отрастим, дядя Кузьма! Ещё как отрастим!" mood=urgent frame=smith,ivan
+  say smith "Ну-ну. Отрастят они… Бегите уж." mood=calm frame=ivan,roma
+  wait lines
+  face tag=roma to=ivan
+  face tag=ivan to=roma
+  say roma "Ладно, пошли домой, а то родители распереживаются." mood=calm
+  wait lines
+  order tag=ivan run @H+-1,0
+  order tag=roma run @H+1,0
+  wait 2.5
+  fade out 1.2
+  wait 1.4
+  # Вся троица остаётся на улице перед дверью, на одной стороне стены.
+  teleport tag=ivan @H dx=-0.38 dy=-0.33 face=@R
+  teleport tag=roma @H dx=0.38 dy=-0.33 face=@R
+  teleport tag=rmom @H dx=-0.17 dy=0.42
+  face tag=ivan to=rmom
+  face tag=roma to=rmom
+  face tag=rmom to=roma
+  camera @H
+  fade in 1.2
+  wait 1
+  anim tag=rmom Civ_Scold
+  say rmom "Рома! Опять по рынку носился? Весь в пыли! А ну марш домой!" mood=rage frame=ivan,roma,rmom
+  wait lines
+  face tag=rmom to=ivan
+  anim tag=rmom Civ_Point once
+  say rmom "А ты, Ваня, беги к маме — она уж вся извелась." mood=calm frame=ivan,roma,rmom
+  wait lines
+  order tag=roma move @R
+  wait 0.45
+  order tag=rmom move @R+1,0
+  wait 1
+  spawn player civilian @D tag=dad name=Отец look=dad noselect immortal
+  teleport tag=dad @D
+  teleport tag=mom @F+1,-1
+  face tag=dad to=mom
+  face tag=mom to=dad
+  anim tag=mom Civ_Talk
+  anim tag=dad Civ_Talk
+  cinema off
+  select tag=ivan
+  objective o5 "Идти домой"
+  point @F "Дом"
+  flag homego
+
+on all (flag homego) (area @F 520 tag=ivan):
+  point off
+  complete o5
+  cinema on
+  camera @F yaw=0
+  face tag=ivan to=dad
+  say ivan "Папа!!" mood=shout dur=1.6
+  order tag=ivan run @F+2,-1
+  wait 1.6
+  face tag=mom to=ivan
+  anim tag=mom Civ_Scold
+  say mom "Иван! Ты где пропада…" mood=rage dur=2.2
+  wait lines
+  anim tag=mom Civ_Look
+  face tag=dad to=ivan
+  face tag=ivan to=dad
+  anim tag=dad Civ_Cheer once
+  say dad "Ну привет, Иван! Почему не на посту? Одну маму оставил — она вся извелась." mood=calm
+  say ivan "А я покинул позиции… для разведки обстановки!" mood=calm
+  say dad "Ну, ты ослушался приказа. Поэтому — садись за стол и ешь суп. А ещё… вот тебе мой подарок." mood=calm
+  wait lines
+  # Отец ждёт сына на месте. Иван сам проходит последние шаги до его руки.
+  camera @D zoom=730 yaw=-58
+  order tag=dad stop
+  anim tag=dad Civ_Look
+  traverse tag=ivan @D dx=-0.36 face=@D anim=Civ_Walk dur=0.85
+  face tag=ivan to=dad
+  face tag=dad to=ivan
+  hold tag=dad book
+  anim tag=dad Civ_Give once blend=0.15
+  wait 0.2
+  anim tag=ivan Civ_Take once
+  wait 1.35
+  hold tag=dad off
+  hold tag=ivan book
+  wait 1.2
+  anim tag=ivan Civ_HoldBook
+  journal_unlock
+  say ivan "Ура! Блокнот! Спасибо, папа!" mood=shout
+  say dad "Будешь записывать всё, что случилось за день. Как настоящий разведчик." mood=calm
+  wait lines
+  cinema off
+  select tag=ivan
+  flag totable
+  objective o6 "Зайти домой, к столу"
+  point @T+-1,0 "За стол"
+  hint "Блокнот теперь у Ивана — кнопка справа вверху или клавиша J" 8
+  anim tag=mom none
+  anim tag=dad none
+  order tag=mom move @I+1,0
+  order tag=dad move @F+2,0
+
+on all (flag totable) (area @I+1,0 85 tag=mom):
+  order tag=dad move @I+1,0
+  traverse tag=mom @I+1,1 anim=Civ_Walk dur=1.10
+  traverse tag=mom @K+0,-1 anim=Civ_Walk dur=4.0
+  traverse tag=mom @K anim=Civ_Walk dur=1.05
+  traverse tag=mom @T+1,-2 anim=Civ_Walk dur=2.7
+  traverse tag=mom @T+0,-2 dx=-0.165 dy=0.32 anim=Civ_Walk dur=1.55
+  step_to_seat tag=mom @T+0,-1 seat=3
+  sit tag=mom @T+0,-1 seat=3 anim=Civ_SitTalk blend=0.42
+  flag family_inside
+
+on all (flag totable) (area @I+1,0 95 tag=dad):
+  traverse tag=dad @I+1,1 anim=Civ_Walk dur=1.1
+  traverse tag=dad @I+3,1 anim=Civ_Walk dur=2.0
+  traverse tag=dad @T+1,0 anim=Civ_Walk dur=2.0
+  traverse tag=dad @T+1,-1 dy=-0.32 anim=Civ_Walk dur=1.55
+  traverse tag=dad @T+0,-2 dx=0.165 dy=0.36 anim=Civ_Walk dur=1.22
+  step_to_seat tag=dad @T+0,-1 seat=2
+  sit tag=dad @T+0,-1 seat=2 anim=Civ_SitEat blend=0.42
+  flag father_inside
+
+on all (flag family_inside) (flag father_inside) (area @T+-1,0 65 tag=ivan):
+  point off
+  complete o6
+  cinema on
+  camera @T+0,-1 zoom=730 yaw=40
+  hold tag=ivan off
+  order tag=ivan stop
+  traverse tag=ivan @T dx=0.165 dy=-0.36 anim=Civ_Walk dur=1.55
+  step_to_seat tag=ivan @T+0,-1 seat=0
+  sit tag=ivan @T+0,-1 seat=0 anim=Civ_SitDown blend=0.12
+  wait 1.09
+  anim tag=ivan Civ_SitEat blend=0.28
+  wait 1.5
+  say mom "Я так понимаю, ты ненадолго?" mood=calm
+  say dad "Конечно. На фронте рук не хватает, а эти святоши непонятно как давят. Ещё и гулей развелось в последнее время." mood=calm
+  say ivan "Папа, ты опять уйдёшь?" mood=weak
+  say dad "Ну конечно. Мне дали час с вами встретиться — и опять надо идти. Вот такая ноша солдата." mood=calm
+  say dad "Ну ничего. Ещё два месяца — и можно на пенсию. Уже лет шесть с половиной служу, скоро и отдохнуть можно будет." mood=calm
+  say ivan "Мы будем ждать. С мамой." mood=calm
+  wait lines
+  anim tag=ivan Civ_SitPray
+  anim tag=dad Civ_SitPray
+  anim tag=mom Civ_SitPray
+  wait 1.2
+  say dad "Спасибо королю за эту пищу." mood=calm
+  say mom "Спасибо королю за эту пищу." mood=calm
+  say ivan "Спасибо королю…" mood=calm
+  wait lines
+  wait 1
+  anim tag=dad Civ_SitTalk
+  anim tag=mom Civ_SitEat
+  camera @Q+0,-1 zoom=1380 yaw=35
+  stand tag=ivan walk=on
+  traverse tag=ivan @Q anim=Civ_Walk dur=2.0
+  camera @Q+-1,0 zoom=680 yaw=145
+  traverse tag=ivan @Q+-1,0 dx=-0.115 anim=Civ_Walk dur=1.38
+  traverse tag=ivan @Q+-1,0 dx=-0.115 face=@Q anim=Civ_ChairTurn dur=1.00 sync=on
+  anim tag=ivan Civ_SitDown once blend=0.001
+  traverse tag=ivan @Q+-1,0 dx=-0.275 face=@Q anim=Civ_SitDown dur=1.35 sync=on
+  sit tag=ivan @Q+-1,0 anim=Civ_SitWrite blend=0.10
+  hold tag=ivan book
+  wait 0.65
+  journal ch1_day "Сегодня" "Сегодня с Ромкой бегали на рынок. Играли в камешки — я попал ему прямо в лоб, а он сказал: царапина, солдату пустяк. Все наши хотят в солдаты, и Ромка, и я.\nВечером вернулся папа! Подарил мне этот блокнот — теперь буду записывать всё, что случилось за день.\nЕли суп из грибов и корней, и даже картошка была.\nПапа сказал: ещё два месяца — и на пенсию. Мы с мамой будем ждать." sketch=T_Sketch_SoupAtHome
+  journal_write ch1_day
+
+on journal_closed:
+  anim tag=ivan Civ_SitRead
+  say mom "Иван, пойдём проводим отца." mood=calm
+  say ivan "Иду, мам!" mood=calm
+  wait lines
+  hold tag=ivan off
+  stand tag=ivan walk=on
+  stand tag=dad
+  stand tag=mom
+  cinema off
+  select tag=ivan
+  objective o7 "Проводить отца"
+  point @F "Проводить"
+  flag seeoff
+
+on all (flag seeoff) (area @F 150 tag=ivan):
+  point off
+  complete o7
+  cinema on
+  fade out 0.35
+  wait 0.45
+  camera @F
+  # Отец стоит восточнее семьи и уходит на восток по той же стороне улицы.
+  teleport tag=ivan @F face=@F+2,0
+  teleport tag=mom @F+-1,0 face=@F+2,0
+  teleport tag=dad @F+2,0 face=@F
+  fade in 0.45
+  wait 0.5
+  say dad "Ну, вояка, остаёшься за старшего. Береги маму." mood=calm
+  say ivan "Есть беречь маму!" mood=urgent
+  say mom "Возвращайся живым. Слышишь?" mood=grief
+  say dad "Куда я денусь. Два месяца — и я дома насовсем." mood=calm
+  wait lines
+  anim tag=dad Civ_Wave once
+  wait 1.2
+  anim tag=dad none
+  order tag=dad move @U+0,-1
+  face tag=ivan @U+0,-1
+  face tag=mom @U+0,-1
+  anim tag=ivan Civ_Wave once
+  anim tag=mom Civ_Wave once
+  flag dad_leaving
+
+on all (flag dad_leaving) (area @U+0,-1 145 tag=dad):
+  fade out 1.5
+  wait 1.6
+  kill tag=dad
+  teleport tag=mom @K face=@T
+  anim tag=mom Civ_Look
+  sit tag=ivan @T+0,-1 seat=0 anim=Civ_SitRead
+  camera @T
+  peace off
+  fade in 1.5 "Через несколько минут"
+  wait 2
+  sfx S_DistantMineFall 0.65 at=@F+8,0
+  wait 2.35
+  say ivan "Мам… что это?" mood=fear
+  say mom "Не знаю, сынок… Сиди тихо. Может, в шахте обвал." mood=fear
+  anim tag=mom Civ_Fear
+  wait lines
+  sfx S_Pistol 0.4
+  wait 0.8
+  spawn player civilian @D tag=dad name=Отец look=dad noselect immortal
+  order tag=dad run @I
+  flag dad_returning
+
+on all (flag dad_returning) (area @I 155 tag=dad):
+  sfx S_LidThud 0.8
+  stand tag=ivan
+  face tag=ivan to=dad
+  face tag=mom to=dad
+  say dad "Надо убираться из цитадели! Сейчас же!" mood=shout
+  say mom "Что случилось?!" mood=fear
+  say dad "На нас напал Декрет королевы… но они какие-то странные. Дёрганые." mood=urgent
+  say dad "Уводи Ивана! Быстро!" mood=shout
+  wait lines
+  order tag=mom run @Y
+  order tag=ivan move @Y+0,-1
+  flag heading_to_wardrobe
+
+on all (flag heading_to_wardrobe) (area @Y 135 tag=mom) (area @Y+0,-1 130 tag=ivan):
+  camera @Y+1,0 zoom=990 yaw=77 pitch=-49
+  traverse tag=mom @Y+2,0 dx=-0.40 dy=-0.10 anim=Civ_Walk dur=1.38
+  traverse tag=mom @Y+2,0 dx=-0.40 dy=0.32 end_yaw=180 anim=Civ_Walk dur=0.70
+  traverse tag=mom @Y+2,0 dx=-0.48 dy=0.32 anim=Civ_WardrobeBrace dur=0.80 sync=on
+  slide_wardrobe @Y+1,0 tag=mom dx=-0.76 dur=2.2
+  sfx S_WardrobeDrag 0.62 at=@Y+1,0
+  traverse tag=mom @Y+1,0 dx=-0.24 dy=0.32 anim=Civ_WardrobePush dur=2.2 sync=on
+  anim tag=mom none
+  face tag=mom to=ivan
+  face tag=ivan to=mom
+  say mom "Иван, беги и не оглядывайся. А я помогу отцу. Мы тебя найдём, и всё будет хорошо. Только беги." mood=grief take=3 frame=ivan
+  say ivan "Нет, мам! Я вернусь… с солдатами!" mood=shout frame=mom
+  wait lines
+  order tag=mom run @I
+  camera @Y+1,0 zoom=910 yaw=77 pitch=-49
+  traverse tag=ivan @Y+1,0 dy=0.26 end_yaw=90 anim=Civ_Walk dur=1.9
+  camera @Y+1,1 zoom=835 yaw=83 pitch=-58
+  traverse tag=ivan @Y+1,0 dy=0.26 face=@Y+1,2 yaw=80 anim=Civ_CrackTurnIn dur=0.8 sync=on
+  sfx S_CrackCloth 0.46 at=@Y+1,1
+  traverse tag=ivan @Y+1,2 dy=-0.34 face=@Y+1,3 yaw=80 anim=Civ_Squeeze dur=4.8 sync=on
+  camera @Y+1,2 zoom=900 yaw=83 pitch=-53
+  traverse tag=ivan @Y+1,2 dy=-0.34 face=@Z anim=Civ_CrackTurnOut dur=0.8 sync=on
+  traverse tag=ivan @Y+1,2 dy=0.22 face=@Z anim=Civ_Walk dur=0.85
+  anim tag=ivan none
+  order tag=ivan move @Z
+  camera @Z zoom=980 yaw=83 pitch=-53
+  wait 1.45
+  fade out 0.7
+  wait 0.85
+  next ch1b

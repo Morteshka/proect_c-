@@ -1,0 +1,74 @@
+[
+ {
+  "id": "V_ch3a_01",
+  "speaker": "mother",
+  "text": "Соня! Домой, я тебя жду!",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch3a_02",
+  "speaker": "mother",
+  "text": "Уже фонари зажгли. Ты где пропадала?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch3a_03",
+  "speaker": "sofia",
+  "text": "На соседней улице. Хотела познакомиться с девочками. Завтра они опять придут?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 3
+ },
+ {
+  "id": "V_ch3a_04",
+  "speaker": "mother",
+  "text": "А к нам почему не пришла? Почему ты нас бросила?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch3a_05",
+  "speaker": "sofia",
+  "text": "Что? Мам, я же здесь.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 3
+ },
+ {
+  "id": "V_ch3a_06",
+  "speaker": "mother",
+  "text": "Ты здесь. А мы умерли, Соня.",
+  "mood": "weak",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch3a_07",
+  "speaker": "sofia",
+  "text": "Мама, о чём ты говоришь?",
+  "mood": "fear",
+  "voice": "irina",
+  "pitch": 3
+ },
+ {
+  "id": "V_ch3a_08",
+  "speaker": "mother",
+  "text": "Дай мне руку, маленькая.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch3a_09",
+  "speaker": "sofia",
+  "text": "Мама!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": 3
+ }
+]

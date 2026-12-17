@@ -1,0 +1,1 @@
+Сессия 99: выстрелы — The Free Firearm Sound Library (CC0, freefirearmsoundlibrary.com): Mosin Nagant, Arisaka, M1917, Tikka, Mossberg, Model 12, Nova, 1911, Ruger Single Six, Marlin 336. Обработка (нарезка, эхо штольни, дальние версии) — make_battle.py. Остальное — синтез.

@@ -1,0 +1,4 @@
+Session 65 sounds (S_CasingTink*, S_ShellDrop*, S_ClipDrop, S_ShieldTap, S_Reload_Revolver, S_CheckRevolver, S_Reload_Shotgun2,
+S_LidCreak, S_LidThud, S_Rummage, S_Pocket) are built from recordings of
+"100 CC0 metal and wood SFX" by rubberduck, OpenGameArt.org (https://opengameart.org/node/85875), license CC0.
+Story voices (V_*): Piper TTS (ru_RU voices dmitri/denis/ruslan/irina, rhasspy/piper-voices).

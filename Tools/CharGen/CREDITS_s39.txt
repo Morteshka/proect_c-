@@ -1,0 +1,5 @@
+Звуки перезарядки (сессия 39) собраны из свободных записей с OpenGameArt.org:
+- "equipment clicks iii" — LFA, CC0 (затвор болтовой винтовки, щелчки механики)
+- "gun reload sound effects" (clipload1/2, singlebullet1) — Brian MacIntosh (автор просит по желанию указать имя)
+- "Shotgun Reload Sound effects" (ShotgunSounds) — OpenGameArt, автор разрешает без указания авторства
+- "The Free Firearm Sound Library" — Still North Media (Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney), CC0 (скачана, используется как запас)

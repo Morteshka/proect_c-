@@ -1,0 +1,13 @@
+* -text
+*.uasset binary
+*.umap binary
+*.glb binary
+*.blend binary
+*.wav binary
+*.ogg binary
+*.png binary
+*.bmp binary
+*.jpg binary
+*.ttf binary
+*.npz binary
+*.zip binary

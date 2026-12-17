@@ -1,0 +1,979 @@
+{
+ "id": "_qa_specialist_range",
+ "title": "Глава 2. Братья по оружию",
+ "side": "KL",
+ "seed": 2,
+ "rules": {
+  "economy": false,
+  "waves": false,
+  "ai": false,
+  "trains": false,
+  "gas": false,
+  "morale": false,
+  "fog": true,
+  "dialogue_camera": true,
+  "supplies": 0
+ },
+ "briefing": "",
+ "speakers": {
+  "off": {
+   "name": "Офицер",
+   "faction": "KL",
+   "class": "officer",
+   "voice": "ruslan",
+   "pitch": -1,
+   "look": "officer"
+  },
+  "ivan": {
+   "name": "Иван",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "denis",
+   "pitch": 0,
+   "look": "ivan19"
+  },
+  "vitya": {
+   "name": "Витя",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "denis",
+   "pitch": 2,
+   "look": "rec_b"
+  },
+  "rec": {
+   "name": "Новобранец",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "dmitri",
+   "pitch": 1,
+   "look": "rec_a"
+  }
+ },
+ "places": {},
+ "units": [
+  {
+   "faction": "player",
+   "class": "soldier",
+   "count": 1,
+   "at": "G+0,1",
+   "tag": "ivan",
+   "name": "Иван"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "count": 1,
+   "at": "J+-2,0",
+   "tag": "off",
+   "name": "Офицер",
+   "noselect": true
+  }
+ ],
+ "triggers": [
+  {
+   "name": "QA begin from the first firing lane",
+   "once": true,
+   "when": {
+    "type": "start"
+   },
+   "do": [
+    {
+     "a": "hud",
+     "parts": "selection commands bars bayonet"
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "camera",
+     "place": "G",
+     "zoom": 1750,
+     "yaw": -65
+    },
+    {
+     "a": "spawn",
+     "faction": "enemy",
+     "class": "soldier",
+     "noselect": true,
+     "immortal": true,
+     "name": "Учебная мишень",
+     "practice": "rifle",
+     "count": 2,
+     "at": "cell:23,4",
+     "tag": "range_dummy"
+    },
+    {
+     "a": "face",
+     "tag": "range_dummy",
+     "face": "cell:23,7"
+    },
+    {
+     "a": "objective",
+     "id": "cover",
+     "text": "Занять укрытие за мешками"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:23,7",
+     "text": "За мешки",
+     "dy": -0.32
+    },
+    {
+     "a": "hint",
+     "text": "Встаньте у отметки так, чтобы мешки оказались между Иваном и мишенями",
+     "dur": 20
+    },
+    {
+     "a": "flag",
+     "name": "cover_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "QA first cover protects Ivan from the range target",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "cover_order"
+     },
+     {
+      "type": "area",
+      "place": "cell:23,7",
+      "radius": 100,
+      "tag": "ivan",
+      "dy": -0.32
+     },
+     {
+      "type": "cover",
+      "tag": "ivan",
+      "from": "range_dummy"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "capture",
+     "name": "first_cover",
+     "look_at": "G"
+    },
+    {
+     "a": "wait",
+     "t": 0.25
+    },
+    {
+     "a": "slay",
+     "tag": "range_dummy"
+    },
+    {
+     "a": "teleport",
+     "tag": "ivan",
+     "place": "J+-3,0"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "engineer",
+     "immortal": true,
+     "name": "Федя",
+     "count": 1,
+     "at": "cell:22,21",
+     "tag": "engineer"
+    },
+    {
+     "a": "camera",
+     "place": "cell:23,20",
+     "zoom": 2000,
+     "yaw": -70
+    },
+    {
+     "a": "objective",
+     "id": "engineering",
+     "text": "Открыть проход инженером"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "engineer",
+     "text": "Инженер Федя"
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Теперь принимаешь отделение, Иван. Синий гребень на шлеме — знак тактика. В бою твои приказы выполняю даже я. В казарме за порядок отвечаю я, а если потеряем командира, принимаю отряд.",
+     "voice": "V_ch2a_07"
+    },
+    {
+     "a": "attire",
+     "tag": "ivan",
+     "style": "commander"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Федя умеет убирать рыхлую породу. Выведи его к учебному забою.",
+     "voice": "V_ch2a_08"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:23,20",
+     "zoom": 1750,
+     "yaw": -70
+    },
+    {
+     "a": "hint",
+     "text": "Щёлкните по инженеру Феде левой кнопкой.",
+     "dur": 60
+    },
+    {
+     "a": "flag",
+     "name": "engineering_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L304 all (flag engineering_order) (selected tag=engineer)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "engineering_order"
+     },
+     {
+      "type": "selected",
+      "tag": "engineer"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:24,21",
+     "text": "Рыхлый грунт",
+     "dy": -1
+    },
+    {
+     "a": "hint",
+     "text": "Щёлкните правой кнопкой по рыхлой породе под стрелкой. Инженер подойдёт и прокопает клетку.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "digging_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L309 all (flag digging_order) (excavated @J+1,0)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "digging_order"
+     },
+     {
+      "type": "excavated",
+      "place": "cell:24,20"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "engineering"
+    },
+    {
+     "a": "engineering_stock",
+     "tag": "engineer"
+    },
+    {
+     "a": "flag",
+     "name": "engineer_store",
+     "value": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:26,20",
+     "zoom": 1850,
+     "yaw": -75
+    },
+    {
+     "a": "objective",
+     "id": "blastwork",
+     "text": "Расчистить плотную породу динамитом"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:26,20",
+     "text": "Место закладки"
+    },
+    {
+     "a": "hint",
+     "text": "Выберите Федю и динамит на панели способностей. Щёлкните ЛКМ по отметке возле породы. После установки Федя отойдёт сам.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "engineer_blast",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L319 all (flag engineer_store) (needs_engineering_stock tag=engineer)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "engineer_store"
+     },
+     {
+      "type": "needs_engineering_stock",
+      "tag": "engineer"
+     }
+    ]
+   },
+   "once": false,
+   "do": [
+    {
+     "a": "engineering_stock",
+     "tag": "engineer"
+    }
+   ]
+  },
+  {
+   "name": "L322 all (flag engineer_blast) (excavated @J+4,0)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "engineer_blast"
+     },
+     {
+      "type": "excavated",
+      "place": "cell:27,20"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "blastwork"
+    },
+    {
+     "a": "camera",
+     "place": "cell:26,22",
+     "zoom": 1950,
+     "yaw": -75
+    },
+    {
+     "a": "objective",
+     "id": "bags",
+     "text": "Построить укрытие из мешков на рубеже"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:25,22",
+     "text": "Позиция для мешков"
+    },
+    {
+     "a": "hint",
+     "text": "У инженера выберите мешки на панели команд. Колесо мыши поворачивает укрытие. ЛКМ у стрелки — начать постройку.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "engineer_bags",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L330 all (flag engineer_bags) (built_bags @J+2,2)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "engineer_bags"
+     },
+     {
+      "type": "built_bags",
+      "place": "cell:25,22"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "bags"
+    },
+    {
+     "a": "objective",
+     "id": "gun",
+     "text": "Развернуть станковый пулемёт у второй отметки"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:28,22",
+     "text": "Пулемётная позиция"
+    },
+    {
+     "a": "hint",
+     "text": "Выберите станковый пулемёт на панели способностей Феди. ЛКМ у второй отметки. Дождитесь, пока инженер соберёт станок.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "engineer_gun",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L337 all (flag engineer_gun) (built_mg @J+5,2)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "engineer_gun"
+     },
+     {
+      "type": "built_mg",
+      "place": "cell:28,22"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "capture",
+     "name": "finished_engineering",
+     "look_at": "J+5,2"
+    },
+    {
+     "a": "wait",
+     "t": 0.3
+    },
+    {
+     "a": "complete",
+     "id": "gun"
+    },
+    {
+     "a": "flag",
+     "name": "engineer_store",
+     "value": false
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Проход есть. Теперь выбирай медика. Раненого доверь ему.",
+     "voice": "V_ch2a_09"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "soldier",
+     "noselect": true,
+     "name": "Учебный раненый",
+     "count": 1,
+     "at": "cell:30,20",
+     "tag": "casualty"
+    },
+    {
+     "a": "down",
+     "tag": "casualty",
+     "protected": true
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "medic",
+     "name": "Учебный медик",
+     "count": 1,
+     "at": "cell:35,21",
+     "tag": "instructor_medic"
+    },
+    {
+     "a": "medic_auto",
+     "tag": "instructor_medic",
+     "on": false
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:32,20",
+     "zoom": 2050,
+     "yaw": -75
+    },
+    {
+     "a": "objective",
+     "id": "aid",
+     "text": "Подвести медика к раненому"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "instructor_medic",
+     "text": "Выбрать медика"
+    },
+    {
+     "a": "hint",
+     "text": "Выберите медика левой кнопкой, затем прикажите ему подойти к раненому",
+     "dur": 22
+    },
+    {
+     "a": "flag",
+     "name": "aid_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L352 all (flag aid_order) (selected tag=instructor_medic)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "aid_order"
+     },
+     {
+      "type": "selected",
+      "tag": "instructor_medic"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": true,
+     "tag": "casualty",
+     "text": "Раненый"
+    },
+    {
+     "a": "hint",
+     "text": "ПКМ рядом с раненым. Когда медик окажется рядом, он сам начнёт перевязку.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "medic_selected",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L357 all (flag medic_selected) (near tag=instructor_medic to=casualty dist=230)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "medic_selected"
+     },
+     {
+      "type": "near",
+      "tag": "instructor_medic",
+      "to": "casualty",
+      "dist": 230
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "instructor_medic",
+     "type": "stop"
+    },
+    {
+     "a": "medic_auto",
+     "tag": "instructor_medic",
+     "on": true
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "casualty",
+     "text": "Перевязка"
+    },
+    {
+     "a": "flag",
+     "name": "aid_arrived",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L363 all (flag aid_arrived) (active tag=casualty)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "aid_arrived"
+     },
+     {
+      "type": "active",
+      "tag": "casualty"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "aid"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "shield",
+     "name": "Клим",
+     "count": 1,
+     "at": "cell:30,18",
+     "tag": "shield"
+    },
+    {
+     "a": "objective",
+     "id": "brace",
+     "text": "Упереть щит на отмеченной позиции"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "shield",
+     "text": "Щитовик Клим"
+    },
+    {
+     "a": "camera",
+     "place": "cell:30,19",
+     "zoom": 2050,
+     "yaw": -65
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Клим держит проход. Поставь его на рубеж и вели упереть щит.",
+     "voice": "V_ch2a_10"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "hint",
+     "text": "Выберите щитовика Клима левой кнопкой.",
+     "dur": 60
+    },
+    {
+     "a": "flag",
+     "name": "brace_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L375 all (flag brace_order) (selected tag=shield)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "brace_order"
+     },
+     {
+      "type": "selected",
+      "tag": "shield"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:32,19",
+     "text": "Рубеж щитовика"
+    },
+    {
+     "a": "hint",
+     "text": "ПКМ по отметке. На месте нажмите «Упереть щит» на панели действий.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "shield_selected",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L380 all (flag shield_selected) (area @Y+3,6 165 tag=shield) (braced tag=shield)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "shield_selected"
+     },
+     {
+      "type": "area",
+      "place": "cell:32,19",
+      "radius": 165,
+      "tag": "shield"
+     },
+     {
+      "type": "braced",
+      "tag": "shield"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "brace"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "officer",
+     "name": "Поручик",
+     "count": 1,
+     "at": "cell:31,20",
+     "tag": "lieutenant"
+    },
+    {
+     "a": "objective",
+     "id": "signal",
+     "text": "Осветить дальний рубеж ракетой офицера"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "lieutenant",
+     "text": "Поручик"
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Поручик прибыл. Задай ему цель для осветительной ракеты. Посмотри, как далеко теперь видно.",
+     "voice": "V_ch2a_11"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:29,19",
+     "zoom": 2350,
+     "yaw": -75
+    },
+    {
+     "a": "hint",
+     "text": "Щёлкните по поручику левой кнопкой.",
+     "dur": 60
+    },
+    {
+     "a": "flag",
+     "name": "flare_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L391 all (flag flare_order) (selected tag=lieutenant)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "flare_order"
+     },
+     {
+      "type": "selected",
+      "tag": "lieutenant"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:26,18",
+     "text": "Сигнальный рубеж"
+    },
+    {
+     "a": "hint",
+     "text": "На панели действий нажмите осветительную ракету, затем левой кнопкой укажите отметку.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "flare_selected",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L396 all (flag flare_selected) (noflag flare_done) (no_flares tag=lieutenant)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "flare_selected"
+     },
+     {
+      "type": "noflag",
+      "flag": "flare_done"
+     },
+     {
+      "type": "no_flares",
+      "tag": "lieutenant"
+     }
+    ]
+   },
+   "once": false,
+   "do": [
+    {
+     "a": "flares",
+     "tag": "lieutenant",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "L399 all (flag flare_selected) (flare_lit @R+-4,-2)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "flare_selected"
+     },
+     {
+      "type": "flare_lit",
+      "place": "cell:26,18"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "flag",
+     "name": "flare_done",
+     "value": true
+    },
+    {
+     "a": "complete",
+     "id": "signal"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "hint",
+     "text": "",
+     "dur": 0
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:30,11",
+     "zoom": 1700,
+     "yaw": -70
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 1.1
+    },
+    {
+     "a": "wait",
+     "t": 1.2
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Остальные кандидаты, снова к забою. Каждый проведёт отделение по тому же маршруту. Иван, до отбоя свободен.",
+     "voice": "V_ch2a_12"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "next",
+     "mission": "ch2b"
+    }
+   ]
+  }
+ ],
+ "map": [
+  "########################################",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh#",
+  "#hrbrrbrrbrrbrrbrrhhhhhhhhhhhhhhhhhhhhh#",
+  "#hrrerrrnIererrrerh..vP...............h#",
+  "#hlrrrrrrrrprrrLrr+.D.................h#",
+  "#hrCruBrtrrrrrorrrh...6...6...6.......h#",
+  "#hrrrrrrrrrrrErrrlh...G...............h#",
+  "#hrbrrbrrbrrbrrbrrh...................h#",
+  "#hhhhhhhhhhhhhhhhhh.........X.........h#",
+  "#hhhhhhhhhhhhhhhhhh...............x...h#",
+  "#hhhhhhhhhhhhhhhhhhj.................jh#",
+  "#hhhhhhhhhhhhhhhhhh...................h#",
+  "#hhhhhhhhhhhhhhhhhh...S...e.Y.....x...h#",
+  "#hhhhhhhhhhhhhhhhhh............eee.e..h#",
+  "#hhhhhhhhhhhhhhhhhh............M......h#",
+  "#hhhhhhhhhhhhhhhhhh...............x...h#",
+  "#hhhhhhhhhhhhhhhhhh.....n.............h#",
+  "#hhhhhhhhhhhhhhhhhh...................h#",
+  "#hhhhhhhhhhhhhhhhhh.......**..........h#",
+  "#hhhhhhhhhhhhhhhhhh...J=..**.R........h#",
+  "#hhhhhhhhhhhhhhhhhh.o.............Z.z.h#",
+  "#hhhhhhhhhhhhhhhhhh.........j.........h#",
+  "#hhhhhhhhhhhhhhhhhh...................h#",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh#",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh#",
+  "########################################"
+ ]
+}

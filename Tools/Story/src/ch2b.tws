@@ -1,0 +1,116 @@
+# Из столовой через казарму можно пройти в караульный тамбур у учебного двора.
+mission ch2b "Глава 2. Перед отбоем"
+side KL
+seed 2
+start black
+rules economy=off waves=off ai=off trains=off gas=off morale=off fog=on dialogue_camera=off supplies=0
+
+speaker ivan "Иван" KL soldier voice=denis pitch=0 look=ivan19
+speaker vitya "Витя" KL soldier voice=denis pitch=2 look=rec_b
+speaker rec "Федя" KL engineer voice=dmitri pitch=1 look=rec_a
+
+map:
+  ######################
+  #hhhhhhhhhhhhhhhhh####
+  #hkpr2lprha[e[l[phhhh#
+  #hrrrrrrrhrrrBrr?h..v#
+  #hrtrtrrD+rrurrrr+..l#
+  #hrrrTrrrh[[e[e[2ho.z#
+  #hornrzrlhhhhhhhhhhhh#
+  #hhhhhhhhhhhhhhhhh####
+  ######################
+
+units:
+  player soldier @T tag=ivan name=Иван look=ivan19 civ immortal
+  player soldier @T+1,-2 tag=vitya name=Витя look=rec_b civ passive noselect
+  player engineer @T+-1,-2 tag=rec name=Федя look=rec_a civ passive noselect
+  player soldier @T+-2,0 tag=diners look=rec_c civ passive noselect
+  player soldier @T+-2,-2 tag=tablemate look=rec_a civ passive noselect
+  player civilian @T+-3,-2 tag=server name=Дежурная look=woman_d passive noselect
+  player soldier @B+2,1 tag=reader name=Новобранец look=rec_b civ passive noselect
+
+on start:
+  lore @D+0,-2 "Листок над выходом из столовой" "День короля. На ужин выдано крысиное мясо по одной порции на человека. Порции тех, кто у платформы, подписаны и оставлены у очага.\nЛожки с клеймом из общего зала не уносить. Две опять нашли в уборной." model=notice id=cell:14,8 page=8
+  lore @B+5,1 "График у казарменной двери" "Первый гудок — встать, второй — быть у платформы. Родные провожают до первой решётки. Письма оставить у дежурного.\nНа полях карандашом: Вить, если я просплю, ткни сапогом в койку. Федя." model=notice id=cell:29,7 page=9
+  hud none
+  cinema on
+  sit tag=ivan @T+0,-1 seat=0 anim=Civ_SitEat
+  sit tag=tablemate @T+-2,-1 seat=2 anim=Civ_SitTalk
+  sit tag=reader @B+2,2 anim=Civ_SitRead
+  hold tag=reader book
+  wait 0.39
+  sit tag=diners @T+-2,-1 seat=0 anim=Civ_SitEat
+  wait 0.47
+  sit tag=vitya @T+0,-1 seat=2 anim=Civ_SitEat
+  wait 0.52
+  sit tag=rec @T+0,-1 seat=3 anim=Civ_SitEat
+  face tag=server @T+-3,-3
+  anim tag=server Civ_Take once
+  camera @T+0,-1 zoom=1080 yaw=83 pitch=-54
+  fade in 1.3 "Общая столовая" "Вечер после учений"
+  wait 1.4
+  capture evening_mess_table look_at=@T+0,-1
+  anim tag=vitya Civ_SitTalk
+  say vitya "Слышали? К платформе состав подали. На Март пойдём."
+  say rec "Через бронестену Марии Первой? Я видел, какие там ворота."
+  say ivan "Говорят, наша смена идёт на прорыв первой. Значит, состав для нас."
+  wait lines
+  order tag=server move @T+0,-2
+  anim tag=vitya Civ_SitEat
+  anim tag=rec Civ_SitTalk
+  say rec "Вань, а когда гули на вашу цитадель напали, охрана где была?"
+  say ivan "Не знаю. Помню только, что мама шкаф толкала, а в стенах уже трещало."
+  say vitya "В карауле шепчутся, будто Декрет им дорогу открыл. Грёбаные святоши."
+  say ivan "Кто сам видел, тот пусть и скажет. Я тогда пацаном был."
+  wait lines
+  anim tag=rec Civ_SitEat
+  anim tag=ivan Civ_SitEat
+  wait 1.1
+  anim tag=ivan Civ_SitTalk
+  say ivan "Всё, доел. Пойду на отбой. Оставишь мне утром место у окна, Вить?"
+  say vitya "На бронепоезде-то? Ладно, машинист. Доброй ночи."
+  say rec "До подъёма, Вань."
+  wait lines
+  stand tag=ivan walk=on
+  anim tag=vitya Civ_SitEat
+  cinema off
+  select tag=ivan
+  hud selection bars
+  camera @D zoom=1560 yaw=-76 pitch=-62
+  objective bed "Вернуться в казарму и записать день в блокнот"
+  point @B dy=-0.25 "Койка Ивана"
+  hint "За дверью столовой поверните налево. Койка Ивана стоит между сундуком и лампой." 14
+  flag bedtime
+
+on area @T+0,-2 95 tag=server:
+  face tag=server @T+0,-3
+  anim tag=server Civ_Take once
+
+on all (flag bedtime) (area @D+1,0 140 tag=ivan):
+  capture evening_barracks_door look_at=@D+1,0
+
+on all (flag bedtime) (area @B 95 tag=ivan dy=-0.25):
+  complete bed
+  point off
+  hint "" 0
+  cinema on
+  order tag=ivan stop
+  camera @B+0,-1 zoom=810 yaw=-76 pitch=-45
+  step_to_seat tag=ivan @B+0,-1
+  sit tag=ivan @B+0,-1 anim=Civ_SitDown blend=0.12
+  wait 0.55
+  capture evening_bed_sitting look_at=@B+0,-1
+  wait 0.55
+  anim tag=ivan Civ_SitWrite
+  hold tag=ivan book
+  wait 1.15
+  capture evening_diary_writing look_at=@B+0,-1
+  wait 0.85
+  journal_unlock quiet
+  journal ch2_evening "Перед первым боем" "Сегодня мне дали четырёх бойцов. Федя взялся за породу, медик поднял раненого, Клим прикрыл проход. Когда поручик спросил, куда дать свет, я сперва оглянулся на инструктора. А решать уже мне.\nХочу попасть на прорыв к Марту. Завтра впервые поеду на бронепоезде. Папа рассказывал, как дрожит ложка в стакане, когда состав начинает тянуть в гору. В детстве я прикладывал ухо к рельсу и пытался это услышать. Вот бы утром рассказать ему самому."
+  journal_write ch2_evening
+  hold tag=ivan off
+  anim tag=ivan Civ_SitRead
+  fade out 1.6
+  wait 1.7
+  next ch3a

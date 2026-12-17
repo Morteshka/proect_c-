@@ -1,0 +1,1904 @@
+{
+ "id": "ch3b",
+ "title": "Церковь Розы II",
+ "side": "QD",
+ "seed": 32,
+ "rules": {
+  "economy": false,
+  "waves": false,
+  "ai": false,
+  "trains": false,
+  "gas": false,
+  "morale": false,
+  "fog": true,
+  "dialogue_camera": true,
+  "supplies": 0
+ },
+ "briefing": "",
+ "speakers": {
+  "sofia": {
+   "name": "Софья",
+   "faction": "QD",
+   "class": "medic",
+   "voice": "irina",
+   "pitch": 1,
+   "look": "woman_c"
+  },
+  "mirana": {
+   "name": "Мирана",
+   "faction": "QD",
+   "class": "medic",
+   "voice": "irina",
+   "pitch": -1,
+   "look": "woman_d"
+  },
+  "abbess": {
+   "name": "Старшая сестра",
+   "faction": "QD",
+   "class": "officer",
+   "voice": "irina",
+   "pitch": -4,
+   "look": "rmom"
+  },
+  "sister": {
+   "name": "Сестра Агата",
+   "faction": "QD",
+   "class": "medic",
+   "voice": "irina",
+   "pitch": 3,
+   "look": "mom"
+  },
+  "guard": {
+   "name": "Конвойный",
+   "faction": "QD",
+   "class": "soldier",
+   "voice": "dmitri",
+   "pitch": -2
+  },
+  "captive": {
+   "name": "Человек за дверью",
+   "faction": "QD",
+   "class": "soldier",
+   "voice": "denis",
+   "pitch": -2
+  }
+ },
+ "places": {},
+ "units": [
+  {
+   "faction": "player",
+   "class": "medic",
+   "civ": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Софья",
+   "look": "woman_c",
+   "count": 1,
+   "at": "cell:4,3",
+   "tag": "sofia"
+  },
+  {
+   "faction": "player",
+   "class": "medic",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Мирана",
+   "look": "woman_d",
+   "count": 1,
+   "at": "cell:4,4",
+   "tag": "mirana"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Старшая сестра",
+   "look": "rmom",
+   "count": 1,
+   "at": "cell:16,7",
+   "tag": "abbess"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "noselect": true,
+   "passive": true,
+   "name": "Конвойный",
+   "count": 1,
+   "at": "cell:19,7",
+   "tag": "guard"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Пленный",
+   "look": "man_c",
+   "count": 1,
+   "at": "cell:18,7",
+   "tag": "captive"
+  },
+  {
+   "faction": "player",
+   "class": "medic",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Агата",
+   "look": "mom",
+   "count": 1,
+   "at": "cell:16,4",
+   "tag": "sister"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Послушница",
+   "look": "woman_c",
+   "count": 1,
+   "at": "cell:7,3",
+   "tag": "sleeper"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Дежурная",
+   "look": "woman_d",
+   "count": 1,
+   "at": "cell:9,4",
+   "tag": "watch"
+  }
+ ],
+ "triggers": [
+  {
+   "name": "L44 start",
+   "when": {
+    "type": "start"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "lighting",
+     "night": true
+    },
+    {
+     "a": "curtain",
+     "place": "cell:18,13",
+     "open": false
+    },
+    {
+     "a": "hud",
+     "parts": "none"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:4,3",
+     "zoom": 900,
+     "yaw": 60,
+     "pitch": -64
+    },
+    {
+     "a": "sit",
+     "tag": "sofia",
+     "place": "cell:3,3",
+     "anim": "Civ_Sleep"
+    },
+    {
+     "a": "teleport",
+     "tag": "mirana",
+     "place": "cell:3,3",
+     "dx": 0.48,
+     "dy": 0.35,
+     "to": "sofia"
+    },
+    {
+     "a": "attire",
+     "tag": "mirana",
+     "style": "sister"
+    },
+    {
+     "a": "attire",
+     "tag": "abbess",
+     "style": "sister"
+    },
+    {
+     "a": "attire",
+     "tag": "sister",
+     "style": "sister"
+    },
+    {
+     "a": "sit",
+     "tag": "sleeper",
+     "place": "cell:7,3",
+     "anim": "Civ_Sleep"
+    },
+    {
+     "a": "attire",
+     "tag": "watch",
+     "style": "sister"
+    },
+    {
+     "a": "face",
+     "tag": "watch",
+     "to": "sleeper"
+    },
+    {
+     "a": "lore",
+     "place": "cell:7,7",
+     "title": "Журнал дежурств",
+     "text": "Мирана зачеркнула ночную смену Сони и вписала своё имя. На полях другой рукой: «Я всё равно просыпаюсь. В следующий раз разбуди меня».",
+     "model": "ledger",
+     "page": 13,
+     "id": "cell:13,7"
+    },
+    {
+     "a": "lore",
+     "place": "cell:7,10",
+     "title": "Опись нижних палат",
+     "text": "Утром сестра Агата приняла со склада шесть шерстяных одеял. К вечеру все шесть вернулись со старой печатью. Из расходной книги вырван лист.",
+     "model": "ledger",
+     "page": 14,
+     "id": "cell:27,14"
+    },
+    {
+     "a": "lore",
+     "place": "cell:13,9",
+     "title": "Корешок перевода № 17",
+     "text": "Графы «жалобы» и «лечение» пусты. В графе «кому сдал» стоит подпись конвойного. Такой же неровный росчерк Софья видела в книге похоронных расходов.",
+     "model": "tickets",
+     "page": 15,
+     "id": "cell:21,10"
+    },
+    {
+     "a": "lore",
+     "place": "cell:4,5",
+     "title": "Записка на полке Мираны",
+     "text": "Соня, если опять приснится дом, смотри сначала на половицы. У нас одна с трещиной возле койки. Потом найди мою лампу. Я всегда оставлю её зажжённой.",
+     "model": "letter",
+     "page": 16,
+     "id": "cell:6,4"
+    },
+    {
+     "a": "lore",
+     "place": "cell:13,4",
+     "title": "Доска общей кухни",
+     "text": "Белую ткань выдаёт гардеробная. Столовая сначала кормит ночную смену, затем тех, кто пришёл с улицы. Декрет прислал соль и запретил вносить гостей в расходную книгу.",
+     "model": "slate",
+     "page": 17,
+     "id": "cell:19,4"
+    },
+    {
+     "a": "lore",
+     "place": "cell:3,10",
+     "title": "Старая клятва на стене",
+     "text": "«Прими раненого по имени, даже если имя назвал враг». Под строчкой виден свежий след от снятой таблички. Крепления остались в камне.",
+     "model": "slate",
+     "page": 18,
+     "id": "cell:16,11"
+    },
+    {
+     "a": "lore",
+     "place": "cell:12,12",
+     "title": "Письмо из Марта",
+     "text": "«Прачечная возвращает мундиры по биркам. У одной связки бирок фамилии срезаны. Если спросят, я записала имена на обороте телеграммы». Конверт вернулся в церковь до рассвета.",
+     "model": "letter",
+     "page": 19,
+     "id": "cell:20,15"
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 0.9,
+     "title": "Церковь Розы II",
+     "sub": "Настоящее время"
+    },
+    {
+     "a": "wait",
+     "t": 0.95
+    },
+    {
+     "a": "face",
+     "tag": "mirana",
+     "to": "sofia"
+    },
+    {
+     "a": "say",
+     "speaker": "mirana",
+     "text": "Соня! Это я, Мирана. Сядь. Вот пол, вот твоя койка. Подыши со мной.",
+     "voice": "V_ch3b_01"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "flag",
+     "name": "sofia_wake",
+     "value": true
+    },
+    {
+     "a": "sfx",
+     "name": "S_BedWakeCloth",
+     "volume": 0.62,
+     "place": "cell:3,3"
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:3,3",
+     "anim": "Civ_Wake",
+     "dur": 1.8,
+     "dy": 0.12,
+     "slide": false,
+     "dx": -0.105,
+     "yaw": 6.2,
+     "sync": true,
+     "face": "cell:4,3"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "Civ_Sit",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Я до сих пор чувствую её руку.",
+     "voice": "V_ch3b_02"
+    },
+    {
+     "a": "say",
+     "speaker": "mirana",
+     "text": "Опять тот сон? Тебя взяли сюда пятнадцать лет назад, а ты всё зовёшь маму.",
+     "voice": "V_ch3b_03"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Спасибо, что разбудила. Я сейчас воды попью.",
+     "voice": "V_ch3b_04"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "mirana",
+     "type": "move",
+     "place": "cell:7,7"
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:3,3",
+     "anim": "Civ_BedRise",
+     "dur": 1.54,
+     "dy": 0.12,
+     "slide": false,
+     "dx": 0.035,
+     "yaw": 6.2,
+     "sync": true,
+     "face": "cell:4,3"
+    },
+    {
+     "a": "stand",
+     "tag": "sofia",
+     "walk": true
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:5,3",
+     "anim": "Civ_Walk",
+     "dur": 1.55,
+     "dy": 0.12,
+     "slide": false,
+     "dx": -0.18,
+     "face": "cell:5,3"
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "face": "cell:5,3"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "Civ_Take",
+     "loop": false,
+     "blend": 0.15
+    },
+    {
+     "a": "wait",
+     "t": 0.75
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 0.28
+    },
+    {
+     "a": "wait",
+     "t": 0.32
+    },
+    {
+     "a": "attire",
+     "tag": "sofia",
+     "style": "sister"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 0.4
+    },
+    {
+     "a": "wait",
+     "t": 0.4
+    },
+    {
+     "a": "camera",
+     "place": "cell:6,4",
+     "zoom": 1720,
+     "yaw": 48,
+     "pitch": -70
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "hud",
+     "parts": "selection"
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "objective",
+     "id": "water",
+     "text": "Дойти до кувшина в трапезной"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:17,5",
+     "text": "Кувшин в трапезной",
+     "dy": -0.26
+    },
+    {
+     "a": "flag",
+     "name": "awake",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L99 flag sofia_wake",
+   "when": {
+    "type": "flag",
+    "flag": "sofia_wake"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 0.42
+    },
+    {
+     "a": "capture",
+     "name": "quarters_wake_turn"
+    },
+    {
+     "a": "wait",
+     "t": 0.55
+    },
+    {
+     "a": "capture",
+     "name": "quarters_wake_elbow"
+    },
+    {
+     "a": "wait",
+     "t": 0.7
+    },
+    {
+     "a": "capture",
+     "name": "quarters_wake_seated"
+    }
+   ]
+  },
+  {
+   "name": "L107 all (flag awake) (area @W+0,1 145 tag=sofia dx=-0.12 dy=-0.26)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "awake"
+     },
+     {
+      "type": "area",
+      "place": "cell:17,5",
+      "radius": 145,
+      "tag": "sofia",
+      "dy": -0.26
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "complete",
+     "id": "water"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "camera",
+     "place": "cell:17,5",
+     "zoom": 760,
+     "yaw": 158,
+     "pitch": -51
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:17,5",
+     "anim": "Civ_Walk",
+     "dur": 0.78,
+     "dy": 0.01,
+     "slide": false,
+     "dx": 0.035,
+     "end_yaw": 90,
+     "face": "cell:17,6"
+    },
+    {
+     "a": "flag",
+     "name": "water_reach",
+     "value": true
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:17,5",
+     "anim": "Civ_Take",
+     "dur": 2.6,
+     "dy": 0.01,
+     "slide": false,
+     "dx": 0.035,
+     "yaw": -2,
+     "sync": true,
+     "face": "cell:17,6"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "say",
+     "speaker": "captive",
+     "text": "Пожалуйста… я сам пойду. Отпустите руку.",
+     "voice": "V_ch3b_05"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "objective",
+     "id": "light",
+     "text": "Посмотреть в коридор из-за косяка трапезной"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:18,5",
+     "text": "Укрытие у двери трапезной",
+     "dy": -0.12
+    },
+    {
+     "a": "flag",
+     "name": "heard",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L125 flag water_reach",
+   "when": {
+    "type": "flag",
+    "flag": "water_reach"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 1.36
+    },
+    {
+     "a": "sfx",
+     "name": "S_TagClink_0",
+     "volume": 0.22,
+     "place": "cell:17,5"
+    },
+    {
+     "a": "capture",
+     "name": "quarters_water_stand",
+     "look_at": "W+0,1"
+    }
+   ]
+  },
+  {
+   "name": "L130 all (flag heard) (area @E 100 tag=sofia dy=-0.12)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "heard"
+     },
+     {
+      "type": "area",
+      "place": "cell:18,5",
+      "radius": 100,
+      "tag": "sofia",
+      "dy": -0.12
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "complete",
+     "id": "light"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:18,5",
+     "anim": "Civ_Walk",
+     "dur": 0.75,
+     "dy": -0.12,
+     "slide": false,
+     "dx": -0.49,
+     "face": "cell:19,7"
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "to": "guard"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "Civ_CrouchIdle",
+     "loop": true
+    },
+    {
+     "a": "noselect",
+     "tag": "guard",
+     "on": false
+    },
+    {
+     "a": "noselect",
+     "tag": "captive",
+     "on": false
+    },
+    {
+     "a": "face",
+     "tag": "guard",
+     "to": "captive"
+    },
+    {
+     "a": "face",
+     "tag": "captive",
+     "to": "abbess"
+    },
+    {
+     "a": "camera",
+     "place": "cell:17,6",
+     "zoom": 1970,
+     "yaw": 100
+    },
+    {
+     "a": "wait",
+     "t": 0.75
+    },
+    {
+     "a": "capture",
+     "name": "church_convoy_watch",
+     "look_at": "G"
+    },
+    {
+     "a": "say",
+     "speaker": "guard",
+     "text": "Они уже изголодались, сестра. Ночью слышно даже у ворот.",
+     "voice": "V_ch3b_06",
+     "frame": "captive,abbess"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "face",
+     "tag": "abbess",
+     "face": "cell:15,10"
+    },
+    {
+     "a": "anim",
+     "tag": "abbess",
+     "name": "Civ_Point",
+     "loop": false
+    },
+    {
+     "a": "say",
+     "speaker": "abbess",
+     "text": "Заприте нижнюю дверь. Скоро можно будет выпустить их на прогулку.",
+     "voice": "V_ch3b_07",
+     "frame": "guard,captive"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "captive",
+     "type": "move",
+     "place": "cell:15,10"
+    },
+    {
+     "a": "wait",
+     "t": 0.55
+    },
+    {
+     "a": "order",
+     "tag": "guard",
+     "type": "move",
+     "place": "cell:16,10"
+    },
+    {
+     "a": "wait",
+     "t": 1.2
+    },
+    {
+     "a": "say",
+     "speaker": "captive",
+     "text": "Помогите… Кто-нибудь!",
+     "voice": "V_ch3b_08",
+     "frame": "guard"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "capture",
+     "name": "church_convoy_pass",
+     "look_at": "S"
+    },
+    {
+     "a": "order",
+     "tag": "captive",
+     "type": "move",
+     "place": "cell:14,14"
+    },
+    {
+     "a": "order",
+     "tag": "guard",
+     "type": "move",
+     "place": "cell:15,14"
+    },
+    {
+     "a": "sfx",
+     "name": "S_TagClink_0",
+     "volume": 0.34,
+     "place": "cell:18,5"
+    },
+    {
+     "a": "wait",
+     "t": 0.42
+    },
+    {
+     "a": "face",
+     "tag": "abbess",
+     "to": "sofia"
+    },
+    {
+     "a": "say",
+     "speaker": "abbess",
+     "text": "Погоди. Кто поставил кружку на пол?",
+     "voice": "V_ch3b_09",
+     "frame": "sofia"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "noselect",
+     "tag": "guard",
+     "on": true
+    },
+    {
+     "a": "noselect",
+     "tag": "captive",
+     "on": true
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "objective",
+     "id": "shelter",
+     "text": "Скрыться в своей келье"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:5,5",
+     "text": "Келья"
+    },
+    {
+     "a": "flag",
+     "name": "noticed",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L174 all (flag noticed) (area @B 185 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "noticed"
+     },
+     {
+      "type": "area",
+      "place": "cell:5,5",
+      "radius": 185,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "shelter"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 1
+    },
+    {
+     "a": "wait",
+     "t": 1.2
+    },
+    {
+     "a": "kill",
+     "tag": "captive"
+    },
+    {
+     "a": "lighting",
+     "night": false
+    },
+    {
+     "a": "stand",
+     "tag": "sleeper",
+     "walk": true
+    },
+    {
+     "a": "attire",
+     "tag": "sleeper",
+     "style": "sister"
+    },
+    {
+     "a": "order",
+     "tag": "watch",
+     "type": "move",
+     "place": "cell:20,4"
+    },
+    {
+     "a": "order",
+     "tag": "sleeper",
+     "type": "move",
+     "place": "cell:4,9"
+    },
+    {
+     "a": "flag",
+     "name": "morning_duty",
+     "value": true
+    },
+    {
+     "a": "sit",
+     "tag": "sofia",
+     "place": "cell:15,4",
+     "anim": "Civ_SitTalk",
+     "seat": 0
+    },
+    {
+     "a": "sit",
+     "tag": "mirana",
+     "place": "cell:15,4",
+     "anim": "Civ_Sit",
+     "seat": 2
+    },
+    {
+     "a": "sit",
+     "tag": "sister",
+     "place": "cell:15,4",
+     "anim": "Civ_SitTalk",
+     "seat": 3
+    },
+    {
+     "a": "teleport",
+     "tag": "guard",
+     "place": "cell:16,14"
+    },
+    {
+     "a": "teleport",
+     "tag": "abbess",
+     "place": "cell:18,11"
+    },
+    {
+     "a": "camera",
+     "place": "cell:15,4",
+     "zoom": 1120,
+     "yaw": -53,
+     "pitch": -57
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 1.3,
+     "title": "Утро",
+     "sub": "Трапезная"
+    },
+    {
+     "a": "wait",
+     "t": 1.35
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Ночью старшая сестра вела человека вниз с конвоем. Он просил помочь.",
+     "voice": "V_ch3b_10",
+     "frame": "mirana,sister"
+    },
+    {
+     "a": "say",
+     "speaker": "sister",
+     "text": "С нижних палат каждый вечер слышно больных. Доешь, пока каша тёплая.",
+     "voice": "V_ch3b_11",
+     "frame": "sofia,mirana"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "А зачем больному конвой?",
+     "voice": "V_ch3b_12",
+     "frame": "mirana,sister"
+    },
+    {
+     "a": "say",
+     "speaker": "mirana",
+     "text": "У дверей я утром нашла твою кружку. Я тебе верю.",
+     "voice": "V_ch3b_13",
+     "frame": "sofia,sister"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "stand",
+     "tag": "sofia",
+     "walk": true
+    },
+    {
+     "a": "stand",
+     "tag": "sister",
+     "walk": true
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "objective",
+     "id": "linen",
+     "text": "Сверить выдачу одеял с дневной сменой"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:6,11",
+     "text": "Шкаф с одеялами",
+     "dy": -0.26
+    },
+    {
+     "a": "order",
+     "tag": "sister",
+     "type": "move",
+     "place": "cell:5,10"
+    },
+    {
+     "a": "flag",
+     "name": "after_breakfast",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L209 all (flag morning_duty) (area @W+3,0 92 tag=watch)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "morning_duty"
+     },
+     {
+      "type": "area",
+      "place": "cell:20,4",
+      "radius": 92,
+      "tag": "watch"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "face",
+     "tag": "watch",
+     "face": "cell:21,4"
+    },
+    {
+     "a": "anim",
+     "tag": "watch",
+     "name": "Civ_Take",
+     "loop": false
+    },
+    {
+     "a": "wait",
+     "t": 1.4
+    },
+    {
+     "a": "anim",
+     "tag": "watch",
+     "name": "none",
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "L215 all (flag morning_duty) (area @D+-1,0 92 tag=sleeper)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "morning_duty"
+     },
+     {
+      "type": "area",
+      "place": "cell:4,9",
+      "radius": 92,
+      "tag": "sleeper"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "face",
+     "tag": "sleeper",
+     "face": "cell:3,9"
+    },
+    {
+     "a": "anim",
+     "tag": "sleeper",
+     "name": "Civ_Take",
+     "loop": false
+    },
+    {
+     "a": "wait",
+     "t": 1.4
+    },
+    {
+     "a": "anim",
+     "tag": "sleeper",
+     "name": "none",
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "L221 all (flag after_breakfast) (area @D+1,2 140 tag=sofia dy=-0.26)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "after_breakfast"
+     },
+     {
+      "type": "area",
+      "place": "cell:6,11",
+      "radius": 140,
+      "tag": "sofia",
+      "dy": -0.26
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "linen"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:6,11",
+     "zoom": 850,
+     "yaw": 152,
+     "pitch": -53
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:6,11",
+     "anim": "Civ_Walk",
+     "dur": 0.78,
+     "dy": 0.01,
+     "slide": false,
+     "dx": -0.06,
+     "end_yaw": 90,
+     "face": "cell:6,12"
+    },
+    {
+     "a": "flag",
+     "name": "linen_reach",
+     "value": true
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:6,11",
+     "anim": "Civ_Take",
+     "dur": 2.6,
+     "dy": 0.01,
+     "slide": false,
+     "dx": -0.06,
+     "yaw": 3.5,
+     "sync": true,
+     "face": "cell:6,12"
+    },
+    {
+     "a": "hint",
+     "text": "Шесть одеял вернулись с нераспечатанной биркой. В палату их так и не выдали.",
+     "dur": 9
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "objective",
+     "id": "wardbook",
+     "text": "Проверить, записали ли ночного больного в нижнюю палату"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:13,10",
+     "text": "Полка с журналом дежурной"
+    },
+    {
+     "a": "flag",
+     "name": "checked_linen",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L238 flag linen_reach",
+   "when": {
+    "type": "flag",
+    "flag": "linen_reach"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 1.36
+    },
+    {
+     "a": "sfx",
+     "name": "S_BookFlip",
+     "volume": 0.34,
+     "place": "cell:6,11"
+    },
+    {
+     "a": "capture",
+     "name": "quarters_linen_press",
+     "look_at": "D+1,2"
+    }
+   ]
+  },
+  {
+   "name": "L243 all (flag checked_linen) (area @S+-2,0 130 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "checked_linen"
+     },
+     {
+      "type": "area",
+      "place": "cell:13,10",
+      "radius": 130,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "wardbook"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "face": "cell:13,9"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "Civ_Take",
+     "loop": false
+    },
+    {
+     "a": "wait",
+     "t": 0.85
+    },
+    {
+     "a": "hint",
+     "text": "В журнал вложен корешок перевода. Строка для назначения врача пустая.",
+     "dur": 8
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "objective",
+     "id": "return_cell",
+     "text": "Вернуться в келью до прихода старшей сестры"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:5,5",
+     "text": "Дорога обратно в келью"
+    },
+    {
+     "a": "flag",
+     "name": "checked_ward",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L258 all (flag checked_ward) (area @B 145 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "checked_ward"
+     },
+     {
+      "type": "area",
+      "place": "cell:5,5",
+      "radius": 145,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "return_cell"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 0.85
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "teleport",
+     "tag": "abbess",
+     "place": "cell:4,7",
+     "to": "sofia"
+    },
+    {
+     "a": "teleport",
+     "tag": "guard",
+     "place": "cell:5,7"
+    },
+    {
+     "a": "camera",
+     "place": "cell:5,5",
+     "zoom": 1000,
+     "yaw": -70
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 0.95,
+     "title": "Через час",
+     "sub": "Келья Софьи"
+    },
+    {
+     "a": "sfx",
+     "name": "S_AmbKnock0",
+     "volume": 0.42,
+     "place": "cell:4,6"
+    },
+    {
+     "a": "wait",
+     "t": 2.65
+    },
+    {
+     "a": "say",
+     "speaker": "abbess",
+     "text": "Сестра Софья, открой. Пройдём ко мне.",
+     "voice": "V_ch3b_14"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "abbess",
+     "type": "move",
+     "place": "cell:18,11"
+    },
+    {
+     "a": "order",
+     "tag": "guard",
+     "type": "move",
+     "place": "cell:19,11"
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "objective",
+     "id": "office",
+     "text": "Пройти со старшей сестрой в кабинет"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:16,12",
+     "text": "Кабинет"
+    },
+    {
+     "a": "flag",
+     "name": "summoned",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L281 all (flag summoned) (area @R 170 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "summoned"
+     },
+     {
+      "type": "area",
+      "place": "cell:16,12",
+      "radius": 170,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "office"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "approach",
+     "tag": "abbess",
+     "to": "sofia",
+     "dist": 245
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "to": "abbess"
+    },
+    {
+     "a": "say",
+     "speaker": "abbess",
+     "text": "Ты видела достаточно, чтобы замолчать, и слишком мало, чтобы понять.",
+     "voice": "V_ch3b_15"
+    },
+    {
+     "a": "say",
+     "speaker": "abbess",
+     "text": "Люди Отпуска короля идут на наши станции. Раньше я писала списки погибших. Теперь я попробую их остановить.",
+     "voice": "V_ch3b_16"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Кого вы там держите?",
+     "voice": "V_ch3b_17"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:18,12",
+     "anim": "Civ_Walk",
+     "dur": 1.95,
+     "dy": 0,
+     "slide": false
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "face",
+     "tag": "abbess",
+     "face": "cell:14,14"
+    },
+    {
+     "a": "anim",
+     "tag": "abbess",
+     "name": "Civ_Point",
+     "loop": false
+    },
+    {
+     "a": "camera",
+     "place": "cell:18,13",
+     "zoom": 790,
+     "yaw": 66,
+     "pitch": -33
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:18,13",
+     "anim": "Civ_Walk",
+     "dur": 1.4,
+     "dy": -0.23,
+     "slide": false,
+     "dx": 0.28,
+     "face": "cell:18,14"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "Civ_Take",
+     "loop": false,
+     "blend": 0.15
+    },
+    {
+     "a": "wait",
+     "t": 0.45
+    },
+    {
+     "a": "capture",
+     "name": "church_curtain_closed",
+     "look_at": "Q+4,-1"
+    },
+    {
+     "a": "wait",
+     "t": 0.18
+    },
+    {
+     "a": "curtain",
+     "place": "cell:18,13",
+     "open": true
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:15,16",
+     "tag": "pen"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:16,17",
+     "tag": "pen"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:17,16",
+     "tag": "pen"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:18,17",
+     "tag": "pen"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:19,16",
+     "tag": "pen"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:20,17",
+     "tag": "pen"
+    },
+    {
+     "a": "sfx",
+     "name": "S_TagClink_0",
+     "volume": 0.25,
+     "place": "cell:18,13"
+    },
+    {
+     "a": "wait",
+     "t": 1.2
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:18,14",
+     "anim": "Civ_Walk",
+     "dur": 1.75,
+     "dy": -0.39,
+     "slide": false
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "face": "cell:18,16"
+    },
+    {
+     "a": "order",
+     "tag": "abbess",
+     "type": "move",
+     "place": "cell:16,14"
+    },
+    {
+     "a": "camera",
+     "place": "cell:17,16",
+     "zoom": 2240,
+     "yaw": 82
+    },
+    {
+     "a": "sfx",
+     "name": "S_GGrowl2",
+     "volume": 0.62,
+     "place": "cell:14,14"
+    },
+    {
+     "a": "wait",
+     "t": 1.3
+    },
+    {
+     "a": "capture",
+     "name": "church_pen_open",
+     "look_at": "Q+3,2"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Гули… За стеной наших палат?",
+     "voice": "V_ch3b_18",
+     "frame": "pen"
+    },
+    {
+     "a": "say",
+     "speaker": "abbess",
+     "text": "Направим их к неверным. Пока они рвут друг друга, наши дети будут спать.",
+     "voice": "V_ch3b_19",
+     "frame": "sofia"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "А тот человек ночью? И он для вас неверный?",
+     "voice": "V_ch3b_20",
+     "frame": "abbess"
+    },
+    {
+     "a": "say",
+     "speaker": "abbess",
+     "text": "Утром идёт состав на Март. Возьмёшь сумку и поедешь с ним. Фронту нужны сёстры.",
+     "voice": "V_ch3b_21"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Прошу вас. Мы похоронили всех, кого вы отправляли туда до меня.",
+     "voice": "V_ch3b_22"
+    },
+    {
+     "a": "say",
+     "speaker": "abbess",
+     "text": "Проводите её.",
+     "voice": "V_ch3b_23"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "approach",
+     "tag": "guard",
+     "to": "sofia",
+     "dist": 120
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "to": "guard"
+    },
+    {
+     "a": "order",
+     "tag": "guard",
+     "type": "move",
+     "place": "cell:19,11"
+    },
+    {
+     "a": "wait",
+     "t": 0.55
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "move",
+     "place": "cell:18,11"
+    },
+    {
+     "a": "wait",
+     "t": 1.05
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 1.2
+    },
+    {
+     "a": "wait",
+     "t": 1.35
+    },
+    {
+     "a": "next",
+     "mission": "ch3c"
+    }
+   ]
+  }
+ ],
+ "fade_start": true,
+ "map": [
+  "#######################",
+  "#hhhhhhhhhhhhhhhhhhhhh#",
+  "#h[Aah[rr[hkprrnlphzph#",
+  "#hrMlhrurrhnrrtrWr+reh#",
+  "#hurBh[rrehrrTrr2Ehoph#",
+  "#hh+hhhh+hhhh+hhh+hhhh#",
+  "#hlrrrCrrr3rrrrHrrGrlh#",
+  "#hhh+hhhhhhh+hhhhhhhhh#",
+  "#hprDr?eh[lrrrp?h######",
+  "#herrrrn+rrrrrSrhhhhhh#",
+  "#hlru?rphhhh+hhhnOrpeh#",
+  "#hhhhhhhhhprrr+Rrrrnlh#",
+  "#########hhhhhhhh+hhhh#",
+  "###########hzQrrrrrzlh#",
+  "###########hhh4445444h#",
+  "#############hrrrrrrlh#",
+  "#############hrrrrrreh#",
+  "#############hhhhhhhhh#",
+  "#######################"
+ ]
+}

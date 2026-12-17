@@ -1,0 +1,1416 @@
+{
+  "id": "ch5a",
+  "title": "Глава 5. Место у окна — Вторая стена",
+  "side": "KL",
+  "opening_camera": {"a":"camera","place":"cell:12,4","zoom":2070,"pitch":-45,"yaw":-48,"cut":true},
+  "opening_ui": [
+    "T_UI_Btn", "T_UI_StudGem", "T_UI_StudRing", "T_UI_Vignette", "T_UI_Paper",
+    "T_UI_Tip", "T_UI_Well", "T_UI_SlotBG2",
+    "T_UI_Frame", "T_UI_FrameHover", "T_UI_FrameSel", "T_UI_BarFrame",
+    "Portraits/P_SK_KingsLeave_soldier", "I_Cls_soldier", "T_UI_RoundRifle",
+    "Portraits/P_SK_KingsLeave_officer", "I_Cls_officer",
+    "T_FX_Dust", "T_FX_Smoke", "T_FX_Glow", "T_FX_Flash", "T_UI_Seg", "I_MG",
+    "T_FX_Blood", "T_FX_GhoulBlood", "I_StSuppressed", "I_StCover", "I_StReload", "I_StInfect", "T_UI_Clip"
+  ],
+  "seed": 51,
+  "rules": {
+    "trains": false,
+    "waves": false,
+    "supplies": 100,
+    "dialogue_camera": false,
+    "gas": false,
+    "fog": true,
+    "morale": false,
+    "ai": false,
+    "economy": false
+  },
+  "briefing": "Несколькими часами раньше. На подходе к стене Марии Первой.",
+  "speakers": {
+    "ivan": {
+      "faction": "KL",
+      "name": "Иван",
+      "class": "soldier"
+    },
+    "vitya": {
+      "faction": "KL",
+      "name": "Витя",
+      "class": "soldier"
+    },
+    "roma": {
+      "faction": "KL",
+      "name": "Рома",
+      "class": "soldier"
+    },
+    "petrovich": {
+      "faction": "KL",
+      "name": "Петрович",
+      "class": "officer"
+    },
+    "fedya": {
+      "faction": "KL",
+      "name": "Федя",
+      "class": "engineer"
+    },
+    "second_engineer": {
+      "faction": "KL",
+      "name": "Сапёр",
+      "class": "engineer"
+    },
+    "radio": {
+      "faction": "KL",
+      "name": "Связист",
+      "class": "soldier"
+    },
+    "rifle": {
+      "faction": "KL",
+      "name": "Стрелок",
+      "class": "soldier"
+    },
+    "stretcher": {
+      "faction": "KL",
+      "name": "Носильщик",
+      "class": "medic"
+    },
+    "bearer": {
+      "faction": "KL",
+      "name": "Санитар",
+      "class": "soldier"
+    },
+    "wounded": {
+      "faction": "KL",
+      "name": "Раненый",
+      "class": "soldier"
+    },
+    "youth": {
+      "faction": "KL",
+      "name": "Новобранец",
+      "class": "soldier"
+    },
+    "duelist": {
+      "faction": "QD",
+      "name": "Боец Декрета",
+      "class": "soldier"
+    },
+    "workman": {
+      "faction": "KL",
+      "name": "Солдат",
+      "class": "soldier"
+    },
+    "driver": {
+      "faction": "KL",
+      "name": "Железнодорожник",
+      "class": "engineer"
+    }
+  },
+  "places": {"pump_cover":"cell:81,39"},
+  "map": [
+    "################################################################|########################",
+    "########.......#################################################.........|......#########",
+    "#####...............x...........x...........x...........x................|###############",
+    "#####...@.......................................................}>>>>>>>>|###############",
+    "#####....................................................................|###############",
+    "########.........l...........l...........l...........l............rrrrl#||##########.####",
+    "########.......#################################################|.......||#....#.....l.##",
+    "################################################################|.......l|###############",
+    "################################################################|..rr....|###############",
+    "################################################################||xrr...l|###############",
+    "################################################################||x......|###############",
+    "################################################################|q.......|###############",
+    "################################################################|......6||###############",
+    "################################################################|......6||###############",
+    "################################################################|.......x|###############",
+    "################################################################|z.rr....|###############",
+    "################################################################|..rr...l|###############",
+    "################################################################|.......l|###############",
+    "################################################################||x......|###############",
+    "################################################################||x......|###############",
+    "################################################################|......6||###############",
+    "################################################################|q.....6||###############",
+    "################################################################|........|###############",
+    "################################################################|........|###############",
+    "################################################################|..rrr..l|###############",
+    "################################################################|z.rrr..l|###############",
+    "################################################################|........|###############",
+    "################################################################||x......|###############",
+    "################################################################||x......|###############",
+    "################################################################|q.......|###############",
+    "################################################################|......6||###############",
+    "################################################################|......6||###############",
+    "################################################################|..rrr...|###############",
+    "################################################################|..rrr..l|###############",
+    "########.......#################################################|........##...o#..5....##",
+    "########.......#################################################|......z|..r....###....##",
+    "########.......#################################################|....q..;..............##",
+    "########.......#################################################|q......|...x...6......##",
+    "########...166.#################################################|.rrrrrr|#####......4..##",
+    "########.......#################################################|.rrrrrr|#####.........##",
+    "##################################################################xrorrr#####..........##",
+    "#############################################################################.....#2.:.##",
+    "#############################################################################.z.o.#....##",
+    "#########################################################################################",
+    "#########################################################################################"
+  ],
+  "units": [
+    {
+      "tag": "ivan",
+      "class": "soldier",
+      "name": "Иван",
+      "faction": "player",
+      "at": "cell:12,6",
+      "attire": "ivan_service_uniform",
+      "immortal": true
+    },
+    {
+      "tag": "vitya",
+      "class": "soldier",
+      "name": "Витя",
+      "faction": "player",
+      "at": "cell:14,6",
+      "immortal": true,
+      "passive": true,
+      "noselect": true
+    },
+    {
+      "tag": "roma",
+      "class": "soldier",
+      "name": "Рома",
+      "faction": "player",
+      "at": "cell:13,6",
+      "immortal": true,
+      "passive": true,
+      "noselect": true
+    },
+    {
+      "tag": "petrovich",
+      "class": "officer",
+      "name": "Петрович",
+      "faction": "player",
+      "at": "cell:15,6",
+      "immortal": true,
+      "passive": true,
+      "noselect": true
+    },
+    {
+      "tag": "fedya",
+      "class": "engineer",
+      "name": "Федя",
+      "faction": "player",
+      "at": "cell:70,38",
+      "immortal": true,
+      "passive": true,
+      "noselect": true
+    },
+    {
+      "tag": "second_engineer",
+      "class": "engineer",
+      "name": "Сапёр",
+      "faction": "player",
+      "at": "cell:71,39",
+      "noselect": true,
+      "passive": true
+    },
+    {
+      "tag": "radio",
+      "class": "soldier",
+      "name": "Связист",
+      "faction": "player",
+      "at": "cell:68,39",
+      "immortal": true,
+      "passive": true,
+      "noselect": true
+    },
+    {
+      "tag": "rifle",
+      "class": "soldier",
+      "name": "Стрелок",
+      "faction": "player",
+      "at": "cell:69,39",
+      "immortal": true,
+      "passive": true,
+      "noselect": true
+    },
+    {
+      "tag": "stretcher",
+      "class": "medic",
+      "name": "Носильщик",
+      "faction": "player",
+      "at": "cell:68,37",
+      "noselect": true,
+      "passive": true
+    },
+    {
+      "tag": "bearer",
+      "class": "soldier",
+      "name": "Санитар",
+      "faction": "player",
+      "at": "cell:67,37",
+      "noselect": true,
+      "passive": true
+    },
+    {
+      "tag": "wounded",
+      "class": "soldier",
+      "name": "Раненый",
+      "faction": "player",
+      "at": "cell:69,36",
+      "noselect": true,
+      "passive": true
+    },
+    {
+      "tag": "youth",
+      "class": "soldier",
+      "name": "Новобранец",
+      "faction": "player",
+      "at": "cell:70,37",
+      "noselect": true,
+      "passive": true
+    },
+    {"tag":"duelist","class":"soldier","name":"Боец Декрета","faction":"enemy","at":"cell:79,38","bayonet_only":true,"passive":true},
+    {"tag":"workman","class":"soldier","name":"Солдат","faction":"player","at":"cell:71,38","noselect":true,"passive":true}
+  ],
+  "triggers": [
+    {
+      "name": "5.1 Прорыв стены",
+      "when": {"type":"start"},
+      "once": true,
+      "do": [
+        {"a":"medic_auto","on":false,"tag":"stretcher"},
+        {"parts":"selection","a":"hud"},
+        {"on":true,"a":"peace"},
+        {"tag":"ivan","a":"select"},
+        {"a":"cinema","on":true},
+        {"a":"spawn","tag":"coach_letter","name":"Почтальон","at":"cell:13,6","class":"soldier","passive":true,"noselect":true},
+        {"a":"train_spot","berth":"cell:9,4","tag":"coach_letter","x":-350,"y":12,"yaw":16,"anim":"Rifle_IdleCheck","sit":false},
+        {"a":"spawn","tag":"coach_rest","name":"Связной","at":"cell:13,6","class":"soldier","passive":true,"noselect":true},
+        {"a":"train_spot","berth":"cell:9,4","tag":"coach_rest","x":-110,"y":70,"yaw":-90,"anim":"Civ_Sit","sit":true},
+        {"a":"spawn","tag":"coach_signal","name":"Стрелок эшелона","at":"cell:13,6","class":"soldier","passive":true,"noselect":true},
+        {"a":"train_spot","berth":"cell:9,4","tag":"coach_signal","x":110,"y":70,"yaw":-90,"anim":"Civ_SitTalk","sit":true},
+        {"a":"spawn","tag":"coach_reserve","name":"Запасной","at":"cell:13,6","class":"soldier","passive":true,"noselect":true},
+        {"a":"train_spot","berth":"cell:9,4","tag":"coach_reserve","x":300,"y":70,"yaw":-90,"anim":"Civ_SitPray","sit":true},
+        {"a":"train_spot","berth":"cell:9,4","tag":"ivan","x":-205,"y":70,"yaw":-90,"anim":"Civ_Sit","sit":true},
+        {"a":"train_spot","berth":"cell:9,4","tag":"roma","x":-205,"y":-70,"yaw":90,"anim":"Civ_SitTalk","sit":true},
+        {"a":"train_spot","berth":"cell:9,4","tag":"vitya","x":205,"y":-70,"yaw":90,"anim":"Civ_Sit","sit":true},
+        {"a":"train_spot","berth":"cell:9,4","tag":"petrovich","x":332,"y":-18,"yaw":150,"anim":"Pistol_Idle","sit":false},
+        {"a":"train_interior","berth":"cell:9,4"},
+        {"a":"camera","place":"cell:12,4","zoom":2070,"pitch":-45,"yaw":-48,"cut":true},
+        {"a":"objective","id":"s51","text":"Держаться в вагоне до прорыва стены"},
+        {"a":"sfx","name":"S_TrainChug","place":"cell:11,4","volume":0.23},
+        {"a":"say","speaker":"vitya","text":"Вань. Я оставил."},
+        {"a":"say","speaker":"petrovich","text":"За мой ремень. Держись."},
+        {"a":"capture","name":"ch5a_gate_approach"},
+        {"a":"flag","name":"breach_run"},
+        {"a":"train_depart","berth":"cell:9,4","tag":"ivan","track_to":"cell:60,4"},
+        {"a":"flag","name":"breach_stopped"}
+      ]
+    },
+    {
+      "name": "Бронепоезд набирает скорость",
+      "when": {"type":"all","of":[{"type":"flag","flag":"breach_run"},{"type":"area","tag":"petrovich","place":"cell:28,4","radius":150}]},
+      "once": true,
+      "do": [
+        {"a":"capture","name":"ch5a_train_runup"}
+      ]
+    },
+    {
+      "name": "Удар на линии ворот",
+      "when": {"type":"all","of":[{"type":"flag","flag":"breach_run"},{"type":"area","tag":"petrovich","place":"cell:65,4","dy":-0.09,"radius":1000}]},
+      "once": true,
+      "do": [
+        {"a":"flag","name":"breach_impact"},
+        {"a":"camera","place":"cell:65,4","zoom":2180,"pitch":-41,"yaw":-48,"focus_height_cm":95,"cut":true},
+        {"a":"collapse","place":"cell:65,3"},
+        {"a":"capture","name":"ch5a_breach_contact"},
+        {"a":"wait","t":0.16},
+        {"a":"collapse","place":"cell:65,5"},
+        {"a":"wait","t":0.52},
+        {"a":"capture","name":"ch5a_breach_crossing"},
+        {"a":"train_interior","berth":"cell:9,4","inside":false},
+        {"a":"camera","place":"cell:69,4","zoom":2370,"pitch":-48,"yaw":-54,"focus_height_cm":90},
+        {"a":"wait","t":0.95},
+        {"a":"capture","name":"ch5a_derailment"},
+        {"a":"story_fire","place":"cell:65,6","dx":-0.22,"dy":-0.47,"width":105,"height":88,"dur":28,"fallen":true}
+      ]
+    },
+    {
+      "name": "Выход после удара и остановки",
+      "when": {"type":"all","of":[{"type":"flag","flag":"breach_impact"},{"type":"flag","flag":"breach_stopped"}]},
+      "once": true,
+      "do": [
+        {"a":"sfx","name":"S_DistantMineFall","place":"cell:74,4","volume":0.57},
+        {"a":"camera","place":"cell:70,4","zoom":2370,"pitch":-49,"yaw":-45,"focus_height_cm":90,"cut":true},
+        {"a":"capture","name":"ch5a_breach_stop"},
+        {"a":"wait","t":0.5},
+        {"a":"train_interior","berth":"cell:9,4","inside":true},
+        {"a":"wait_lines"},
+        {"a":"complete","id":"s51"},
+        {"a":"wait","t":0.65},
+        {"a":"camera","place":"cell:67,4","zoom":1640,"pitch":-50,"yaw":-83,"focus_height_cm":90,"cut":true},
+        {"a":"sfx","name":"S_CoughM1","place":"cell:66,4","volume":0.34},
+        {"a":"capture","name":"ch5a_breach_crew"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_letter","x":-300,"y":0,"yaw":0,"dur":0.51,"anim":"Rifle_Walk"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_letter","x":0,"y":0,"yaw":90,"dur":1.46,"anim":"Rifle_Walk"},
+        {"a":"flag","name":"aisle_coach_letter"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_rest","x":-110,"y":0,"yaw":0,"dur":0.51,"anim":"Rifle_Walk"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_rest","x":0,"y":0,"yaw":90,"dur":0.54,"anim":"Rifle_Walk"},
+        {"a":"flag","name":"aisle_coach_rest"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_signal","x":110,"y":0,"yaw":180,"dur":0.51,"anim":"Rifle_Walk"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_signal","x":0,"y":0,"yaw":90,"dur":0.54,"anim":"Rifle_Walk"},
+        {"a":"flag","name":"aisle_coach_signal"},
+        {"a":"camera","place":"cell:68,5","zoom":1850,"pitch":-46,"yaw":-81,"focus_height_cm":80},
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_reserve","x":300,"y":0,"yaw":180,"dur":0.51,"anim":"Rifle_Walk"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_reserve","x":0,"y":0,"yaw":90,"dur":1.46,"anim":"Rifle_Walk"},
+        {"a":"flag","name":"aisle_coach_reserve"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"petrovich","x":332,"y":0,"yaw":180,"dur":0.2,"anim":"Pistol_Walk"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"petrovich","x":0,"y":0,"yaw":90,"dur":1.62,"anim":"Pistol_Walk"},
+        {"a":"flag","name":"aisle_petrovich"},
+        {"a":"capture","name":"ch5a_egress_flow"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"roma","x":-205,"y":0,"yaw":0,"dur":0.51,"anim":"Rifle_Walk"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"roma","x":0,"y":0,"yaw":90,"dur":1,"anim":"Rifle_Walk"},
+        {"a":"flag","name":"aisle_roma"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"vitya","x":205,"y":0,"yaw":180,"dur":0.51,"anim":"Rifle_Walk"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"vitya","x":0,"y":0,"yaw":90,"dur":1,"anim":"Rifle_Walk"},
+        {"a":"flag","name":"aisle_vitya"},
+        {"a":"camera","place":"cell:67,6","zoom":1490,"pitch":-49,"yaw":-75,"focus_height_cm":90},
+        {"a":"train_walk","berth":"cell:9,4","tag":"ivan","x":-205,"y":0,"yaw":0,"dur":0.51,"anim":"Civ_Walk"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"ivan","x":0,"y":0,"yaw":90,"dur":1,"anim":"Civ_Walk"},
+        {"a":"train_walk","berth":"cell:9,4","tag":"ivan","x":0,"y":94,"yaw":90,"dur":0.52,"anim":"Civ_Walk"},
+        {"a":"disembark","tag":"ivan","berth":"cell:9,4","from_wreck":true},
+        {"a":"capture","name":"ch5a_ivan_landing"},
+        {"a":"wait","t":0.2},
+        {"a":"flag","name":"left_arrival_coach"},
+        {"a":"train_interior","berth":"cell:9,4","inside":false},
+        {"a":"cinema","on":false},
+        {"a":"camera","place":"cell:69,7","zoom":1680,"pitch":-57,"yaw":-82,"cut":true},
+        {"a":"capture","name":"ch5a_open_track"},
+        {"a":"objective","id":"s52","text":"Догнать отделение в нижнем коридоре"},
+        {"a":"point","text":"За отделением по коридору","place":"cell:69,16"},
+        {"a":"flag","name":"square"}
+      ]
+    },
+    {
+      "name": "Выход из вагона — Первый стрелок",
+      "when": {"type":"flag","flag":"aisle_coach_letter"},
+      "once": true,
+      "do": [
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_letter","x":0,"y":94,"yaw":90,"dur":0.52,"anim":"Rifle_Walk"},
+        {"a":"disembark","tag":"coach_letter","berth":"cell:9,4","from_wreck":true},
+        {"a":"order","tag":"coach_letter","type":"run","place":"cell:68,6"}
+      ]
+    },
+    {
+      "name": "Выход из вагона — Второй стрелок",
+      "when": {"type":"flag","flag":"aisle_coach_rest"},
+      "once": true,
+      "do": [
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_rest","x":0,"y":94,"yaw":90,"dur":0.52,"anim":"Rifle_Walk"},
+        {"a":"disembark","tag":"coach_rest","berth":"cell:9,4","from_wreck":true},
+        {"a":"order","tag":"coach_rest","type":"run","place":"cell:69,6"}
+      ]
+    },
+    {
+      "name": "Выход из вагона — Третий стрелок",
+      "when": {"type":"flag","flag":"aisle_coach_signal"},
+      "once": true,
+      "do": [
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_signal","x":0,"y":94,"yaw":90,"dur":0.52,"anim":"Rifle_Walk"},
+        {"a":"disembark","tag":"coach_signal","berth":"cell:9,4","from_wreck":true},
+        {"a":"order","tag":"coach_signal","type":"run","place":"cell:69,5"}
+      ]
+    },
+    {
+      "name": "Выход из вагона — Четвёртый стрелок",
+      "when": {"type":"flag","flag":"aisle_coach_reserve"},
+      "once": true,
+      "do": [
+        {"a":"train_walk","berth":"cell:9,4","tag":"coach_reserve","x":0,"y":94,"yaw":90,"dur":0.52,"anim":"Rifle_Walk"},
+        {"a":"disembark","tag":"coach_reserve","berth":"cell:9,4","from_wreck":true},
+        {"a":"order","tag":"coach_reserve","type":"run","place":"cell:70,6"}
+      ]
+    },
+    {
+      "name": "Выход из вагона — Петрович",
+      "when": {"type":"flag","flag":"aisle_petrovich"},
+      "once": true,
+      "do": [
+        {"a":"train_walk","berth":"cell:9,4","tag":"petrovich","x":0,"y":94,"yaw":90,"dur":0.52,"anim":"Pistol_Walk"},
+        {"a":"disembark","tag":"petrovich","berth":"cell:9,4","from_wreck":true},
+        {"a":"order","tag":"petrovich","type":"run","place":"cell:70,36"}
+      ]
+    },
+    {
+      "name": "Выход из вагона — Рома",
+      "when": {"type":"flag","flag":"aisle_roma"},
+      "once": true,
+      "do": [
+        {"a":"train_walk","berth":"cell:9,4","tag":"roma","x":0,"y":94,"yaw":90,"dur":0.52,"anim":"Rifle_Walk"},
+        {"a":"disembark","tag":"roma","berth":"cell:9,4","from_wreck":true},
+        {"a":"order","tag":"roma","type":"run","place":"cell:69,7"}
+      ]
+    },
+    {
+      "name": "Выход из вагона — Витя",
+      "when": {"type":"flag","flag":"aisle_vitya"},
+      "once": true,
+      "do": [
+        {"a":"train_walk","berth":"cell:9,4","tag":"vitya","x":0,"y":94,"yaw":90,"dur":0.52,"anim":"Rifle_Walk"},
+        {"a":"disembark","tag":"vitya","berth":"cell:9,4","from_wreck":true},
+        {"a":"order","tag":"vitya","type":"run","place":"cell:70,7"}
+      ]
+    },
+    {
+      "name": "Отделение входит в коридор",
+      "when": {"type":"flag","flag":"square"},
+      "once": true,
+      "do": [
+        {"a":"order","tag":"coach_letter","type":"run","place":"cell:68,24"},
+        {"a":"order","tag":"coach_rest","type":"run","place":"cell:70,28"},
+        {"a":"order","tag":"coach_signal","type":"run","place":"cell:71,27"},
+        {"a":"order","tag":"coach_reserve","type":"run","place":"cell:72,32"},
+        {"a":"order","tag":"roma","type":"run","place":"cell:68,30"},
+        {"a":"order","tag":"vitya","type":"run","place":"cell:71,31"},
+        {"a":"sfx","name":"S_Rifle_far_0","place":"cell:71,35","volume":0.28}
+      ]
+    },
+    {
+      "name": "Бег по нижнему коридору",
+      "when": {"type":"all","of":[{"type":"flag","flag":"square"},{"type":"area","tag":"ivan","place":"cell:69,16","radius":150}]},
+      "once": true,
+      "do": [
+        {"a":"camera","place":"cell:70,19","zoom":2400,"pitch":-47,"yaw":62,"focus_height_cm":72},
+        {"a":"point","text":"Дальше по коридору","place":"cell:70,26"},
+        {"a":"order","tag":"coach_letter","type":"run","place":"cell:68,34"},
+        {"a":"spawn","tag":"rear","class":"soldier","name":"Резерв","faction":"player","at":"cell:67,13","count":4,"passive":true,"noselect":true},
+        {"a":"order","tag":"rear","type":"run","place":"cell:67,29"},
+        {"a":"wait","t":1.4},
+        {"a":"capture","name":"ch5a_lower_corridor"}
+      ]
+    },
+    {
+      "name": "Выход к раненым",
+      "when": {"type":"all","of":[{"type":"flag","flag":"square"},{"type":"area","tag":"ivan","place":"cell:70,26","radius":150}]},
+      "once": true,
+      "do": [
+        {"a":"camera","place":"cell:70,29","zoom":2180,"pitch":-50,"yaw":66,"focus_height_cm":72},
+        {"a":"point","text":"К отделению у второй стены","place":"cell:70,35"},
+        {"a":"order","tag":"coach_rest","type":"run","place":"cell:72,35"},
+        {"a":"order","tag":"coach_signal","type":"run","place":"cell:68,36"},
+        {"a":"order","tag":"vitya","type":"run","place":"cell:70,38"},
+        {"a":"order","tag":"roma","type":"run","place":"cell:69,37"}
+      ]
+    },
+    {
+      "name": "5.3 На меня смотри",
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "square"
+          },
+          {
+            "place": "cell:70,35",
+            "type": "area",
+            "tag": "ivan",
+            "radius": 135
+          }
+        ]
+      },
+      "once": true,
+      "do": [
+        {"a":"complete","id":"s52"},
+        {"a":"cinema","on":true},
+        {"a":"order","tag":"ivan","type":"stop"},
+        {"a":"point","on":false},
+        {"a":"camera","place":"cell:70,35","zoom":1450,"pitch":-52,"yaw":-82,"focus_height_cm":72,"cut":true},
+        {"a":"collapse","place":"cell:72,35"},
+        {"a":"sfx","name":"S_AmbRumble0","place":"cell:72,35","volume":0.54},
+        {"a":"anim","tag":"ivan","name":"Civ_Fall","loop":false},
+        {"a":"down","tag":"wounded","waiting":true,"protected":true},
+        {"a":"approach","tag":"stretcher","to":"wounded","dist":85,"run":true},
+        {"a":"order","tag":"bearer","place":"cell:69,37","type":"run"},
+        {"a":"fade","dir":"out","t":0.16,"opacity":0.61},
+        {"a":"wait","t":0.18},
+        {"a":"attire","tag":"wounded","style":"field_dressing"},
+        {"a":"fade","dir":"in","t":0.98},
+        {"a":"wait","t":0.24},
+        {"a":"capture","name":"ch5a_blast_after_exit"},
+        {"a":"say","speaker":"wounded","text":"Санитара! Сюда!"},
+        {"a":"wait","t":1.04},
+        {"a":"order","tag":"stretcher","type":"stop"},
+        {"a":"camera","place":"cell:69,36","frame":"wounded,stretcher","zoom":890,"pitch":-50,"yaw":-79,"focus_height_cm":43,"cut":true},
+        {"a":"face","tag":"stretcher","to":"wounded"},
+        {"a":"civ","tag":"stretcher","on":true},
+        {"a":"anim","tag":"stretcher","name":"Medic_FieldBandage","loop":true,"blend":0.16},
+        {"a":"wait","t":1.05},
+        {"a":"capture","name":"ch5a_field_bandage"},
+        {"a":"wait_lines"},
+        {"a":"anim","tag":"ivan","name":"none","loop":false},
+        {"a":"camera","place":"cell:71,36","zoom":1220,"pitch":-49,"yaw":-82,"focus_height_cm":74,"cut":true},
+        {"a":"order","tag":"youth","place":"cell:71,35","type":"run"},
+        {"a":"wait","t":0.83},
+        {"a":"traverse","tag":"youth","place":"cell:71,35","dx":-0.18,"dy":-0.23,"dur":0.46,"anim":"Rifle_Walk","face":"cell:71,7"},
+        {"a":"wait","t":0.17},
+        {"a":"traverse","tag":"youth","place":"cell:71,35","dx":-0.36,"dy":0.41,"dur":0.54,"anim":"Rifle_Run","face":"cell:71,36"},
+        {"a":"camera","place":"cell:70,35","frame":"ivan,petrovich,youth","zoom":1150,"pitch":-49,"yaw":-82,"focus_height_cm":73},
+        {"a":"face","tag":"ivan","to":"youth"},
+        {"a":"anim","tag":"ivan","name":"Civ_Take","loop":false,"blend":0.12},
+        {"a":"face","tag":"petrovich","to":"youth"},
+        {"a":"say","speaker":"petrovich","text":"Стой!"},
+        {"a":"wait","t":0.53},
+        {"a":"anim","tag":"petrovich","name":"Pistol_Shoot","loop":false},
+        {"a":"wait","t":0.1},
+        {"a":"sfx","name":"S_Pistol_0","place":"cell:70,36","volume":0.66},
+        {"a":"slay","tag":"youth"},
+        {"a":"wait","t":1.02},
+        {"a":"capture","name":"ch5a_recruit_stopped"},
+        {"a":"anim","tag":"stretcher","name":"none","loop":false},
+        {"a":"civ","tag":"stretcher","on":false},
+        {"a":"story_cargo","tag":"stretcher","mode":"carry","kind":"litter"},
+        {"a":"order","tag":"stretcher","place":"cell:70,37","type":"move"},
+        {"a":"order","tag":"bearer","place":"cell:69,37","type":"move"},
+        {"a":"flag","name":"bearers_crossing"},
+        {"a":"story_cargo","kind":"service_rifle","mode":"carry","tag":"petrovich"},
+        {"a":"traverse","tag":"petrovich","place":"cell:70,36","dx":0.44,"dy":0.08,"dur":0.54,"anim":"Pistol_Walk","face":"cell:70,35"},
+        {"a":"cinema","on":false},
+        {"text":"Подойти к Петровичу возле раненого","id":"s53","a":"objective"},
+        {"text":"Петрович","place":"cell:70,36","a":"point"},
+        {"value":true,"name":"rally","a":"flag"}
+      ]
+    },
+    {
+      "name": "Ружьё Петровича",
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "rally"
+          },
+          {
+            "place": "cell:70,36",
+            "type": "area",
+            "tag": "ivan",
+            "radius": 120
+          }
+        ]
+      },
+      "once": true,
+      "do": [
+        {
+          "id": "s53",
+          "a": "complete"
+        },
+        {"a":"cinema","on":true},
+        {"a":"order","tag":"ivan","type":"stop"},
+        {"a":"wait_lines"},
+        {"a":"camera","place":"cell:70,36","frame":"ivan,petrovich","zoom":760,"pitch":-37,"yaw":-78,"focus_height_cm":108,"cut":true},
+        {
+          "on": false,
+          "a": "point"
+        },
+        {
+          "to": "ivan",
+          "tag": "petrovich",
+          "a": "face"
+        },
+        {
+          "to": "petrovich",
+          "tag": "ivan",
+          "a": "face"
+        },
+        {
+          "loop": false,
+          "name": "Civ_Take",
+          "tag": "ivan",
+          "a": "anim"
+        },
+        {
+          "speaker": "petrovich",
+          "text": "Ваня. На меня смотри.",
+          "a": "say"
+        },
+        {
+          "t": 0.85,
+          "a": "wait"
+        },
+        {"a":"story_cargo","kind":"service_rifle","mode":"carry","tag":"ivan"},
+        {"a":"wait","t":0.17},
+        {"a":"capture","name":"ch5a_handoff"},
+        {"a":"wait","t":0.18},
+        {"a":"story_cargo","kind":"service_rifle","mode":"hide"},
+        {
+          "name": "none",
+          "tag": "ivan",
+          "a": "look"
+        },
+        {
+          "on": false,
+          "tag": "ivan",
+          "a": "civ"
+        },
+        {
+          "speaker": "petrovich",
+          "text": "Почему мы стоим? Прорываемся дальше.",
+          "a": "say"
+        },
+        {"a":"wait","t":0.25},
+        {"a":"capture","name":"ch5a_push_forward"},
+        {
+          "a": "wait_lines"
+        },
+        {"a":"teleport","tag":"duelist","place":"cell:71,37","face":"cell:71,38"},
+        {"a":"passive","tag":"duelist","on":false},
+        {
+          "to": "workman",
+          "tag": "duelist",
+          "a": "face"
+        },
+        {
+          "to": "duelist",
+          "tag": "workman",
+          "a": "face"
+        },
+        {"a":"capture","name":"ch5a_rifle_received","look_tag":"ivan"},
+        {"a":"cinema","on":false},
+        {"a":"order","tag":"ivan","type":"run","place":"cell:71,36"},
+        {"a":"order","tag":"roma","type":"run","place":"cell:70,38"},
+        {"a":"order","tag":"vitya","type":"run","place":"cell:70,37"},
+        {"a":"order","tag":"coach_rest","type":"run","place":"cell:71,35"},
+        {
+          "parts": "selection commands bayonet bars",
+          "a": "hud"
+        },
+        {
+          "yaw": -76.0,
+          "place": "cell:70,37",
+          "zoom": 1520,
+          "pitch": -60,
+          "a": "camera"
+        },
+        {
+          "text": "Освободить солдата у верстака ударом штыка",
+          "id": "s54",
+          "a": "objective"
+        },
+        {
+          "text": "Противник у верстака",
+          "tag": "duelist",
+          "a": "point"
+        },
+        {
+          "dur": 30,
+          "text": "Выберите Ивана, нажмите «Штык» и укажите бойца Декрета.",
+          "a": "hint"
+        },
+        {
+          "value": true,
+          "name": "melee",
+          "a": "flag"
+        }
+      ]
+    },
+    {
+      "name": "5.5 Моих собери",
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "melee"
+          },
+          {
+            "type": "dead",
+            "tag": "duelist"
+          }
+        ]
+      },
+      "once": true,
+      "do": [
+        {
+          "id": "s54",
+          "a": "complete"
+        },
+        {
+          "on": false,
+          "a": "point"
+        },
+        {
+          "speaker": "duelist",
+          "text": "Мам.",
+          "a": "say"
+        },
+        {
+          "to": "ivan",
+          "tag": "workman",
+          "a": "face"
+        },
+        {
+          "speaker": "workman",
+          "text": "Спасибо. Слышишь ме…",
+          "a": "say"
+        },
+        {
+          "a": "wait_lines"
+        },
+        {
+          "volume": 0.55,
+          "place": "cell:69,2",
+          "name": "S_Rifle_far_1",
+          "a": "sfx"
+        },
+        {
+          "tag": "workman",
+          "a": "slay"
+        },
+        {
+          "speaker": "fedya",
+          "text": "Вань, сюда! Моих собери.",
+          "a": "say"
+        },
+        {"a":"order","tag":"coach_letter","type":"move","place":"cell:67,35"},
+        {"a":"order","tag":"coach_rest","type":"move","place":"cell:72,34"},
+        {"a":"order","tag":"coach_signal","type":"move","place":"cell:67,39"},
+        {"a":"order","tag":"coach_reserve","type":"move","place":"cell:71,40"},
+        {
+          "place": "cell:70,39",
+          "type": "move",
+          "tag": "roma",
+          "a": "order"
+        },
+        {
+          "place": "cell:69,40",
+          "type": "move",
+          "tag": "vitya",
+          "a": "order"
+        },
+        {
+          "yaw": -70.0,
+          "place": "cell:70,37",
+          "zoom": 1650,
+          "pitch": -60,
+          "a": "camera"
+        },
+        {
+          "text": "Собрать сапёров и открыть проход во второй стене",
+          "id": "s55",
+          "a": "objective"
+        },
+        {
+          "text": "Сапёр Федя",
+          "place": "cell:70,38",
+          "a": "point"
+        },
+        {
+          "value": true,
+          "name": "engineers",
+          "a": "flag"
+        }
+      ]
+    },
+    {
+      "name": "Закладка у второй стены",
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "engineers"
+          },
+          {
+            "place": "cell:70,38",
+            "type": "area",
+            "tag": "ivan",
+            "radius": 140
+          }
+        ]
+      },
+      "once": true,
+      "do": [
+        {"a":"point","on":false},
+        {"a":"cinema","on":true},
+        {"a":"camera","place":"cell:71,37","zoom":1550,"pitch":-50,"yaw":-35,"focus_height_cm":82,"cut":true},
+        {"a":"say","speaker":"fedya","text":"Я к стене. За выступ, живо!"},
+        {"a":"order","tag":"ivan","type":"run","place":"cell:68,37"},
+        {"a":"order","tag":"second_engineer","type":"move","place":"cell:70,40"},
+        {"a":"traverse","tag":"fedya","place":"cell:71,38","dx":-0.09,"dur":1.02,"anim":"Rifle_Walk","face":"cell:71,38"},
+        {"a":"traverse","tag":"fedya","place":"cell:71,37","dx":-0.09,"dur":1.07,"anim":"Rifle_Walk","face":"cell:71,37","end_yaw":0},
+        {"a":"capture","name":"ch5a_wall_approach","look_at":"cell:72,37"},
+        {"a":"cinema","on":false},
+        {
+          "on": false,
+          "tag": "fedya",
+          "a": "noselect"
+        },
+        {
+          "on": false,
+          "tag": "fedya",
+          "a": "passive"
+        },
+        {
+          "tag": "fedya",
+          "a": "select"
+        },
+        {
+          "tag": "fedya",
+          "a": "engineering_stock"
+        },
+        {
+          "text": "Место закладки",
+          "place": "cell:72,37",
+          "a": "point"
+        },
+        {
+          "dur": 60,
+          "text": "Выбран Федя. Нажмите «Динамит» и щёлкните у отметки перед стеной.",
+          "a": "hint"
+        },
+        {
+          "value": true,
+          "name": "blast",
+          "a": "flag"
+        }
+      ]
+    },
+    {
+      "name": "Запас у сапёра",
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "blast"
+          },
+          {
+            "type": "needs_engineering_stock",
+            "tag": "fedya"
+          }
+        ]
+      },
+      "once": false,
+      "do": [
+        {
+          "tag": "fedya",
+          "a": "engineering_stock"
+        }
+      ]
+    },
+    {
+      "name": "Отход от заряда",
+      "when": {"type":"all","of":[{"type":"flag","flag":"blast"},{"type":"running","tag":"fedya"},{"type":"area","tag":"fedya","place":"cell:72,37","radius":158}]},
+      "once": true,
+      "do": [
+        {"a":"flag","name":"fedya_retreating"},
+        {"a":"camera","place":"cell:70,37","zoom":1650,"pitch":-55,"yaw":-81},
+        {"a":"capture","name":"ch5a_wall_retreat","look_at":"cell:72,37"}
+      ]
+    },
+    {
+      "name": "Федя за мешками",
+      "when": {"type":"all","of":[{"type":"flag","flag":"blast"},{"type":"flag","flag":"fedya_retreating"},{"type":"area","tag":"fedya","place":"cell:69,37","radius":66}]},
+      "once": true,
+      "do": [
+        {"a":"order","tag":"fedya","type":"stop"},
+        {"a":"face","tag":"fedya","face":"cell:72,37"},
+        {"a":"anim","tag":"fedya","name":"Rifle_CrouchIdle","blend":0.2},
+        {"a":"wait","t":0.45},
+        {"a":"capture","name":"ch5a_wall_cover","look_at":"cell:72,37"}
+      ]
+    },
+    {
+      "name": "5.6 Насосная галерея",
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "blast"
+          },
+          {
+            "type": "excavated",
+            "place": "cell:73,37"
+          }
+        ]
+      },
+      "once": true,
+      "do": [
+        {
+          "value": false,
+          "name": "blast",
+          "a": "flag"
+        },
+        {
+          "id": "s55",
+          "a": "complete"
+        },
+        {"a":"hint","text":"","dur":0},
+        {
+          "on": false,
+          "a": "point"
+        },
+        {"a":"cinema","on":true},
+        {"a":"camera","place":"cell:73,37","zoom":1450,"pitch":-48,"yaw":-19,"focus_height_cm":90,"cut":true},
+        {"a":"wait","t":0.55},
+        {"a":"capture","name":"ch5a_wall_breach","look_at":"cell:73,37"},
+        {"a":"wait","t":0.95},
+        {"a":"capture","name":"ch5a_wall_passage"},
+        {"a":"anim","tag":"fedya","name":"none","loop":false,"blend":0.18},
+        {"a":"cinema","on":false},
+        {
+          "speaker": "petrovich",
+          "text": "Первое отделение, в проход!",
+          "a": "say"
+        },
+        {
+          "speaker": "fedya",
+          "text": "Ты первый, Вань.",
+          "a": "say"
+        },
+        {
+          "tag": "ivan",
+          "a": "select"
+        },
+        {
+          "yaw": -75.0,
+          "place": "cell:77,35",
+          "zoom": 1780,
+          "pitch": -60,
+          "a": "camera"
+        },
+        {
+          "text": "Найти переносной фонарь в будке путейца",
+          "id": "s56",
+          "a": "objective"
+        },
+        {
+          "text": "Будка путейца",
+          "place": "cell:76,36",
+          "a": "point"
+        },
+        {
+          "mode": "place",
+          "place": "cell:76,36",
+          "a": "story_lantern"
+        },
+        {
+          "value": true,
+          "name": "lamp",
+          "a": "flag"
+        },
+        {
+          "on": false,
+          "tag": "roma",
+          "a": "noselect"
+        },
+        {
+          "on": false,
+          "tag": "roma",
+          "a": "passive"
+        },
+        {
+          "on": false,
+          "tag": "vitya",
+          "a": "noselect"
+        },
+        {
+          "on": false,
+          "tag": "vitya",
+          "a": "passive"
+        },
+        {
+          "on": false,
+          "tag": "radio",
+          "a": "noselect"
+        },
+        {
+          "on": false,
+          "tag": "radio",
+          "a": "passive"
+        },
+        {
+          "on": false,
+          "tag": "rifle",
+          "a": "noselect"
+        },
+        {
+          "on": false,
+          "tag": "rifle",
+          "a": "passive"
+        },
+        {
+          "place": "cell:81,37",
+          "type": "move",
+          "tag": "roma",
+          "a": "order"
+        },
+        {
+          "place": "cell:80,39",
+          "type": "move",
+          "tag": "vitya",
+          "a": "order"
+        },
+        {
+          "place": "cell:79,37",
+          "type": "move",
+          "tag": "radio",
+          "a": "order"
+        },
+        {
+          "place": "cell:83,39",
+          "type": "move",
+          "tag": "rifle",
+          "a": "order"
+        },
+        {
+          "place": "cell:76,36",
+          "type": "move",
+          "tag": "fedya",
+          "a": "order"
+        },
+        {
+          "speaker": "roma",
+          "text": "Я у двери. В будке должен быть фонарь.",
+          "a": "say"
+        }
+      ]
+    },
+    {
+      "name": "Переносной фонарь",
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "lamp"
+          },
+          {
+            "place": "cell:76,36",
+            "type": "area",
+            "tag": "ivan",
+            "radius": 120
+          }
+        ]
+      },
+      "once": true,
+      "do": [
+        {
+          "on": false,
+          "a": "point"
+        },
+        {
+          "loop": false,
+          "name": "Civ_Take",
+          "tag": "ivan",
+          "a": "anim"
+        },
+        {
+          "t": 0.8,
+          "a": "wait"
+        },
+        {
+          "mode": "take",
+          "tag": "ivan",
+          "a": "story_lantern"
+        },
+        {
+          "speaker": "ivan",
+          "text": "Есть свет. Рома, держись у двери.",
+          "a": "say"
+        },
+        {
+          "text": "Принести фонарь к дверному крюку",
+          "id": "s56",
+          "a": "objective"
+        },
+        {
+          "text": "Крюк у двери",
+          "place": "cell:82,37",
+          "a": "point"
+        },
+        {
+          "value": true,
+          "name": "hook",
+          "a": "flag"
+        }
+      ]
+    },
+    {
+      "name": "Фонарь на крюке",
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "hook"
+          },
+          {
+            "place": "cell:82,37",
+            "type": "area",
+            "tag": "ivan",
+            "radius": 125
+          }
+        ]
+      },
+      "once": true,
+      "do": [
+        {
+          "on": false,
+          "a": "point"
+        },
+        {
+          "mode": "hang",
+          "place": "cell:82,37",
+          "a": "story_lantern"
+        },
+        {
+          "to": "ivan",
+          "tag": "roma",
+          "a": "face"
+        },
+        {
+          "speaker": "roma",
+          "text": "Вон белая черта. Дальше метки такие же.",
+          "a": "say"
+        },
+        {
+          "speaker": "radio",
+          "text": "У нас люди отступают. Следом идут к вам.",
+          "a": "say"
+        },
+        {
+          "place": "cell:81,40",
+          "type": "move",
+          "tag": "fedya",
+          "a": "order"
+        },
+        {
+          "yaw": -78.0,
+          "place": "cell:83,38",
+          "zoom": 1820,
+          "pitch": -60,
+          "a": "camera"
+        },
+        {"a":"objective","id":"s56","text":"Занять место за мешками у насоса"},
+        {"a":"point","place":"pump_cover","text":"Оборона у мешков"},
+        {"a":"flag","name":"pump_cover_ready"}
+      ]
+    },
+    {
+      "name": "Две волны",
+      "when":{"type":"all","of":[{"type":"flag","flag":"pump_cover_ready"},{"type":"area","tag":"ivan","place":"pump_cover","radius":140}]},
+      "once":true,
+      "do":[
+        {"a":"point","on":false},
+        {"a":"objective","id":"s56","text":"Удержать проход у насоса"},
+        {"a":"peace","on":false},
+        {
+          "tag": "decree",
+          "class": "soldier",
+          "name": "Солдат Декрета",
+          "faction": "enemy",
+          "at": "cell:85,35",
+          "count": 2,
+          "a": "spawn"
+        },
+        {
+          "at": "ivan",
+          "tag": "decree",
+          "a": "attack"
+        },
+        {
+          "value": true,
+          "name": "defense",
+          "a": "flag"
+        },
+        {
+          "t": 2.6,
+          "a": "wait"
+        },
+        {
+          "volume": 0.42,
+          "place": "cell:85,40",
+          "name": "S_GasHiss",
+          "a": "sfx"
+        },
+        {
+          "tag": "infected",
+          "class": "ghoul",
+          "name": "Гуль",
+          "faction": "ghouls",
+          "at": "cell:85,41",
+          "count": 2,
+          "a": "spawn"
+        },
+        {
+          "at": "ivan",
+          "tag": "infected",
+          "a": "attack"
+        },
+        {
+          "name": "ch5a_pump_defense",
+          "a": "capture"
+        },
+        {
+          "value": true,
+          "name": "ghouls",
+          "a": "flag"
+        }
+      ]
+    },
+    {
+      "name": "Собраться у насоса",
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "ghouls"
+          },
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "no_active",
+                "tag": "decree"
+              },
+              {
+                "type": "no_active",
+                "tag": "infected"
+              }
+            ]
+          }
+        ]
+      },
+      "once": true,
+      "do": [
+        {
+          "speaker": "ivan",
+          "text": "Вить, вы где?",
+          "a": "say"
+        },
+        {
+          "speaker": "vitya",
+          "text": "У насоса. Федя со мной.",
+          "a": "say"
+        },
+        {
+          "text": "Собрать отделение у насоса",
+          "id": "s56",
+          "a": "objective"
+        },
+        {
+          "text": "У насоса",
+          "place": "cell:85,42",
+          "a": "point"
+        },
+        {
+          "place": "cell:84,41",
+          "type": "move",
+          "tag": "roma",
+          "a": "order"
+        },
+        {
+          "place": "cell:85,43",
+          "type": "move",
+          "tag": "vitya",
+          "a": "order"
+        },
+        {
+          "place": "cell:86,41",
+          "type": "move",
+          "tag": "fedya",
+          "a": "order"
+        },
+        {
+          "place": "cell:83,40",
+          "type": "move",
+          "tag": "radio",
+          "a": "order"
+        },
+        {
+          "place": "cell:85,39",
+          "type": "move",
+          "tag": "rifle",
+          "a": "order"
+        },
+        {
+          "value": true,
+          "name": "pump",
+          "a": "flag"
+        }
+      ]
+    },
+    {
+      "name": "Выход к перекличке",
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "pump"
+          },
+          {
+            "place": "cell:85,42",
+            "type": "area",
+            "tag": "ivan",
+            "radius": 130
+          }
+        ]
+      },
+      "once": true,
+      "do": [
+        {
+          "id": "s56",
+          "a": "complete"
+        },
+        {
+          "on": false,
+          "a": "point"
+        },
+        {
+          "name": "ch5a_pump_muster",
+          "a": "capture"
+        },
+        {
+          "a": "wait_lines"
+        },
+        {
+          "mission": "ch5b",
+          "a": "next"
+        }
+      ]
+    },
+    {
+      "name": "Носилки у бокового проёма",
+      "once": true,
+      "when": {
+        "type": "all",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "bearers_crossing"
+          },
+          {
+            "type": "area",
+            "tag": "stretcher",
+            "place": "cell:70,37",
+            "radius": 130
+          }
+        ]
+      },
+      "do": [
+        {
+          "a": "story_cargo",
+          "place": "cell:70,37",
+          "yaw": -50.0,
+          "mode": "put",
+          "kind": "litter"
+        },
+        {
+          "a": "face",
+          "tag": "stretcher",
+          "to": "bearer"
+        }
+      ]
+    }
+  ]
+}

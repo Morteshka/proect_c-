@@ -1,0 +1,4 @@
+Сессия 56 — звуки рукопашной из свободных записей (OpenGameArt.org, лицензия CC0 — можно без указания авторства; указываем из уважения):
+* 37 hits/punches — Independent.nu (Ljudbank), CC0: https://opengameart.org/content/37-hitspunches  -> S_Blunt0-5, S_Stab0-2 (удар)
+* Punch — qubodup (Iwan Gabovitch), CC0: https://opengameart.org/content/punch  -> S_Punch0-4
+* 80 CC0 creature SFX (eat) — rubberduck, CC0: https://opengameart.org/content/80-cc0-creature-sfx  -> влажный слой S_Stab0-2

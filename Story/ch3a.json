@@ -1,0 +1,865 @@
+{
+ "id": "ch3a",
+ "title": "Глава 3. Другая сторона монеты",
+ "side": "QD",
+ "seed": 31,
+ "rules": {
+  "economy": false,
+  "waves": false,
+  "ai": false,
+  "trains": false,
+  "gas": false,
+  "morale": false,
+  "fog": true,
+  "dialogue_camera": true,
+  "supplies": 0
+ },
+ "briefing": "",
+ "speakers": {
+  "sofia": {
+   "name": "Софья",
+   "faction": "QD",
+   "class": "medic",
+   "voice": "irina",
+   "pitch": 3,
+   "look": "girl"
+  },
+  "mother": {
+   "name": "Мама",
+   "faction": "QD",
+   "class": "medic",
+   "voice": "irina",
+   "pitch": -2,
+   "look": "rmom"
+  }
+ },
+ "places": {},
+ "units": [
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "scale": 0.8,
+   "immortal": true,
+   "name": "Софья",
+   "look": "girl",
+   "count": 1,
+   "at": "cell:5,10",
+   "tag": "sofia"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "name": "Мама",
+   "look": "rmom",
+   "count": 1,
+   "at": "cell:7,4",
+   "tag": "mother"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "name": "Соседка",
+   "look": "woman_d",
+   "count": 1,
+   "at": "cell:8,4",
+   "tag": "neighbor"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "name": "Сосед",
+   "look": "man_c",
+   "count": 1,
+   "at": "cell:7,3",
+   "tag": "victim"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "wander": true,
+   "look": "girl",
+   "radius": 1,
+   "count": 1,
+   "at": "cell:5,9",
+   "tag": "child"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Водонос",
+   "look": "man_c",
+   "count": 1,
+   "at": "cell:14,8",
+   "tag": "porter"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Жилица",
+   "look": "woman_d",
+   "count": 1,
+   "at": "cell:9,4",
+   "tag": "lodger"
+  }
+ ],
+ "triggers": [
+  {
+   "name": "L32 start",
+   "when": {
+    "type": "start"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "hud",
+     "parts": "selection"
+    },
+    {
+     "a": "peace",
+     "on": true
+    },
+    {
+     "a": "lore",
+     "place": "cell:3,9",
+     "title": "Объявление у фонаря",
+     "text": "Ключ от верхней заслонки после отбоя остаётся у смотрителя. Если лампа горит синим, на смену идут через нижний двор. Детям за заслонку нельзя.",
+     "model": "notice",
+     "page": 10,
+     "id": "cell:6,8"
+    },
+    {
+     "a": "lore",
+     "place": "cell:11,8",
+     "title": "Талоны водоноса",
+     "text": "Литр на питьё, второй на стирку. Домам у вентиляционной трубы выдавать горячую воду последними. У них и без неё к вечеру натоплено.",
+     "model": "tickets",
+     "page": 11,
+     "id": "cell:10,8"
+    },
+    {
+     "a": "lore",
+     "place": "cell:4,3",
+     "title": "На полях букваря",
+     "text": "«Мама говорит, что Роза смотрит даже там, где не горят фонари. Я нарисую ей в окошке лампу. Вдруг она тоже боится темноты».",
+     "model": "ledger",
+     "page": 12,
+     "id": "cell:4,3"
+    },
+    {
+     "a": "face",
+     "tag": "victim",
+     "to": "neighbor"
+    },
+    {
+     "a": "face",
+     "tag": "neighbor",
+     "to": "victim"
+    },
+    {
+     "a": "camera",
+     "place": "cell:5,10",
+     "zoom": 1500,
+     "yaw": -70
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 1.8,
+     "title": "Другая сторона монеты",
+     "sub": "Цитадель королевы · пятнадцать лет назад"
+    },
+    {
+     "a": "wait",
+     "t": 2
+    },
+    {
+     "a": "say",
+     "speaker": "mother",
+     "text": "Соня! Домой, я тебя жду!",
+     "voice": "V_ch3a_01"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "objective",
+     "id": "cup",
+     "text": "Забрать кружку у раздаточного столика"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:10,8",
+     "text": "Кружка у фонаря",
+     "dy": -0.22
+    },
+    {
+     "a": "hint",
+     "text": "Раздаточный столик у правого края дома. Букварь остался в спальне, за дверью напротив колодца.",
+     "dur": 7
+    },
+    {
+     "a": "flag",
+     "name": "go_cup",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L51 all (flag go_cup) (area @W 86 tag=sofia dy=-0.22)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "go_cup"
+     },
+     {
+      "type": "area",
+      "place": "cell:10,8",
+      "radius": 86,
+      "tag": "sofia",
+      "dy": -0.22
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "complete",
+     "id": "cup"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:10,7",
+     "zoom": 800,
+     "yaw": -74,
+     "pitch": -48
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:10,7",
+     "anim": "Civ_Walk",
+     "dur": 0.96,
+     "dy": 0.02,
+     "slide": false,
+     "dx": 0.1,
+     "face": "cell:10,6"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "Civ_Take",
+     "loop": false,
+     "blend": 0.12
+    },
+    {
+     "a": "sfx",
+     "name": "S_TagClink_0",
+     "volume": 0.27,
+     "place": "cell:10,7"
+    },
+    {
+     "a": "wait",
+     "t": 0.55
+    },
+    {
+     "a": "capture",
+     "name": "dream_cup_counter",
+     "look_at": "W+0,-1"
+    },
+    {
+     "a": "wait",
+     "t": 0.75
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:8,7",
+     "zoom": 1480,
+     "yaw": -72,
+     "pitch": -58
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "objective",
+     "id": "home",
+     "text": "Вернуться к маме"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:8,4",
+     "text": "Домой",
+     "dy": 0.32
+    },
+    {
+     "a": "flag",
+     "name": "cup_collected",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L71 all (flag cup_collected) (area @M+1,0 85 tag=sofia dy=0.32)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "cup_collected"
+     },
+     {
+      "type": "area",
+      "place": "cell:8,4",
+      "radius": 85,
+      "tag": "sofia",
+      "dy": 0.32
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "home"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "approach",
+     "tag": "sofia",
+     "to": "mother",
+     "dist": 105
+    },
+    {
+     "a": "face",
+     "tag": "mother",
+     "to": "sofia"
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "to": "mother"
+    },
+    {
+     "a": "camera",
+     "place": "cell:7,4",
+     "zoom": 850,
+     "yaw": -55
+    },
+    {
+     "a": "say",
+     "speaker": "mother",
+     "text": "Уже фонари зажгли. Ты где пропадала?",
+     "voice": "V_ch3a_02",
+     "frame": "sofia"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "На соседней улице. Хотела познакомиться с девочками. Завтра они опять придут?",
+     "voice": "V_ch3a_03"
+    },
+    {
+     "a": "say",
+     "speaker": "mother",
+     "text": "А к нам почему не пришла? Почему ты нас бросила?",
+     "voice": "V_ch3a_04"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Что? Мам, я же здесь.",
+     "voice": "V_ch3a_05"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "sfx",
+     "name": "S_AmbCreak1",
+     "volume": 0.37,
+     "place": "cell:9,3"
+    },
+    {
+     "a": "face",
+     "tag": "lodger",
+     "face": "cell:9,3"
+    },
+    {
+     "a": "anim",
+     "tag": "lodger",
+     "name": "Civ_Fear",
+     "loop": false
+    },
+    {
+     "a": "order",
+     "tag": "porter",
+     "type": "move",
+     "place": "cell:6,10"
+    },
+    {
+     "a": "face",
+     "tag": "mother",
+     "face": "cell:9,3"
+    },
+    {
+     "a": "wait",
+     "t": 1.45
+    },
+    {
+     "a": "lighting",
+     "night": true
+    },
+    {
+     "a": "peace",
+     "on": false
+    },
+    {
+     "a": "wait",
+     "t": 0.85
+    },
+    {
+     "a": "face",
+     "tag": "mother",
+     "to": "sofia"
+    },
+    {
+     "a": "say",
+     "speaker": "mother",
+     "text": "Ты здесь. А мы умерли, Соня.",
+     "voice": "V_ch3a_06"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Мама, о чём ты говоришь?",
+     "voice": "V_ch3a_07",
+     "frame": "mother,neighbor,victim"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 0.3,
+     "opacity": 0.34
+    },
+    {
+     "a": "wait",
+     "t": 0.31
+    },
+    {
+     "a": "camera",
+     "place": "cell:8,4",
+     "zoom": 1350,
+     "yaw": -66,
+     "pitch": -64
+    },
+    {
+     "a": "story_fire",
+     "place": "cell:9,3",
+     "dur": 5.15,
+     "dx": 0,
+     "dy": -0.09,
+     "yaw": 0,
+     "width": 192,
+     "height": 162,
+     "fallen": false
+    },
+    {
+     "a": "sfx",
+     "name": "S_CitadelFireFirst",
+     "volume": 0.55,
+     "place": "cell:9,3"
+    },
+    {
+     "a": "sfx",
+     "name": "S_DistantMineFall",
+     "volume": 0.41,
+     "place": "cell:8,9"
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 0.85
+    },
+    {
+     "a": "order",
+     "tag": "neighbor",
+     "type": "move",
+     "place": "cell:8,3"
+    },
+    {
+     "a": "order",
+     "tag": "lodger",
+     "type": "move",
+     "place": "cell:10,10"
+    },
+    {
+     "a": "order",
+     "tag": "child",
+     "type": "move",
+     "place": "cell:4,11"
+    },
+    {
+     "a": "anim",
+     "tag": "victim",
+     "name": "Civ_CrouchIdle",
+     "loop": true
+    },
+    {
+     "a": "attire",
+     "tag": "mother",
+     "style": "bloodstained"
+    },
+    {
+     "a": "wait",
+     "t": 2
+    },
+    {
+     "a": "capture",
+     "name": "dream_first_fire",
+     "look_at": "M"
+    },
+    {
+     "a": "wait",
+     "t": 1.75
+    },
+    {
+     "a": "face",
+     "tag": "mother",
+     "to": "sofia"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "Civ_Fall",
+     "loop": false
+    },
+    {
+     "a": "wait",
+     "t": 0.82
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:7,5",
+     "anim": "Civ_BackCrawl",
+     "dur": 1.7,
+     "dy": 0.14,
+     "slide": false,
+     "dx": 0.31,
+     "sync": true,
+     "face": "cell:7,4"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "Civ_CrouchIdle",
+     "loop": true,
+     "blend": 0.46
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 0.42,
+     "opacity": 0.56
+    },
+    {
+     "a": "wait",
+     "t": 0.43
+    },
+    {
+     "a": "camera",
+     "place": "cell:7,4",
+     "zoom": 690,
+     "yaw": 169,
+     "pitch": -42
+    },
+    {
+     "a": "attire",
+     "tag": "mother",
+     "style": "none"
+    },
+    {
+     "a": "lighting",
+     "night": false
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 0.76
+    },
+    {
+     "a": "wait",
+     "t": 0.85
+    },
+    {
+     "a": "face",
+     "tag": "mother",
+     "to": "sofia"
+    },
+    {
+     "a": "anim",
+     "tag": "mother",
+     "name": "Civ_Give",
+     "loop": false
+    },
+    {
+     "a": "capture",
+     "name": "dream_mother_clear",
+     "look_at": "M"
+    },
+    {
+     "a": "say",
+     "speaker": "mother",
+     "text": "Дай мне руку, маленькая.",
+     "voice": "V_ch3a_08",
+     "frame": "sofia,neighbor,victim"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "wait",
+     "t": 1.3
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 0.28,
+     "opacity": 0.57
+    },
+    {
+     "a": "wait",
+     "t": 0.3
+    },
+    {
+     "a": "camera",
+     "place": "cell:8,4",
+     "zoom": 1410,
+     "yaw": -66,
+     "pitch": -64
+    },
+    {
+     "a": "lighting",
+     "night": true
+    },
+    {
+     "a": "story_fire",
+     "place": "cell:9,3",
+     "dur": 16,
+     "dx": 0,
+     "dy": -0.09,
+     "yaw": 0,
+     "width": 253,
+     "height": 205,
+     "fallen": false
+    },
+    {
+     "a": "story_fire",
+     "place": "cell:9,4",
+     "dur": 16,
+     "dx": 0.16,
+     "dy": -0.08,
+     "yaw": 26,
+     "width": 158,
+     "height": 119,
+     "fallen": true
+    },
+    {
+     "a": "sfx",
+     "name": "S_CitadelFireReturn",
+     "volume": 0.65,
+     "place": "cell:9,4"
+    },
+    {
+     "a": "corpse",
+     "tag": "victim",
+     "anim": "Death"
+    },
+    {
+     "a": "corpse",
+     "tag": "neighbor",
+     "anim": "Death"
+    },
+    {
+     "a": "sfx",
+     "name": "S_Debris1",
+     "volume": 0.35,
+     "place": "cell:9,3"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:7,9",
+     "tag": "beast"
+    },
+    {
+     "a": "order",
+     "tag": "beast",
+     "type": "move",
+     "place": "cell:7,6"
+    },
+    {
+     "a": "attire",
+     "tag": "mother",
+     "style": "bloodstained"
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 0.72
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "sfx",
+     "name": "S_GGrowl1",
+     "volume": 0.37,
+     "place": "cell:7,6"
+    },
+    {
+     "a": "wait",
+     "t": 1.25
+    },
+    {
+     "a": "wait",
+     "t": 0.75
+    },
+    {
+     "a": "capture",
+     "name": "dream_second_fire",
+     "look_at": "M"
+    },
+    {
+     "a": "wait",
+     "t": 1.15
+    },
+    {
+     "a": "camera",
+     "place": "cell:7,4",
+     "zoom": 690,
+     "yaw": 169,
+     "pitch": -42
+    },
+    {
+     "a": "wait",
+     "t": 0.86
+    },
+    {
+     "a": "capture",
+     "name": "dream_mother_ash",
+     "look_at": "M"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Мама!",
+     "voice": "V_ch3a_09",
+     "frame": "mother,neighbor,victim"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 0.87
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "next",
+     "mission": "ch3b"
+    }
+   ]
+  }
+ ],
+ "fade_start": true,
+ "map": [
+  "###############",
+  "#hhhhhhhhh#####",
+  "#hbrhtrrkh#####",
+  "#hur+rMrrh..o.#",
+  "#hbrhnrrph...z#",
+  "#hh+hh+hhh:..v#",
+  "#.l.d...l2....#",
+  "#........W....#",
+  "#l.....P.....m#",
+  "#.owA.........#",
+  "#......n.....d#",
+  "###############"
+ ]
+}

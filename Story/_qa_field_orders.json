@@ -1,0 +1,136 @@
+{
+ "id": "_qa_field_orders",
+ "title": "Проверка полевых команд",
+ "side": "KL",
+ "seed": 1337,
+ "rules": {
+  "economy": false,
+  "waves": false,
+  "ai": false,
+  "trains": false,
+  "fog": false,
+  "supplies": 1000
+ },
+ "briefing": "",
+ "speakers": {},
+ "places": {},
+ "units": [
+  {
+   "faction": "player",
+   "class": "trapper",
+   "count": 1,
+   "at": "base",
+   "tag": "tracker"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "count": 1,
+   "at": "base+1,0",
+   "tag": "officer"
+  },
+  {
+   "faction": "player",
+   "class": "engineer",
+   "count": 1,
+   "at": "base+2,0",
+   "tag": "engineer"
+  },
+  {
+   "faction": "player",
+   "class": "banner",
+   "count": 1,
+   "at": "base+3,0",
+   "tag": "banner"
+  }
+ ],
+ "triggers": [
+  {
+   "name": "L9 start",
+   "when": {
+    "type": "start"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "hud",
+     "parts": "commands bayonet selection"
+    },
+    {
+     "a": "camera",
+     "place": "base",
+     "zoom": 1520,
+     "yaw": -68
+    },
+    {
+     "a": "select",
+     "tag": "tracker"
+    },
+    {
+     "a": "wait",
+     "t": 4
+    },
+    {
+     "a": "capture",
+     "name": "field_trapper"
+    },
+    {
+     "a": "wait",
+     "t": 0.6
+    },
+    {
+     "a": "select",
+     "tag": "officer"
+    },
+    {
+     "a": "wait",
+     "t": 3
+    },
+    {
+     "a": "capture",
+     "name": "field_officer"
+    },
+    {
+     "a": "wait",
+     "t": 0.6
+    },
+    {
+     "a": "select",
+     "tag": "engineer"
+    },
+    {
+     "a": "wait",
+     "t": 3
+    },
+    {
+     "a": "capture",
+     "name": "field_engineer"
+    },
+    {
+     "a": "wait",
+     "t": 0.6
+    },
+    {
+     "a": "select",
+     "tag": "banner"
+    },
+    {
+     "a": "wait",
+     "t": 3
+    },
+    {
+     "a": "capture",
+     "name": "field_banner"
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "win",
+     "text": "Проверка завершена"
+    }
+   ]
+  }
+ ]
+}

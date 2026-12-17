@@ -1,0 +1,2489 @@
+{
+ "id": "ch1a",
+ "title": "Глава 1. Потеря",
+ "side": "KL",
+ "seed": 1,
+ "rules": {
+  "economy": false,
+  "waves": false,
+  "ai": false,
+  "trains": false,
+  "gas": false,
+  "morale": false,
+  "fog": true,
+  "dialogue_camera": true,
+  "supplies": 0
+ },
+ "briefing": "",
+ "speakers": {
+  "ivan": {
+   "name": "Иван",
+   "faction": "KL",
+   "class": "officer",
+   "voice": "irina",
+   "pitch": -2,
+   "look": "ivan"
+  },
+  "roma": {
+   "name": "Рома",
+   "faction": "KL",
+   "class": "officer",
+   "voice": "irina",
+   "pitch": -4,
+   "look": "roma"
+  },
+  "rmom": {
+   "name": "Мама Ромы",
+   "faction": "KL",
+   "class": "officer",
+   "voice": "irina",
+   "pitch": 1,
+   "look": "rmom"
+  },
+  "mom": {
+   "name": "Мама",
+   "faction": "KL",
+   "class": "officer",
+   "voice": "irina",
+   "pitch": 0,
+   "look": "mom"
+  },
+  "dad": {
+   "name": "Отец",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "dmitri",
+   "pitch": -1,
+   "look": "dad"
+  },
+  "trader": {
+   "name": "Торговка",
+   "faction": "KL",
+   "class": "officer",
+   "voice": "irina",
+   "pitch": 2,
+   "look": "woman_c"
+  },
+  "smith": {
+   "name": "Сапожник",
+   "faction": "KL",
+   "class": "officer",
+   "voice": "ruslan",
+   "pitch": -2,
+   "look": "man_c"
+  }
+ },
+ "places": {},
+ "units": [
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "immortal": true,
+   "name": "Иван",
+   "look": "ivan",
+   "scale": 0.8,
+   "count": 1,
+   "at": "cell:4,5",
+   "tag": "ivan"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "name": "Рома",
+   "look": "roma",
+   "count": 1,
+   "at": "cell:3,6",
+   "tag": "roma"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "wander": true,
+   "look": "man_a|woman_c|man_b|girl|man_d|woman_d|kid_c",
+   "radius": 7,
+   "count": 7,
+   "at": "cell:15,5",
+   "tag": "crowd1"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "wander": true,
+   "look": "woman_d|man_c|woman_c|man_a|kid_c|man_b|girl|woman_c|man_d",
+   "radius": 6,
+   "count": 9,
+   "at": "cell:28,16",
+   "tag": "crowd2"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "wander": true,
+   "look": "man_b|woman_c|man_a|kid_c|woman_d",
+   "radius": 7,
+   "count": 5,
+   "at": "cell:31,25",
+   "tag": "crowd3"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "look": "man_d|woman_d",
+   "count": 2,
+   "at": "cell:28,14",
+   "tag": "sitters"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "name": "Торговка",
+   "look": "woman_c",
+   "count": 1,
+   "at": "cell:29,15",
+   "tag": "trader"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "look": "man_b|woman_d|man_a|woman_c|man_d|woman_d|man_b",
+   "count": 7,
+   "at": "cell:28,17",
+   "tag": "sellers"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "name": "Сапожник",
+   "look": "man_c",
+   "count": 1,
+   "at": "cell:26,15",
+   "tag": "smith"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "name": "Мама",
+   "look": "rmom",
+   "count": 1,
+   "at": "cell:22,29",
+   "tag": "rmom"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "name": "Мама",
+   "look": "mom",
+   "scale": 1,
+   "count": 1,
+   "at": "cell:43,30",
+   "tag": "mom"
+  }
+ ],
+ "triggers": [
+  {
+   "name": "L75 start",
+   "when": {
+    "type": "start"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "journal_reset"
+    },
+    {
+     "a": "lore",
+     "place": "cell:8,5",
+     "title": "Доска ламповщика",
+     "text": "С зарубки до зарубки — одна смена. С пустым фонарём на верхний ход не пускать. Семьи ночной смены получают вторую мерку масла бесплатно.\nКто забрал лампу номер семь, верните хотя бы стекло. Новых из литейной не будет до весны.",
+     "model": "notice",
+     "page": 0
+    },
+    {
+     "a": "lore",
+     "place": "cell:25,15",
+     "title": "Объявление на рынке",
+     "text": "Грибы взвешиваем без корзины. По четвергам принимаем в уплату печные кирпичи и целые ремни.\nКлюч от колодца у Марфы. Воду разрешено брать в долг. Прошлогодний долг за воду вычеркнут.",
+     "model": "notice",
+     "page": 1
+    },
+    {
+     "a": "lore",
+     "place": "cell:39,29",
+     "title": "Мамина записка",
+     "text": "Ване. Хлеб под полотенцем, соль на верхней полке. Пока отца нет, засов проверяй сам.\nЕсли услышишь за стеной стук, сперва послушай. У сапожника молоток стучит часто, а у соседей всегда три раза.",
+     "model": "letter",
+     "page": 2
+    },
+    {
+     "a": "hud",
+     "parts": "none"
+    },
+    {
+     "a": "peace",
+     "on": true
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:4,5",
+     "yaw": 180
+    },
+    {
+     "a": "sit",
+     "tag": "sitters",
+     "place": "cell:26,16",
+     "anim": "Civ_SitTalk"
+    },
+    {
+     "a": "face",
+     "tag": "trader",
+     "face": "cell:28,14"
+    },
+    {
+     "a": "face",
+     "tag": "smith",
+     "face": "cell:28,14"
+    },
+    {
+     "a": "tend",
+     "tag": "sellers"
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "Civ_Look",
+     "loop": true
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 3,
+     "title": "Глава 1",
+     "sub": "Потеря"
+    },
+    {
+     "a": "wait",
+     "t": 3.5
+    },
+    {
+     "a": "face",
+     "tag": "roma",
+     "to": "ivan"
+    },
+    {
+     "a": "hint",
+     "text": "Чтобы пропустить текущую реплику, щёлкните по её тексту.",
+     "dur": 10
+    },
+    {
+     "a": "say",
+     "speaker": "roma",
+     "text": "Ваня, догоняй! Кто последний до рынка — тот тухлый гриб!",
+     "voice": "V_ch1a_01"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "roma",
+     "type": "run",
+     "place": "cell:28,14"
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "objective",
+     "id": "o1",
+     "text": "Догнать Рому — он побежал на рынок"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "ivan",
+     "text": "Это Иван"
+    },
+    {
+     "a": "hint",
+     "text": "Щёлкните левой кнопкой по Ивану — так вы его выберете",
+     "dur": 60
+    }
+   ]
+  },
+  {
+   "name": "L101 selected tag=ivan",
+   "when": {
+    "type": "selected",
+    "tag": "ivan"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "hud",
+     "parts": "selection bars"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:27,15",
+     "text": "Рынок"
+    },
+    {
+     "a": "hint",
+     "text": "ПКМ по дороге к рынку — идти. Двойной щелчок — бежать. WASD — двигать камеру, Q/E — поворачивать.",
+     "dur": 60
+    }
+   ]
+  },
+  {
+   "name": "L106 running tag=ivan",
+   "when": {
+    "type": "running",
+    "tag": "ivan"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "hint",
+     "text": "Рынок за поворотом. Ведите камеру клавишами WASD, поворачивайте Q/E. Колесо меняет приближение.",
+     "dur": 15
+    }
+   ]
+  },
+  {
+   "name": "L109 all (area @N+-1,1 175 tag=ivan) (area @N 175 tag=roma)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "area",
+      "place": "cell:27,15",
+      "radius": 175,
+      "tag": "ivan"
+     },
+     {
+      "type": "area",
+      "place": "cell:28,14",
+      "radius": 175,
+      "tag": "roma"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "complete",
+     "id": "o1"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "stop"
+    },
+    {
+     "a": "order",
+     "tag": "roma",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "roma",
+     "to": "trader"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "trader"
+    },
+    {
+     "a": "face",
+     "tag": "trader",
+     "to": "ivan"
+    },
+    {
+     "a": "say",
+     "speaker": "trader",
+     "text": "Мальчишки, не носитесь у прилавков! Яйца побьёте!",
+     "voice": "V_ch1a_02",
+     "frame": "ivan,roma"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Простите, тётя Марфа! Мы аккуратно!",
+     "voice": "V_ch1a_03",
+     "frame": "trader,roma"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "face",
+     "tag": "roma",
+     "to": "ivan"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "roma"
+    },
+    {
+     "a": "say",
+     "speaker": "roma",
+     "text": "В кого попадут — тот проиграл! Держи!",
+     "voice": "V_ch1a_04",
+     "frame": "ivan"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:28,17",
+     "zoom": 2400,
+     "yaw": 0
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "stones",
+     "tag": "roma",
+     "on": true,
+     "at": "ivan"
+    },
+    {
+     "a": "flag",
+     "name": "game",
+     "value": true
+    },
+    {
+     "a": "objective",
+     "id": "o2",
+     "text": "Спрятаться за прилавком"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:28,20",
+     "text": "За прилавок!",
+     "dy": -0.32
+    },
+    {
+     "a": "hint",
+     "text": "Рома кидается камешками! Отведите Ивана за прилавок — правой кнопкой по земле прямо за ним",
+     "dur": 30
+    }
+   ]
+  },
+  {
+   "name": "L134 all (flag game) (area @G 95 tag=ivan dy=-0.32) (cover tag=ivan from=roma)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "game"
+     },
+     {
+      "type": "area",
+      "place": "cell:28,20",
+      "radius": 95,
+      "tag": "ivan",
+      "dy": -0.32
+     },
+     {
+      "type": "cover",
+      "tag": "ivan",
+      "from": "roma"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "complete",
+     "id": "o2"
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "stop"
+    },
+    {
+     "a": "camera",
+     "place": "cell:28,20",
+     "zoom": 1450,
+     "yaw": 0
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_CrouchIdle",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Мимо! Не попадёшь!",
+     "voice": "V_ch1a_05"
+    },
+    {
+     "a": "stones",
+     "tag": "roma",
+     "on": false
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:28,17",
+     "zoom": 2400,
+     "yaw": 0
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "stonetarget",
+     "tag": "roma",
+     "on": true
+    },
+    {
+     "a": "objective",
+     "id": "o3",
+     "text": "Попасть в Рому камешком"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "roma",
+     "text": "Правой кнопкой — бросить"
+    },
+    {
+     "a": "hint",
+     "text": "Иван выделен — щёлкните правой кнопкой по Роме, и Иван кинет камень",
+     "dur": 30
+    }
+   ]
+  },
+  {
+   "name": "L150 hit tag=roma",
+   "when": {
+    "type": "hit",
+    "tag": "roma"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "hint",
+     "text": "",
+     "dur": 0
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "stones",
+     "tag": "roma",
+     "on": false
+    },
+    {
+     "a": "stonetarget",
+     "tag": "roma",
+     "on": false
+    },
+    {
+     "a": "complete",
+     "id": "o3"
+    },
+    {
+     "a": "say",
+     "speaker": "roma",
+     "text": "Ай!",
+     "voice": "V_ch1a_06",
+     "dur": 1.5
+    },
+    {
+     "a": "flag",
+     "name": "hitdone",
+     "value": true
+    },
+    {
+     "a": "objective",
+     "id": "o4",
+     "text": "Подойти к Роме — узнать, как он"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "roma"
+    }
+   ]
+  },
+  {
+   "name": "L161 all (flag hitdone) (near tag=ivan to=roma dist=240)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "hitdone"
+     },
+     {
+      "type": "near",
+      "tag": "ivan",
+      "to": "roma",
+      "dist": 240
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "complete",
+     "id": "o4"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "stop"
+    },
+    {
+     "a": "order",
+     "tag": "roma",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "roma"
+    },
+    {
+     "a": "face",
+     "tag": "roma",
+     "to": "ivan"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Ром, ты как? Сильно я тебя?",
+     "voice": "V_ch1a_07"
+    },
+    {
+     "a": "say",
+     "speaker": "roma",
+     "text": "Да это царапина! Чтобы стать солдатом — это пустяк.",
+     "voice": "V_ch1a_08"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Солдатом… Говорят, в полк с четырнадцати берут.",
+     "voice": "V_ch1a_09"
+    },
+    {
+     "a": "say",
+     "speaker": "roma",
+     "text": "Вот подрасту — и сразу в строй. Будем гулей бить!",
+     "voice": "V_ch1a_10"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "face",
+     "tag": "smith",
+     "to": "roma"
+    },
+    {
+     "a": "face",
+     "tag": "roma",
+     "to": "smith"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "smith"
+    },
+    {
+     "a": "say",
+     "speaker": "smith",
+     "text": "Рано вам ещё в строй, вояки. Ноги сперва отрастите.",
+     "voice": "V_ch1a_11",
+     "frame": "ivan,roma"
+    },
+    {
+     "a": "say",
+     "speaker": "roma",
+     "text": "Отрастим, дядя Кузьма! Ещё как отрастим!",
+     "voice": "V_ch1a_12",
+     "frame": "smith,ivan"
+    },
+    {
+     "a": "say",
+     "speaker": "smith",
+     "text": "Ну-ну. Отрастят они… Бегите уж.",
+     "voice": "V_ch1a_13",
+     "frame": "ivan,roma"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "face",
+     "tag": "roma",
+     "to": "ivan"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "roma"
+    },
+    {
+     "a": "say",
+     "speaker": "roma",
+     "text": "Ладно, пошли домой, а то родители распереживаются.",
+     "voice": "V_ch1a_14"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "run",
+     "place": "cell:21,26"
+    },
+    {
+     "a": "order",
+     "tag": "roma",
+     "type": "run",
+     "place": "cell:23,26"
+    },
+    {
+     "a": "wait",
+     "t": 2.5
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 1.2
+    },
+    {
+     "a": "wait",
+     "t": 1.4
+    },
+    {
+     "a": "teleport",
+     "tag": "ivan",
+     "place": "cell:22,26",
+     "dx": -0.38,
+     "dy": -0.33,
+     "face": "cell:22,29"
+    },
+    {
+     "a": "teleport",
+     "tag": "roma",
+     "place": "cell:22,26",
+     "dx": 0.38,
+     "dy": -0.33,
+     "face": "cell:22,29"
+    },
+    {
+     "a": "teleport",
+     "tag": "rmom",
+     "place": "cell:22,26",
+     "dx": -0.17,
+     "dy": 0.42
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "rmom"
+    },
+    {
+     "a": "face",
+     "tag": "roma",
+     "to": "rmom"
+    },
+    {
+     "a": "face",
+     "tag": "rmom",
+     "to": "roma"
+    },
+    {
+     "a": "camera",
+     "place": "cell:22,26"
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 1.2
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "anim",
+     "tag": "rmom",
+     "name": "Civ_Scold",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "rmom",
+     "text": "Рома! Опять по рынку носился? Весь в пыли! А ну марш домой!",
+     "voice": "V_ch1a_15",
+     "frame": "ivan,roma,rmom"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "face",
+     "tag": "rmom",
+     "to": "ivan"
+    },
+    {
+     "a": "anim",
+     "tag": "rmom",
+     "name": "Civ_Point",
+     "loop": false
+    },
+    {
+     "a": "say",
+     "speaker": "rmom",
+     "text": "А ты, Ваня, беги к маме — она уж вся извелась.",
+     "voice": "V_ch1a_16",
+     "frame": "ivan,roma,rmom"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "roma",
+     "type": "move",
+     "place": "cell:22,29"
+    },
+    {
+     "a": "wait",
+     "t": 0.45
+    },
+    {
+     "a": "order",
+     "tag": "rmom",
+     "type": "move",
+     "place": "cell:23,29"
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "officer",
+     "civ": true,
+     "noselect": true,
+     "immortal": true,
+     "name": "Отец",
+     "look": "dad",
+     "count": 1,
+     "at": "cell:40,25",
+     "tag": "dad"
+    },
+    {
+     "a": "teleport",
+     "tag": "dad",
+     "place": "cell:40,25"
+    },
+    {
+     "a": "teleport",
+     "tag": "mom",
+     "place": "cell:38,25"
+    },
+    {
+     "a": "face",
+     "tag": "dad",
+     "to": "mom"
+    },
+    {
+     "a": "face",
+     "tag": "mom",
+     "to": "dad"
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "Civ_Talk",
+     "loop": true
+    },
+    {
+     "a": "anim",
+     "tag": "dad",
+     "name": "Civ_Talk",
+     "loop": true
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "objective",
+     "id": "o5",
+     "text": "Идти домой"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:37,26",
+     "text": "Дом"
+    },
+    {
+     "a": "flag",
+     "name": "homego",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L224 all (flag homego) (area @F 520 tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "homego"
+     },
+     {
+      "type": "area",
+      "place": "cell:37,26",
+      "radius": 520,
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "complete",
+     "id": "o5"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:37,26",
+     "yaw": 0
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "dad"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Папа!!",
+     "voice": "V_ch1a_17",
+     "dur": 1.6
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "run",
+     "place": "cell:39,25"
+    },
+    {
+     "a": "wait",
+     "t": 1.6
+    },
+    {
+     "a": "face",
+     "tag": "mom",
+     "to": "ivan"
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "Civ_Scold",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "mom",
+     "text": "Иван! Ты где пропада…",
+     "voice": "V_ch1a_18",
+     "dur": 2.2
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "Civ_Look",
+     "loop": true
+    },
+    {
+     "a": "face",
+     "tag": "dad",
+     "to": "ivan"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "dad"
+    },
+    {
+     "a": "anim",
+     "tag": "dad",
+     "name": "Civ_Cheer",
+     "loop": false
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Ну привет, Иван! Почему не на посту? Одну маму оставил — она вся извелась.",
+     "voice": "V_ch1a_19"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "А я покинул позиции… для разведки обстановки!",
+     "voice": "V_ch1a_20"
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Ну, ты ослушался приказа. Поэтому — садись за стол и ешь суп. А ещё… вот тебе мой подарок.",
+     "voice": "V_ch1a_21"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:40,25",
+     "zoom": 730,
+     "yaw": -58
+    },
+    {
+     "a": "order",
+     "tag": "dad",
+     "type": "stop"
+    },
+    {
+     "a": "anim",
+     "tag": "dad",
+     "name": "Civ_Look",
+     "loop": true
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:40,25",
+     "anim": "Civ_Walk",
+     "dur": 0.85,
+     "dy": 0,
+     "slide": false,
+     "dx": -0.36,
+     "face": "cell:40,25"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "dad"
+    },
+    {
+     "a": "face",
+     "tag": "dad",
+     "to": "ivan"
+    },
+    {
+     "a": "hold",
+     "tag": "dad",
+     "what": "book"
+    },
+    {
+     "a": "anim",
+     "tag": "dad",
+     "name": "Civ_Give",
+     "loop": false,
+     "blend": 0.15
+    },
+    {
+     "a": "wait",
+     "t": 0.2
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_Take",
+     "loop": false
+    },
+    {
+     "a": "wait",
+     "t": 1.35
+    },
+    {
+     "a": "hold",
+     "tag": "dad",
+     "what": "off"
+    },
+    {
+     "a": "hold",
+     "tag": "ivan",
+     "what": "book"
+    },
+    {
+     "a": "wait",
+     "t": 1.2
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_HoldBook",
+     "loop": true
+    },
+    {
+     "a": "journal_unlock"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Ура! Блокнот! Спасибо, папа!",
+     "voice": "V_ch1a_22"
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Будешь записывать всё, что случилось за день. Как настоящий разведчик.",
+     "voice": "V_ch1a_23"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "flag",
+     "name": "totable",
+     "value": true
+    },
+    {
+     "a": "objective",
+     "id": "o6",
+     "text": "Зайти домой, к столу"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:39,31",
+     "text": "За стол"
+    },
+    {
+     "a": "hint",
+     "text": "Блокнот теперь у Ивана — кнопка справа вверху или клавиша J",
+     "dur": 8
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "anim",
+     "tag": "dad",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "order",
+     "tag": "mom",
+     "type": "move",
+     "place": "cell:39,28"
+    },
+    {
+     "a": "order",
+     "tag": "dad",
+     "type": "move",
+     "place": "cell:39,26"
+    }
+   ]
+  },
+  {
+   "name": "L276 all (flag totable) (area @I+1,0 85 tag=mom)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "totable"
+     },
+     {
+      "type": "area",
+      "place": "cell:39,28",
+      "radius": 85,
+      "tag": "mom"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "dad",
+     "type": "move",
+     "place": "cell:39,28"
+    },
+    {
+     "a": "traverse",
+     "tag": "mom",
+     "place": "cell:39,29",
+     "anim": "Civ_Walk",
+     "dur": 1.1,
+     "dy": 0,
+     "slide": false
+    },
+    {
+     "a": "traverse",
+     "tag": "mom",
+     "place": "cell:43,29",
+     "anim": "Civ_Walk",
+     "dur": 4,
+     "dy": 0,
+     "slide": false
+    },
+    {
+     "a": "traverse",
+     "tag": "mom",
+     "place": "cell:43,30",
+     "anim": "Civ_Walk",
+     "dur": 1.05,
+     "dy": 0,
+     "slide": false
+    },
+    {
+     "a": "traverse",
+     "tag": "mom",
+     "place": "cell:41,29",
+     "anim": "Civ_Walk",
+     "dur": 2.7,
+     "dy": 0,
+     "slide": false
+    },
+    {
+     "a": "traverse",
+     "tag": "mom",
+     "place": "cell:40,29",
+     "anim": "Civ_Walk",
+     "dur": 1.55,
+     "dy": 0.32,
+     "slide": false,
+     "dx": -0.165
+    },
+    {
+     "a": "step_to_seat",
+     "tag": "mom",
+     "place": "cell:40,30",
+     "anim": "Sit",
+     "seat": 3
+    },
+    {
+     "a": "sit",
+     "tag": "mom",
+     "place": "cell:40,30",
+     "anim": "Civ_SitTalk",
+     "blend": 0.42,
+     "seat": 3
+    },
+    {
+     "a": "flag",
+     "name": "family_inside",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L287 all (flag totable) (area @I+1,0 95 tag=dad)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "totable"
+     },
+     {
+      "type": "area",
+      "place": "cell:39,28",
+      "radius": 95,
+      "tag": "dad"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "traverse",
+     "tag": "dad",
+     "place": "cell:39,29",
+     "anim": "Civ_Walk",
+     "dur": 1.1,
+     "dy": 0,
+     "slide": false
+    },
+    {
+     "a": "traverse",
+     "tag": "dad",
+     "place": "cell:41,29",
+     "anim": "Civ_Walk",
+     "dur": 2,
+     "dy": 0,
+     "slide": false
+    },
+    {
+     "a": "traverse",
+     "tag": "dad",
+     "place": "cell:41,31",
+     "anim": "Civ_Walk",
+     "dur": 2,
+     "dy": 0,
+     "slide": false
+    },
+    {
+     "a": "traverse",
+     "tag": "dad",
+     "place": "cell:41,30",
+     "anim": "Civ_Walk",
+     "dur": 1.55,
+     "dy": -0.32,
+     "slide": false
+    },
+    {
+     "a": "traverse",
+     "tag": "dad",
+     "place": "cell:40,29",
+     "anim": "Civ_Walk",
+     "dur": 1.22,
+     "dy": 0.36,
+     "slide": false,
+     "dx": 0.165
+    },
+    {
+     "a": "step_to_seat",
+     "tag": "dad",
+     "place": "cell:40,30",
+     "anim": "Sit",
+     "seat": 2
+    },
+    {
+     "a": "sit",
+     "tag": "dad",
+     "place": "cell:40,30",
+     "anim": "Civ_SitEat",
+     "blend": 0.42,
+     "seat": 2
+    },
+    {
+     "a": "flag",
+     "name": "father_inside",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L297 all (flag family_inside) (flag father_inside) (area @T+-1,0 65 tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "family_inside"
+     },
+     {
+      "type": "flag",
+      "flag": "father_inside"
+     },
+     {
+      "type": "area",
+      "place": "cell:39,31",
+      "radius": 65,
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "complete",
+     "id": "o6"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:40,30",
+     "zoom": 730,
+     "yaw": 40
+    },
+    {
+     "a": "hold",
+     "tag": "ivan",
+     "what": "off"
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "stop"
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:40,31",
+     "anim": "Civ_Walk",
+     "dur": 1.55,
+     "dy": -0.36,
+     "slide": false,
+     "dx": 0.165
+    },
+    {
+     "a": "step_to_seat",
+     "tag": "ivan",
+     "place": "cell:40,30",
+     "anim": "Sit",
+     "seat": 0
+    },
+    {
+     "a": "sit",
+     "tag": "ivan",
+     "place": "cell:40,30",
+     "anim": "Civ_SitDown",
+     "blend": 0.12,
+     "seat": 0
+    },
+    {
+     "a": "wait",
+     "t": 1.09
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_SitEat",
+     "loop": true,
+     "blend": 0.28
+    },
+    {
+     "a": "wait",
+     "t": 1.5
+    },
+    {
+     "a": "say",
+     "speaker": "mom",
+     "text": "Я так понимаю, ты ненадолго?",
+     "voice": "V_ch1a_24"
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Конечно. На фронте рук не хватает, а эти святоши непонятно как давят. Ещё и гулей развелось в последнее время.",
+     "voice": "V_ch1a_25"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Папа, ты опять уйдёшь?",
+     "voice": "V_ch1a_26"
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Ну конечно. Мне дали час с вами встретиться — и опять надо идти. Вот такая ноша солдата.",
+     "voice": "V_ch1a_27"
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Ну ничего. Ещё два месяца — и можно на пенсию. Уже лет шесть с половиной служу, скоро и отдохнуть можно будет.",
+     "voice": "V_ch1a_28"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Мы будем ждать. С мамой.",
+     "voice": "V_ch1a_29"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_SitPray",
+     "loop": true
+    },
+    {
+     "a": "anim",
+     "tag": "dad",
+     "name": "Civ_SitPray",
+     "loop": true
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "Civ_SitPray",
+     "loop": true
+    },
+    {
+     "a": "wait",
+     "t": 1.2
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Спасибо королю за эту пищу.",
+     "voice": "V_ch1a_30"
+    },
+    {
+     "a": "say",
+     "speaker": "mom",
+     "text": "Спасибо королю за эту пищу.",
+     "voice": "V_ch1a_31"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Спасибо королю…",
+     "voice": "V_ch1a_32"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "anim",
+     "tag": "dad",
+     "name": "Civ_SitTalk",
+     "loop": true
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "Civ_SitEat",
+     "loop": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:39,31",
+     "zoom": 1380,
+     "yaw": 35
+    },
+    {
+     "a": "stand",
+     "tag": "ivan",
+     "walk": true
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:39,32",
+     "anim": "Civ_Walk",
+     "dur": 2,
+     "dy": 0,
+     "slide": false
+    },
+    {
+     "a": "camera",
+     "place": "cell:38,32",
+     "zoom": 680,
+     "yaw": 145
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:38,32",
+     "anim": "Civ_Walk",
+     "dur": 1.38,
+     "dy": 0,
+     "slide": false,
+     "dx": -0.115
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:38,32",
+     "anim": "Civ_ChairTurn",
+     "dur": 1,
+     "dy": 0,
+     "slide": false,
+     "dx": -0.115,
+     "sync": true,
+     "face": "cell:39,32"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_SitDown",
+     "loop": false,
+     "blend": 0.001
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:38,32",
+     "anim": "Civ_SitDown",
+     "dur": 1.35,
+     "dy": 0,
+     "slide": false,
+     "dx": -0.275,
+     "sync": true,
+     "face": "cell:39,32"
+    },
+    {
+     "a": "sit",
+     "tag": "ivan",
+     "place": "cell:38,32",
+     "anim": "Civ_SitWrite",
+     "blend": 0.1
+    },
+    {
+     "a": "hold",
+     "tag": "ivan",
+     "what": "book"
+    },
+    {
+     "a": "wait",
+     "t": 0.65
+    },
+    {
+     "a": "journal",
+     "id": "ch1_day",
+     "title": "Сегодня",
+     "text": "Сегодня с Ромкой бегали на рынок. Играли в камешки — я попал ему прямо в лоб, а он сказал: царапина, солдату пустяк. Все наши хотят в солдаты, и Ромка, и я.\nВечером вернулся папа! Подарил мне этот блокнот — теперь буду записывать всё, что случилось за день.\nЕли суп из грибов и корней, и даже картошка была.\nПапа сказал: ещё два месяца — и на пенсию. Мы с мамой будем ждать.",
+     "sketch": "T_Sketch_SoupAtHome"
+    },
+    {
+     "a": "journal_write",
+     "id": "ch1_day"
+    }
+   ]
+  },
+  {
+   "name": "L342 journal_closed",
+   "when": {
+    "type": "journal_closed"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_SitRead",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "mom",
+     "text": "Иван, пойдём проводим отца.",
+     "voice": "V_ch1a_33"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Иду, мам!",
+     "voice": "V_ch1a_34"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "hold",
+     "tag": "ivan",
+     "what": "off"
+    },
+    {
+     "a": "stand",
+     "tag": "ivan",
+     "walk": true
+    },
+    {
+     "a": "stand",
+     "tag": "dad"
+    },
+    {
+     "a": "stand",
+     "tag": "mom"
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "objective",
+     "id": "o7",
+     "text": "Проводить отца"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:37,26",
+     "text": "Проводить"
+    },
+    {
+     "a": "flag",
+     "name": "seeoff",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L357 all (flag seeoff) (area @F 150 tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "seeoff"
+     },
+     {
+      "type": "area",
+      "place": "cell:37,26",
+      "radius": 150,
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "complete",
+     "id": "o7"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 0.35
+    },
+    {
+     "a": "wait",
+     "t": 0.45
+    },
+    {
+     "a": "camera",
+     "place": "cell:37,26"
+    },
+    {
+     "a": "teleport",
+     "tag": "ivan",
+     "place": "cell:37,26",
+     "face": "cell:39,26"
+    },
+    {
+     "a": "teleport",
+     "tag": "mom",
+     "place": "cell:36,26",
+     "face": "cell:39,26"
+    },
+    {
+     "a": "teleport",
+     "tag": "dad",
+     "place": "cell:39,26",
+     "face": "cell:37,26"
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 0.45
+    },
+    {
+     "a": "wait",
+     "t": 0.5
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Ну, вояка, остаёшься за старшего. Береги маму.",
+     "voice": "V_ch1a_35"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Есть беречь маму!",
+     "voice": "V_ch1a_36"
+    },
+    {
+     "a": "say",
+     "speaker": "mom",
+     "text": "Возвращайся живым. Слышишь?",
+     "voice": "V_ch1a_37"
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Куда я денусь. Два месяца — и я дома насовсем.",
+     "voice": "V_ch1a_38"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "dad",
+     "name": "Civ_Wave",
+     "loop": false
+    },
+    {
+     "a": "wait",
+     "t": 1.2
+    },
+    {
+     "a": "anim",
+     "tag": "dad",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "order",
+     "tag": "dad",
+     "type": "move",
+     "place": "cell:48,26"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "face": "cell:48,26"
+    },
+    {
+     "a": "face",
+     "tag": "mom",
+     "face": "cell:48,26"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_Wave",
+     "loop": false
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "Civ_Wave",
+     "loop": false
+    },
+    {
+     "a": "flag",
+     "name": "dad_leaving",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L385 all (flag dad_leaving) (area @U+0,-1 145 tag=dad)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "dad_leaving"
+     },
+     {
+      "type": "area",
+      "place": "cell:48,26",
+      "radius": 145,
+      "tag": "dad"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 1.5
+    },
+    {
+     "a": "wait",
+     "t": 1.6
+    },
+    {
+     "a": "kill",
+     "tag": "dad"
+    },
+    {
+     "a": "teleport",
+     "tag": "mom",
+     "place": "cell:43,30",
+     "face": "cell:40,31"
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "Civ_Look",
+     "loop": true
+    },
+    {
+     "a": "sit",
+     "tag": "ivan",
+     "place": "cell:40,30",
+     "anim": "Civ_SitRead",
+     "seat": 0
+    },
+    {
+     "a": "camera",
+     "place": "cell:40,31"
+    },
+    {
+     "a": "peace",
+     "on": false
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 1.5,
+     "title": "Через несколько минут"
+    },
+    {
+     "a": "wait",
+     "t": 2
+    },
+    {
+     "a": "sfx",
+     "name": "S_DistantMineFall",
+     "volume": 0.65,
+     "place": "cell:45,26"
+    },
+    {
+     "a": "wait",
+     "t": 2.35
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Мам… что это?",
+     "voice": "V_ch1a_39"
+    },
+    {
+     "a": "say",
+     "speaker": "mom",
+     "text": "Не знаю, сынок… Сиди тихо. Может, в шахте обвал.",
+     "voice": "V_ch1a_40"
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "Civ_Fear",
+     "loop": true
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "sfx",
+     "name": "S_Pistol",
+     "volume": 0.4
+    },
+    {
+     "a": "wait",
+     "t": 0.8
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "officer",
+     "civ": true,
+     "noselect": true,
+     "immortal": true,
+     "name": "Отец",
+     "look": "dad",
+     "count": 1,
+     "at": "cell:40,25",
+     "tag": "dad"
+    },
+    {
+     "a": "order",
+     "tag": "dad",
+     "type": "run",
+     "place": "cell:38,28"
+    },
+    {
+     "a": "flag",
+     "name": "dad_returning",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L408 all (flag dad_returning) (area @I 155 tag=dad)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "dad_returning"
+     },
+     {
+      "type": "area",
+      "place": "cell:38,28",
+      "radius": 155,
+      "tag": "dad"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "sfx",
+     "name": "S_LidThud",
+     "volume": 0.8
+    },
+    {
+     "a": "stand",
+     "tag": "ivan"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "dad"
+    },
+    {
+     "a": "face",
+     "tag": "mom",
+     "to": "dad"
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Надо убираться из цитадели! Сейчас же!",
+     "voice": "V_ch1a_41"
+    },
+    {
+     "a": "say",
+     "speaker": "mom",
+     "text": "Что случилось?!",
+     "voice": "V_ch1a_42"
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "На нас напал Декрет королевы… но они какие-то странные. Дёрганые.",
+     "voice": "V_ch1a_43"
+    },
+    {
+     "a": "say",
+     "speaker": "dad",
+     "text": "Уводи Ивана! Быстро!",
+     "voice": "V_ch1a_44"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "mom",
+     "type": "run",
+     "place": "cell:43,32"
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "move",
+     "place": "cell:43,31"
+    },
+    {
+     "a": "flag",
+     "name": "heading_to_wardrobe",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L422 all (flag heading_to_wardrobe) (area @Y 135 tag=mom) (area @Y+0,-1 130 tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "heading_to_wardrobe"
+     },
+     {
+      "type": "area",
+      "place": "cell:43,32",
+      "radius": 135,
+      "tag": "mom"
+     },
+     {
+      "type": "area",
+      "place": "cell:43,31",
+      "radius": 130,
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "camera",
+     "place": "cell:44,32",
+     "zoom": 990,
+     "yaw": 77,
+     "pitch": -49
+    },
+    {
+     "a": "traverse",
+     "tag": "mom",
+     "place": "cell:45,32",
+     "anim": "Civ_Walk",
+     "dur": 1.38,
+     "dy": -0.1,
+     "slide": false,
+     "dx": -0.4
+    },
+    {
+     "a": "traverse",
+     "tag": "mom",
+     "place": "cell:45,32",
+     "anim": "Civ_Walk",
+     "dur": 0.7,
+     "dy": 0.32,
+     "slide": false,
+     "dx": -0.4,
+     "end_yaw": 180
+    },
+    {
+     "a": "traverse",
+     "tag": "mom",
+     "place": "cell:45,32",
+     "anim": "Civ_WardrobeBrace",
+     "dur": 0.8,
+     "dy": 0.32,
+     "slide": false,
+     "dx": -0.48,
+     "sync": true
+    },
+    {
+     "a": "slide_wardrobe",
+     "place": "cell:44,32",
+     "dx": -0.76,
+     "dur": 2.2,
+     "tag": "mom"
+    },
+    {
+     "a": "sfx",
+     "name": "S_WardrobeDrag",
+     "volume": 0.62,
+     "place": "cell:44,32"
+    },
+    {
+     "a": "traverse",
+     "tag": "mom",
+     "place": "cell:44,32",
+     "anim": "Civ_WardrobePush",
+     "dur": 2.2,
+     "dy": 0.32,
+     "slide": false,
+     "dx": -0.24,
+     "sync": true
+    },
+    {
+     "a": "anim",
+     "tag": "mom",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "face",
+     "tag": "mom",
+     "to": "ivan"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "mom"
+    },
+    {
+     "a": "say",
+     "speaker": "mom",
+     "text": "Иван, беги и не оглядывайся. А я помогу отцу. Мы тебя найдём, и всё будет хорошо. Только беги.",
+     "voice": "V_ch1a_45_take3",
+     "frame": "ivan"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Нет, мам! Я вернусь… с солдатами!",
+     "voice": "V_ch1a_46",
+     "frame": "mom"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "mom",
+     "type": "run",
+     "place": "cell:38,28"
+    },
+    {
+     "a": "camera",
+     "place": "cell:44,32",
+     "zoom": 910,
+     "yaw": 77,
+     "pitch": -49
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:44,32",
+     "anim": "Civ_Walk",
+     "dur": 1.9,
+     "dy": 0.26,
+     "slide": false,
+     "end_yaw": 90
+    },
+    {
+     "a": "camera",
+     "place": "cell:44,33",
+     "zoom": 835,
+     "yaw": 83,
+     "pitch": -58
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:44,32",
+     "anim": "Civ_CrackTurnIn",
+     "dur": 0.8,
+     "dy": 0.26,
+     "slide": false,
+     "yaw": 80,
+     "sync": true,
+     "face": "cell:44,34"
+    },
+    {
+     "a": "sfx",
+     "name": "S_CrackCloth",
+     "volume": 0.46,
+     "place": "cell:44,33"
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:44,34",
+     "anim": "Civ_Squeeze",
+     "dur": 4.8,
+     "dy": -0.34,
+     "slide": false,
+     "yaw": 80,
+     "sync": true,
+     "face": "cell:44,35"
+    },
+    {
+     "a": "camera",
+     "place": "cell:44,34",
+     "zoom": 900,
+     "yaw": 83,
+     "pitch": -53
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:44,34",
+     "anim": "Civ_CrackTurnOut",
+     "dur": 0.8,
+     "dy": -0.34,
+     "slide": false,
+     "sync": true,
+     "face": "cell:44,36"
+    },
+    {
+     "a": "traverse",
+     "tag": "ivan",
+     "place": "cell:44,34",
+     "anim": "Civ_Walk",
+     "dur": 0.85,
+     "dy": 0.22,
+     "slide": false,
+     "face": "cell:44,36"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "move",
+     "place": "cell:44,36"
+    },
+    {
+     "a": "camera",
+     "place": "cell:44,36",
+     "zoom": 980,
+     "yaw": 83,
+     "pitch": -53
+    },
+    {
+     "a": "wait",
+     "t": 1.45
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 0.7
+    },
+    {
+     "a": "wait",
+     "t": 0.85
+    },
+    {
+     "a": "next",
+     "mission": "ch1b"
+    }
+   ]
+  }
+ ],
+ "fade_start": true,
+ "map": [
+  "######################################################",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh##",
+  "#..A....l.....P.......l.............l...o.x.......hh##",
+  "#.B.........n...............z...............j.....hh##",
+  "#hhh.L.hhhhhhhhh..hhhhhhhhhhhhhhh...hhhhhhhhhh.V.hhh##",
+  "#hhh...hhhhhhhhh..hhhhhhhhhhhhhhh.l.hhhhhhhhhh...hhh##",
+  "#hhh...hhhhhhhhho.hhhhhhhhhhhhhhh...hhhhhhhhhh.j.hhh##",
+  "#hhh.l.hhhhhhhhh..hhhhhhhhhhhhhhh...hhhhhhhhhh...hhh##",
+  "#hhh...hhhhhhhhh.zhhhhhhhhhhhhhhh...hhhhhhhhhh...hhh##",
+  "#hhh...hhhhhhhhh..hhhhhhhhhhhhhhh...hhhhhhhhhh...hhh##",
+  "#hhh...hhhhhhj...z..o...................x.jhhh..zhhh##",
+  "#hhhj..hhhhhh..m...m...m...N..m...m...m....hhh...hhh##",
+  "#hhh...hhhhhh..............................hhh...hhh##",
+  "#hhh..........x..........n.M.....d...............hhh##",
+  "#hhh.............o...g.....w.............z.......hhh##",
+  "#hhh...hhhhhh................n.............hhh...hhh##",
+  "#hhh...hhhhhh..m...m...m..Cm...m...m...m...hhhl..hhh##",
+  "#hhh...hhhhhhjn............G.............djhhh...hhh##",
+  "#hhh..lhhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhh...hhh##",
+  "#hhh...hhhhhhhhhhhhhh.l.hhhhhhhhhhhhhhhhhhhhhh..ohhh##",
+  "#hhh.v.hhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhh...hhh##",
+  "#hhh...hhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhh...hhh##",
+  "#....O...l...............S..j.W........D.l.......hhh##",
+  "#..o..........x......H...........d..F.......o....hhh##",
+  "#hhh...hhhhhhhhhhhhhh+hhhhhhhhhhhhhhh+hhhhhhhh.U.hhh##",
+  "#hhhhhhhhhhhhhhhhhrprrrkbhhhhhhhhhhhhIrrvkpbph...hhh##",
+  "#hhhhhhhhhhhhhhhhhbrrRrrrhhhhhhhhhhhhrrrrrrrbh...hhh##",
+  "#hhhhhhhhhhhhhhhhhrrtrrrrhhhhhhhhhhhhrrtrrKreh.j.hhh##",
+  "#hhhhhhhhhhhhhhhhhlrrrruehhhhhhhhhhhhluTrrrrrh...hhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhcQrrrYabh..xhhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh!hh...hhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh....f..x.hhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhho........hhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh........Z..z..hhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhh.......J.v...hhhhhhhhhhh##",
+  "############################.E........################",
+  "############################z.v..o....################",
+  "######################################################",
+  "######################################################"
+ ]
+}

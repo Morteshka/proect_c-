@@ -1,0 +1,159 @@
+mission ch3a "Глава 3. Другая сторона монеты"
+side QD
+seed 31
+start black
+rules economy=off waves=off ai=off trains=off gas=off morale=off fog=on dialogue_camera=on supplies=0
+speaker sofia "Софья" QD medic voice=irina pitch=3 look=girl
+speaker mother "Мама" QD medic voice=irina pitch=-2 look=rmom
+
+map:
+  ###############
+  #hhhhhhhhh#####
+  #hbrhtrrkh#####
+  #hur+rMrrh..o.#
+  #hbrhnrrph...z#
+  #hh+hh+hhh:..v#
+  #.l.d...l2....#
+  #........W....#
+  #l.....P.....m#
+  #.owA.........#
+  #......n.....d#
+  ###############
+
+units:
+  player kid @A tag=sofia name=Софья look=girl immortal
+  player civilian @M tag=mother name=Мама look=rmom noselect
+  player civilian @M+1,0 tag=neighbor name=Соседка look=woman_d noselect
+  player civilian @M+0,-1 tag=victim name=Сосед look=man_c noselect
+  player civilian @P+-3,0 tag=child look=girl noselect wander radius=1
+  player civilian @P+6,-1 tag=porter name=Водонос look=man_c noselect passive
+  player civilian @M+2,0 tag=lodger name=Жилица look=woman_d noselect passive
+
+on start:
+  hud selection
+  peace on
+  lore @A+-2,-1 "Объявление у фонаря" "Ключ от верхней заслонки после отбоя остаётся у смотрителя. Если лампа горит синим, на смену идут через нижний двор. Детям за заслонку нельзя." model=notice id=cell:6,8 page=10
+  lore @W+1,0 "Талоны водоноса" "Литр на питьё, второй на стирку. Домам у вентиляционной трубы выдавать горячую воду последними. У них и без неё к вечеру натоплено." model=tickets id=cell:10,8 page=11
+  lore @M+-3,-1 "На полях букваря" "«Мама говорит, что Роза смотрит даже там, где не горят фонари. Я нарисую ей в окошке лампу. Вдруг она тоже боится темноты»." model=ledger id=cell:4,3 page=12
+  face tag=victim to=neighbor
+  face tag=neighbor to=victim
+  camera @A zoom=1500 yaw=-70
+  fade in 1.8 "Другая сторона монеты" "Цитадель королевы · пятнадцать лет назад"
+  wait 2
+  say mother "Соня! Домой, я тебя жду!"
+  wait lines
+  select tag=sofia
+  objective cup "Забрать кружку у раздаточного столика"
+  point @W dy=-0.22 "Кружка у фонаря"
+  hint "Раздаточный столик у правого края дома. Букварь остался в спальне, за дверью напротив колодца." 7
+  flag go_cup
+
+on all (flag go_cup) (area @W 86 tag=sofia dy=-0.22):
+  order tag=sofia stop
+  complete cup
+  point off
+  cinema on
+  camera @W+0,-1 zoom=800 yaw=-74 pitch=-48
+  traverse tag=sofia @W+0,-1 dx=0.10 dy=0.02 face=@W+0,-2 anim=Civ_Walk dur=0.96
+  anim tag=sofia Civ_Take once blend=0.12
+  sfx S_TagClink_0 0.27 at=@W+0,-1
+  wait 0.55
+  capture dream_cup_counter look_at=@W+0,-1
+  wait 0.75
+  anim tag=sofia none
+  camera @W+-2,-1 zoom=1480 yaw=-72 pitch=-58
+  cinema off
+  select tag=sofia
+  objective home "Вернуться к маме"
+  point @M+1,0 dy=0.32 "Домой"
+  flag cup_collected
+
+on all (flag cup_collected) (area @M+1,0 85 tag=sofia dy=0.32):
+  complete home
+  cinema on
+  point off
+  order tag=sofia stop
+  approach tag=sofia to=mother dist=105
+  face tag=mother to=sofia
+  face tag=sofia to=mother
+  camera @M zoom=850 yaw=-55
+  say mother "Уже фонари зажгли. Ты где пропадала?" frame=sofia
+  say sofia "На соседней улице. Хотела познакомиться с девочками. Завтра они опять придут?"
+  say mother "А к нам почему не пришла? Почему ты нас бросила?"
+  say sofia "Что? Мам, я же здесь."
+  wait lines
+  sfx S_AmbCreak1 0.37 at=@M+2,-1
+  face tag=lodger @M+2,-1
+  anim tag=lodger Civ_Fear once
+  order tag=porter move @P+-2,1
+  face tag=mother @M+2,-1
+  wait 1.45
+  lighting night
+  peace off
+  wait 0.85
+  face tag=mother to=sofia
+  say mother "Ты здесь. А мы умерли, Соня." mood=weak
+  say sofia "Мама, о чём ты говоришь?" mood=fear frame=mother,neighbor,victim
+  wait lines
+  fade out 0.30 opacity=0.34
+  wait 0.31
+  camera @M+1,0 zoom=1350 yaw=-66 pitch=-64
+  story_fire @M+2,-1 dy=-0.09 width=192 height=162 dur=5.15
+  sfx S_CitadelFireFirst 0.55 at=@M+2,-1
+  sfx S_DistantMineFall 0.41 at=@P
+  fade in 0.85
+  order tag=neighbor move @M+1,-1
+  order tag=lodger move @P+2,1
+  order tag=child move @P+-4,2
+  anim tag=victim Civ_CrouchIdle
+  attire tag=mother bloodstained
+  wait 2
+  capture dream_first_fire look_at=@M
+  wait 1.75
+  face tag=mother to=sofia
+  anim tag=sofia Civ_Fall once
+  wait 0.82
+  traverse tag=sofia @M+0,1 dx=0.31 dy=0.14 face=@M anim=Civ_BackCrawl dur=1.7 sync=on
+  anim tag=sofia Civ_CrouchIdle blend=0.46
+  fade out 0.42 opacity=0.56
+  wait 0.43
+  camera @M zoom=690 yaw=169 pitch=-42
+  attire tag=mother none
+  lighting morning
+  fade in 0.76
+  wait 0.85
+  face tag=mother to=sofia
+  anim tag=mother Civ_Give once
+  capture dream_mother_clear look_at=@M
+  say mother "Дай мне руку, маленькая." frame=sofia,neighbor,victim
+  wait lines
+  wait 1.3
+  fade out 0.28 opacity=0.57
+  wait 0.30
+  camera @M+1,0 zoom=1410 yaw=-66 pitch=-64
+  lighting night
+  story_fire @M+2,-1 dy=-0.09 width=253 height=205 dur=16
+  story_fire @M+2,0 dx=0.16 dy=-0.08 yaw=26 width=158 height=119 dur=16 fallen
+  sfx S_CitadelFireReturn 0.65 at=@M+2,0
+  corpse tag=victim anim=Death
+  corpse tag=neighbor anim=Death
+  sfx S_Debris1 0.35 at=@M+2,-1
+  spawn ghouls ghoul @P+-1,0 tag=beast passive immortal
+  order tag=beast move @M+0,2
+  attire tag=mother bloodstained
+  fade in 0.72
+  wait 1.0
+  sfx S_GGrowl1 0.37 at=@M+0,2
+  wait 1.25
+  wait 0.75
+  capture dream_second_fire look_at=@M
+  wait 1.15
+  camera @M zoom=690 yaw=169 pitch=-42
+  wait 0.86
+  capture dream_mother_ash look_at=@M
+  say sofia "Мама!" mood=shout frame=mother,neighbor,victim
+  wait lines
+  wait 1.0
+  fade out 0.87
+  wait 1.0
+  next ch3b

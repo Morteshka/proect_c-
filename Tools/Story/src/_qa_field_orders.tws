@@ -1,0 +1,28 @@
+mission _qa_field_orders "Проверка полевых команд"
+side KL
+rules economy=off waves=off ai=off trains=off fog=off supplies=1000
+units:
+  player trapper @base tag=tracker
+  player officer @base+1,0 tag=officer
+  player engineer @base+2,0 tag=engineer
+  player banner @base+3,0 tag=banner
+on start:
+  hud commands bayonet selection
+  camera @base zoom=1520 yaw=-68
+  select tag=tracker
+  wait 4
+  capture field_trapper
+  wait 0.6
+  select tag=officer
+  wait 3
+  capture field_officer
+  wait 0.6
+  select tag=engineer
+  wait 3
+  capture field_engineer
+  wait 0.6
+  select tag=banner
+  wait 3
+  capture field_banner
+  wait 1
+  win "Проверка завершена"

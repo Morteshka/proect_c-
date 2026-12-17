@@ -1,0 +1,11 @@
+Сессии 48-51 — звуки из свободных записей (OpenGameArt.org, лицензия CC0 — можно без указания авторства; указываем из уважения):
+* old-man-cough — AntumDeluge (Jordan Irwin), CC0: https://opengameart.org/content/old-man-cough
+* sick noises (sickness.wav) — CC0: https://opengameart.org/content/sick-noises
+* 80 CC0 creature SFX (cough, eat, grunt, hurt, monster, troll) — rubberduck, CC0: https://opengameart.org/content/80-cc0-creature-sfx
+* Zombies sound pack — artisticdude, CC0: https://opengameart.org/content/zombies-sound-pack
+* zombie moans — CC0: https://opengameart.org/content/zombie-moans
+* hungry ghoul — CC0: https://opengameart.org/content/hungry-ghoul
+* ghost monster voice moaning growling (GhostMoans) — qubodup, CC0: https://opengameart.org/content/ghost-monster-voice-moaning-growling
+* zombie noises and moans — CC0: https://opengameart.org/content/zombie-noises-and-moans
+Затвор, обойма, дробовик, патрон — записи сессии 39 (см. CREDITS_s39.txt).
+Бред гулей — синтез речи Piper (MIT) с обработкой.

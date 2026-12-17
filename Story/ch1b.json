@@ -1,0 +1,2251 @@
+{
+ "id": "ch1b",
+ "title": "Глава 1. Потеря — бегство",
+ "side": "KL",
+ "seed": 11,
+ "rules": {
+  "economy": false,
+  "waves": false,
+  "ai": false,
+  "trains": false,
+  "gas": false,
+  "morale": false,
+  "fog": true,
+  "dialogue_camera": true,
+  "supplies": 0
+ },
+ "briefing": "",
+ "speakers": {
+  "ivan": {
+   "name": "Иван",
+   "faction": "KL",
+   "class": "officer",
+   "voice": "irina",
+   "pitch": -2,
+   "look": "ivan"
+  },
+  "shield": {
+   "name": "Щитовик",
+   "faction": "KL",
+   "class": "shield",
+   "voice": "dmitri",
+   "pitch": -2
+  },
+  "medic": {
+   "name": "Медик",
+   "faction": "KL",
+   "class": "medic",
+   "voice": "denis",
+   "pitch": 0
+  },
+  "sol": {
+   "name": "Солдат",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "ruslan",
+   "pitch": 1
+  },
+  "sol2": {
+   "name": "Солдат",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "dmitri",
+   "pitch": 2
+  },
+  "rescued": {
+   "name": "Раненый солдат",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "dmitri",
+   "pitch": 2
+  },
+  "tim": {
+   "name": "Тимофей",
+   "faction": "KL",
+   "class": "officer",
+   "voice": "ruslan",
+   "pitch": -3,
+   "look": "timofey"
+  }
+ },
+ "places": {},
+ "units": [
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "immortal": true,
+   "name": "Иван",
+   "look": "ivan",
+   "scale": 0.8,
+   "count": 1,
+   "at": "cell:44,36",
+   "tag": "ivan"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "look": "man_b",
+   "count": 1,
+   "at": "cell:30,38",
+   "tag": "body"
+  },
+  {
+   "faction": "ghouls",
+   "class": "ghoul",
+   "passive": true,
+   "look": "infected_qd_a",
+   "count": 1,
+   "at": "cell:31,38",
+   "tag": "g0"
+  }
+ ],
+ "triggers": [
+  {
+   "name": "L64 start",
+   "when": {
+    "type": "start"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "lore",
+     "place": "cell:42,36",
+     "title": "Затёртая табличка у дворов",
+     "text": "При обвале верхней улицы держаться вдоль несущих стоек. Белая насечка на камне означает выход, две косые — тупик. У нижнего водосбора ждать проводника. Не возвращаться за вещами.",
+     "model": "slate",
+     "page": 3
+    },
+    {
+     "a": "lore",
+     "place": "cell:5,25",
+     "title": "Мелом на листе фанеры",
+     "text": "С третьей смены. В западном дворе нас было девять, двоих увели к медикам. Кто выбрался через склады, оставьте имя здесь.\nКлим. Вера. Сашка из литейной. Нина и дети. После последней строки мелом проведена черта.",
+     "model": "slate",
+     "page": 4
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "hud",
+     "parts": "selection bars"
+    },
+    {
+     "a": "journal_unlock",
+     "quiet": true
+    },
+    {
+     "a": "teleport",
+     "tag": "body",
+     "place": "cell:30,38",
+     "dx": -0.33,
+     "dy": 0.16,
+     "face": "cell:28,39"
+    },
+    {
+     "a": "corpse",
+     "tag": "body",
+     "anim": "Death",
+     "shadow": true
+    },
+    {
+     "a": "teleport",
+     "tag": "g0",
+     "place": "cell:30,38",
+     "dx": 0.47,
+     "dy": -0.18,
+     "face": "cell:29,39"
+    },
+    {
+     "a": "anim",
+     "tag": "g0",
+     "name": "Ghoul_Feed",
+     "loop": true
+    },
+    {
+     "a": "shadow",
+     "tag": "g0",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:44,36",
+     "zoom": 1350,
+     "yaw": 160,
+     "pitch": -58
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 1.2
+    },
+    {
+     "a": "wait",
+     "t": 1.25
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "objective",
+     "id": "o1",
+     "text": "Найти солдат — позвать на помощь"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:30,38",
+     "text": "Осмотреть дальний двор"
+    }
+   ]
+  },
+  {
+   "name": "L83 area @E 420 tag=ivan",
+   "when": {
+    "type": "area",
+    "place": "cell:30,38",
+    "radius": 420,
+    "tag": "ivan"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "stop"
+    },
+    {
+     "a": "camera",
+     "place": "cell:31,38",
+     "zoom": 1150,
+     "yaw": 160,
+     "pitch": -58
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "face": "cell:30,38"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Помогите! Мои родители в беде, пожалуйста…",
+     "voice": "V_ch1b_01",
+     "frame": "g0,body"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "capture",
+     "name": "ch1b_yard_hidden",
+     "look_tag": "g0"
+    },
+    {
+     "a": "wait",
+     "t": 0.5
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "…",
+     "voice": "V_ch1b_02",
+     "dur": 1.2,
+     "frame": "g0,body"
+    },
+    {
+     "a": "sfx",
+     "name": "S_Growl0",
+     "volume": 0.9,
+     "place": "cell:31,38"
+    },
+    {
+     "a": "shadow",
+     "tag": "g0",
+     "on": false,
+     "dur": 1.5
+    },
+    {
+     "a": "shadow",
+     "tag": "body",
+     "on": false,
+     "dur": 1.5
+    },
+    {
+     "a": "traverse",
+     "tag": "g0",
+     "place": "cell:30,38",
+     "anim": "Ghoul_Rise",
+     "dur": 1.5,
+     "dy": -0.18,
+     "slide": false,
+     "dx": 0.47,
+     "sync": true,
+     "face": "cell:29,39"
+    },
+    {
+     "a": "face",
+     "tag": "g0",
+     "to": "ivan",
+     "anim": "Ghoul_Turn",
+     "dur": 1.1
+    },
+    {
+     "a": "capture",
+     "name": "ch1b_yard_revealed",
+     "look_tag": "g0"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "g0",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "approach",
+     "tag": "g0",
+     "to": "ivan",
+     "dist": 220
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_Fall",
+     "loop": false
+    },
+    {
+     "a": "wait",
+     "t": 1.2
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_BackCrawl",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Не подходи! Не подходи!",
+     "voice": "V_ch1b_03",
+     "frame": "g0"
+    },
+    {
+     "a": "wait",
+     "t": 1.2
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "shield",
+     "noselect": true,
+     "immortal": true,
+     "passive": true,
+     "name": "Щитовик",
+     "count": 1,
+     "at": "cell:36,37",
+     "tag": "shield"
+    },
+    {
+     "a": "approach",
+     "tag": "shield",
+     "to": "g0",
+     "dist": 170,
+     "run": true
+    },
+    {
+     "a": "flag",
+     "name": "shield_on_way",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L112 all (flag shield_on_way) (near tag=shield to=g0 dist=245)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "shield_on_way"
+     },
+     {
+      "type": "near",
+      "tag": "shield",
+      "to": "g0",
+      "dist": 245
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "camera",
+     "place": "cell:31,38",
+     "frame": "shield,g0,ivan",
+     "zoom": 850,
+     "yaw": -108,
+     "pitch": -63
+    },
+    {
+     "a": "shield_rescue",
+     "tag": "shield",
+     "at": "g0",
+     "toward": "ivan"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_Cower",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "shield",
+     "text": "Стоять!..",
+     "voice": "V_ch1b_04",
+     "dur": 1.4,
+     "frame": "ivan"
+    },
+    {
+     "a": "say",
+     "speaker": "shield",
+     "text": "Здесь пацан! Медика сюда!",
+     "voice": "V_ch1b_05",
+     "frame": "ivan"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "medic",
+     "noselect": true,
+     "immortal": true,
+     "name": "Медик",
+     "count": 1,
+     "at": "cell:36,37",
+     "tag": "medic"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "soldier",
+     "noselect": true,
+     "immortal": true,
+     "name": "Солдат",
+     "count": 1,
+     "at": "cell:37,37",
+     "tag": "sol"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "soldier",
+     "noselect": true,
+     "immortal": true,
+     "name": "Солдат",
+     "count": 1,
+     "at": "cell:37,38",
+     "tag": "sol2"
+    },
+    {
+     "a": "approach",
+     "tag": "medic",
+     "to": "ivan",
+     "dist": 95,
+     "run": true
+    },
+    {
+     "a": "order",
+     "tag": "sol",
+     "type": "run",
+     "place": "cell:34,39"
+    },
+    {
+     "a": "order",
+     "tag": "sol2",
+     "type": "run",
+     "place": "cell:35,38"
+    },
+    {
+     "a": "flag",
+     "name": "medic_on_way",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L128 all (flag medic_on_way) (near tag=medic to=ivan dist=145)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "medic_on_way"
+     },
+     {
+      "type": "near",
+      "tag": "medic",
+      "to": "ivan",
+      "dist": 145
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "face",
+     "tag": "medic",
+     "to": "ivan"
+    },
+    {
+     "a": "anim",
+     "tag": "medic",
+     "name": "Medic_Bandage",
+     "loop": true
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_CrouchIdle",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "medic",
+     "text": "Так, парень, ушибы — ерунда, перевяжу. Нам надо убираться: в цитадели объявлена эвакуация. Как тебя зовут и что ты тут делаешь?",
+     "voice": "V_ch1b_06",
+     "frame": "ivan,shield"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Ив… Иван меня зовут. Я бежал за вами, за помощью. На моих родителей напали, помогите им!",
+     "voice": "V_ch1b_07"
+    },
+    {
+     "a": "say",
+     "speaker": "sol",
+     "text": "Нет у нас на это времени. Нам бы самим убраться.",
+     "voice": "V_ch1b_08"
+    },
+    {
+     "a": "say",
+     "speaker": "shield",
+     "text": "Что ты говоришь? Мы здесь, чтобы защищать гражданских. Это долг. Я для этого и щит сюда принёс.",
+     "voice": "V_ch1b_09"
+    },
+    {
+     "a": "say",
+     "speaker": "medic",
+     "text": "Он прав. Идём.",
+     "voice": "V_ch1b_10"
+    },
+    {
+     "a": "say",
+     "speaker": "sol2",
+     "text": "Я с вами.",
+     "voice": "V_ch1b_11"
+    },
+    {
+     "a": "say",
+     "speaker": "sol",
+     "text": "Чёрт с вами… Пошли. Иван, показывай путь.",
+     "voice": "V_ch1b_12"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "medic",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "passive",
+     "tag": "shield",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "complete",
+     "id": "o1"
+    },
+    {
+     "a": "objective",
+     "id": "o2",
+     "text": "Вести солдат к дому — держаться позади них"
+    },
+    {
+     "a": "hint",
+     "text": "Идите по стрелке за щитовиком — покажите отряду дорогу к дому",
+     "dur": 10
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:48,27",
+     "text": "Домой — в обход"
+    },
+    {
+     "a": "order",
+     "tag": "shield",
+     "type": "run",
+     "place": "cell:48,26"
+    },
+    {
+     "a": "order",
+     "tag": "sol",
+     "type": "run",
+     "place": "cell:47,27"
+    },
+    {
+     "a": "order",
+     "tag": "sol2",
+     "type": "run",
+     "place": "cell:49,27"
+    },
+    {
+     "a": "order",
+     "tag": "medic",
+     "type": "run",
+     "place": "cell:48,28"
+    },
+    {
+     "a": "flag",
+     "name": "go1",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L156 all (flag go1) (area @U 500 tag=ivan) (area @U+0,-1 165 tag=shield) (area @U+-1,0 165 tag=sol) (area @U+1,0 165 tag=sol2)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "go1"
+     },
+     {
+      "type": "area",
+      "place": "cell:48,27",
+      "radius": 500,
+      "tag": "ivan"
+     },
+     {
+      "type": "area",
+      "place": "cell:48,26",
+      "radius": 165,
+      "tag": "shield"
+     },
+     {
+      "type": "area",
+      "place": "cell:47,27",
+      "radius": 165,
+      "tag": "sol"
+     },
+     {
+      "type": "area",
+      "place": "cell:49,27",
+      "radius": 165,
+      "tag": "sol2"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "face",
+     "tag": "shield",
+     "face": "cell:48,20"
+    },
+    {
+     "a": "brace",
+     "tag": "shield",
+     "on": true
+    },
+    {
+     "a": "order",
+     "tag": "sol",
+     "type": "stop"
+    },
+    {
+     "a": "order",
+     "tag": "sol2",
+     "type": "stop"
+    },
+    {
+     "a": "order",
+     "tag": "medic",
+     "type": "stop"
+    },
+    {
+     "a": "camera",
+     "place": "cell:48,25",
+     "zoom": 2500,
+     "yaw": -4,
+     "pitch": -68
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "officer",
+     "civ": true,
+     "noselect": true,
+     "passive": true,
+     "look": "woman_d",
+     "count": 1,
+     "at": "cell:47,28",
+     "tag": "flee_woman"
+    },
+    {
+     "a": "order",
+     "tag": "flee_woman",
+     "type": "run",
+     "place": "cell:44,35"
+    },
+    {
+     "a": "wait",
+     "t": 0.3
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "officer",
+     "civ": true,
+     "noselect": true,
+     "passive": true,
+     "look": "man_a",
+     "count": 1,
+     "at": "cell:48,25",
+     "tag": "flee_man"
+    },
+    {
+     "a": "order",
+     "tag": "flee_man",
+     "type": "run",
+     "place": "cell:46,26"
+    },
+    {
+     "a": "wait",
+     "t": 0.38
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "officer",
+     "civ": true,
+     "noselect": true,
+     "passive": true,
+     "look": "kid_c",
+     "count": 1,
+     "at": "cell:49,28",
+     "tag": "flee_child"
+    },
+    {
+     "a": "order",
+     "tag": "flee_child",
+     "type": "run",
+     "place": "cell:49,31"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "count": 1,
+     "at": "cell:47,22",
+     "tag": "w1_west"
+    },
+    {
+     "a": "hurt",
+     "tag": "w1_west",
+     "frac": 0.28
+    },
+    {
+     "a": "attack",
+     "tag": "w1_west",
+     "at": "sol"
+    },
+    {
+     "a": "wait",
+     "t": 0.31
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "count": 1,
+     "at": "cell:49,21",
+     "tag": "w1_east"
+    },
+    {
+     "a": "hurt",
+     "tag": "w1_east",
+     "frac": 0.28
+    },
+    {
+     "a": "attack",
+     "tag": "w1_east",
+     "at": "sol2"
+    },
+    {
+     "a": "wait",
+     "t": 0.36
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "count": 1,
+     "at": "cell:48,24",
+     "tag": "w1_middle"
+    },
+    {
+     "a": "hurt",
+     "tag": "w1_middle",
+     "frac": 0.28
+    },
+    {
+     "a": "attack",
+     "tag": "w1_middle",
+     "at": "shield"
+    },
+    {
+     "a": "capture",
+     "name": "ch1b_north_flight",
+     "look_tag": "shield"
+    },
+    {
+     "a": "say",
+     "speaker": "sol",
+     "text": "Гули! Трое, с севера!",
+     "voice": "V_ch1b_13"
+    },
+    {
+     "a": "say",
+     "speaker": "medic",
+     "text": "Щитовик, прикрой!",
+     "voice": "V_ch1b_14"
+    },
+    {
+     "a": "hint",
+     "text": "Щитовик поднял щит — гули не могут к нему подступиться. Держите Ивана за его спиной",
+     "dur": 8
+    },
+    {
+     "a": "flag",
+     "name": "w1",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L189 all (flag w1) (fewer tag=w1_west 1) (fewer tag=w1_east 1) (fewer tag=w1_middle 1)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "w1"
+     },
+     {
+      "type": "fewer",
+      "n": 1,
+      "tag": "w1_west"
+     },
+     {
+      "type": "fewer",
+      "n": 1,
+      "tag": "w1_east"
+     },
+     {
+      "type": "fewer",
+      "n": 1,
+      "tag": "w1_middle"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "capture",
+     "name": "ch1b_north_clear",
+     "look_tag": "shield"
+    },
+    {
+     "a": "brace",
+     "tag": "shield",
+     "on": false
+    },
+    {
+     "a": "say",
+     "speaker": "shield",
+     "text": "Чисто! Дальше, на север!",
+     "voice": "V_ch1b_15"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:48,9",
+     "text": "За отрядом"
+    },
+    {
+     "a": "order",
+     "tag": "shield",
+     "type": "run",
+     "place": "cell:49,7"
+    },
+    {
+     "a": "order",
+     "tag": "sol",
+     "type": "run",
+     "place": "cell:47,7"
+    },
+    {
+     "a": "order",
+     "tag": "sol2",
+     "type": "run",
+     "place": "cell:48,6"
+    },
+    {
+     "a": "order",
+     "tag": "medic",
+     "type": "run",
+     "place": "cell:49,8"
+    },
+    {
+     "a": "flag",
+     "name": "go2",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L202 all (flag go2) (area @V+0,2 240 tag=ivan) (area @V+0,-1 145 tag=sol2) (area @V+-1,0 165 tag=sol) (area @V+1,0 300 tag=shield) (area @V+1,1 500 tag=medic)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "go2"
+     },
+     {
+      "type": "area",
+      "place": "cell:48,9",
+      "radius": 240,
+      "tag": "ivan"
+     },
+     {
+      "type": "area",
+      "place": "cell:48,6",
+      "radius": 145,
+      "tag": "sol2"
+     },
+     {
+      "type": "area",
+      "place": "cell:47,7",
+      "radius": 165,
+      "tag": "sol"
+     },
+     {
+      "type": "area",
+      "place": "cell:49,7",
+      "radius": 300,
+      "tag": "shield"
+     },
+     {
+      "type": "area",
+      "place": "cell:49,8",
+      "radius": 500,
+      "tag": "medic"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "rules",
+     "set": {
+      "dialogue_camera": false
+     }
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "stop"
+    },
+    {
+     "a": "passive",
+     "tag": "shield",
+     "on": true
+    },
+    {
+     "a": "passive",
+     "tag": "sol",
+     "on": true
+    },
+    {
+     "a": "passive",
+     "tag": "sol2",
+     "on": true
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:44,6",
+     "tag": "w2"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:44,5",
+     "tag": "w2"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:42,6",
+     "tag": "w2"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:42,5",
+     "tag": "w2"
+    },
+    {
+     "a": "face",
+     "tag": "w2",
+     "face": "cell:40,6"
+    },
+    {
+     "a": "face",
+     "tag": "sol2",
+     "face": "cell:43,6"
+    },
+    {
+     "a": "camera",
+     "place": "cell:45,6",
+     "zoom": 2350,
+     "yaw": 85,
+     "pitch": -68
+    },
+    {
+     "a": "say",
+     "speaker": "sol2",
+     "text": "Тише. За углом гули.",
+     "voice": "V_ch1b_16_take2"
+    },
+    {
+     "a": "traverse",
+     "tag": "sol",
+     "place": "cell:47,6",
+     "anim": "Rifle_Walk",
+     "dur": 1.2,
+     "dy": 0,
+     "slide": false
+    },
+    {
+     "a": "anim",
+     "tag": "sol",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "face",
+     "tag": "sol",
+     "face": "cell:43,6"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "grenade",
+     "tag": "sol",
+     "place": "cell:43,6",
+     "at": "w2"
+    },
+    {
+     "a": "say",
+     "speaker": "sol",
+     "text": "Граната!",
+     "voice": "V_ch1b_17"
+    },
+    {
+     "a": "flag",
+     "name": "w2",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L226 all (flag w2) (fewer tag=w2 1)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "w2"
+     },
+     {
+      "type": "fewer",
+      "n": 1,
+      "tag": "w2"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "passive",
+     "tag": "sol",
+     "on": false
+    },
+    {
+     "a": "passive",
+     "tag": "sol2",
+     "on": false
+    },
+    {
+     "a": "passive",
+     "tag": "shield",
+     "on": false
+    },
+    {
+     "a": "say",
+     "speaker": "medic",
+     "text": "Живы? Двигаем!",
+     "voice": "V_ch1b_18"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "rules",
+     "set": {
+      "dialogue_camera": true
+     }
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:6,7",
+     "text": "Через западную улицу"
+    },
+    {
+     "a": "order",
+     "tag": "shield",
+     "type": "run",
+     "place": "cell:6,8"
+    },
+    {
+     "a": "order",
+     "tag": "sol",
+     "type": "run",
+     "place": "cell:5,7"
+    },
+    {
+     "a": "order",
+     "tag": "sol2",
+     "type": "run",
+     "place": "cell:7,7"
+    },
+    {
+     "a": "order",
+     "tag": "medic",
+     "type": "run",
+     "place": "cell:6,6"
+    },
+    {
+     "a": "flag",
+     "name": "go3",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L242 all (flag go3) (area @L 500 tag=ivan) (area @L+0,1 235 tag=shield) (area @L 420 tag=medic)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "go3"
+     },
+     {
+      "type": "area",
+      "place": "cell:6,7",
+      "radius": 500,
+      "tag": "ivan"
+     },
+     {
+      "type": "area",
+      "place": "cell:6,8",
+      "radius": 235,
+      "tag": "shield"
+     },
+     {
+      "type": "area",
+      "place": "cell:6,7",
+      "radius": 420,
+      "tag": "medic"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "rules",
+     "set": {
+      "auto_grenades": false
+     }
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "medic",
+     "type": "stop"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "soldier",
+     "noselect": true,
+     "name": "Раненый солдат",
+     "count": 1,
+     "at": "cell:7,10",
+     "tag": "rescued"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "officer",
+     "civ": true,
+     "noselect": true,
+     "passive": true,
+     "name": "Тимофей",
+     "look": "timofey",
+     "count": 1,
+     "at": "cell:7,12",
+     "tag": "tim"
+    },
+    {
+     "a": "face",
+     "tag": "rescued",
+     "face": "cell:7,8"
+    },
+    {
+     "a": "face",
+     "tag": "tim",
+     "face": "cell:7,14"
+    },
+    {
+     "a": "down",
+     "tag": "rescued",
+     "protected": true,
+     "waiting": true
+    },
+    {
+     "a": "down",
+     "tag": "tim",
+     "protected": true,
+     "waiting": true
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "count": 1,
+     "at": "cell:5,11",
+     "tag": "w3"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "count": 1,
+     "at": "cell:5,12",
+     "tag": "w3"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "count": 1,
+     "at": "cell:6,12",
+     "tag": "w3"
+    },
+    {
+     "a": "hurt",
+     "tag": "w3",
+     "frac": 0.28
+    },
+    {
+     "a": "attack",
+     "tag": "w3",
+     "at": "shield"
+    },
+    {
+     "a": "objective",
+     "id": "o3",
+     "text": "Спасти солдата и офицера"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:6,7",
+     "text": "За щитовиком"
+    },
+    {
+     "a": "flag",
+     "name": "aid_safety",
+     "value": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:7,11",
+     "frame": "shield,rescued,tim",
+     "zoom": 1690,
+     "yaw": 63,
+     "pitch": -64
+    },
+    {
+     "a": "wait",
+     "t": 0.35
+    },
+    {
+     "a": "say",
+     "speaker": "rescued",
+     "text": "А-а! Меня зацепило!",
+     "voice": "V_ch1b_19"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:6,9",
+     "frame": "medic,rescued",
+     "zoom": 1820,
+     "yaw": 18,
+     "pitch": -68
+    },
+    {
+     "a": "say",
+     "speaker": "medic",
+     "text": "Держись!",
+     "voice": "V_ch1b_20_take2"
+    },
+    {
+     "a": "hint",
+     "text": "Оставайтесь за щитовиком, пока медик перевязывает раненых.",
+     "dur": 10
+    },
+    {
+     "a": "flag",
+     "name": "w3",
+     "value": true
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "flag",
+     "name": "aid_close",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L272 all (flag aid_safety) (noflag aid_done) (area @L 145 tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "aid_safety"
+     },
+     {
+      "type": "noflag",
+      "flag": "aid_done"
+     },
+     {
+      "type": "area",
+      "place": "cell:6,7",
+      "radius": 145,
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    }
+   ]
+  },
+  {
+   "name": "L275 all (flag aid_close) (noflag aid_done) (any (receiving_aid tag=rescued) (receiving_aid tag=tim))",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "aid_close"
+     },
+     {
+      "type": "noflag",
+      "flag": "aid_done"
+     },
+     {
+      "type": "any",
+      "of": [
+       {
+        "type": "receiving_aid",
+        "tag": "rescued"
+       },
+       {
+        "type": "receiving_aid",
+        "tag": "tim"
+       }
+      ]
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "camera",
+     "place": "cell:7,11",
+     "frame": "rescued,tim",
+     "zoom": 1430,
+     "yaw": 73,
+     "pitch": -66
+    }
+   ]
+  },
+  {
+   "name": "L278 all (flag w3) (fewer tag=w3 1) (standing tag=rescued) (standing tag=tim)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "w3"
+     },
+     {
+      "type": "fewer",
+      "n": 1,
+      "tag": "w3"
+     },
+     {
+      "type": "standing",
+      "tag": "rescued"
+     },
+     {
+      "type": "standing",
+      "tag": "tim"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "rules",
+     "set": {
+      "auto_grenades": true
+     }
+    },
+    {
+     "a": "flag",
+     "name": "aid_done",
+     "value": true
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "complete",
+     "id": "o3"
+    },
+    {
+     "a": "camera",
+     "place": "cell:6,10",
+     "frame": "shield,medic,rescued,tim",
+     "zoom": 1910,
+     "yaw": 0,
+     "pitch": -68
+    },
+    {
+     "a": "say",
+     "speaker": "shield",
+     "text": "Последних добили! Вперёд, к дому парня!",
+     "voice": "V_ch1b_21"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:6,25",
+     "text": "Почти пришли"
+    },
+    {
+     "a": "order",
+     "tag": "shield",
+     "type": "run",
+     "place": "cell:7,25"
+    },
+    {
+     "a": "order",
+     "tag": "sol",
+     "type": "run",
+     "place": "cell:6,24"
+    },
+    {
+     "a": "order",
+     "tag": "sol2",
+     "type": "run",
+     "place": "cell:5,25"
+    },
+    {
+     "a": "order",
+     "tag": "medic",
+     "type": "run",
+     "place": "cell:6,26"
+    },
+    {
+     "a": "order",
+     "tag": "tim",
+     "type": "run",
+     "place": "cell:7,26"
+    },
+    {
+     "a": "order",
+     "tag": "rescued",
+     "type": "run",
+     "place": "cell:5,26"
+    },
+    {
+     "a": "flag",
+     "name": "go4",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L295 all (flag go4) (area @O 325 tag=ivan) (area @O+1,0 190 tag=shield)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "go4"
+     },
+     {
+      "type": "area",
+      "place": "cell:6,25",
+      "radius": 325,
+      "tag": "ivan"
+     },
+     {
+      "type": "area",
+      "place": "cell:7,25",
+      "radius": 190,
+      "tag": "shield"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:10,26",
+     "tag": "w4"
+    },
+    {
+     "a": "spawn",
+     "faction": "ghouls",
+     "class": "ghoul",
+     "immortal": true,
+     "passive": true,
+     "count": 1,
+     "at": "cell:11,25",
+     "tag": "w4"
+    },
+    {
+     "a": "flag",
+     "name": "street_pair",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L300 all (flag street_pair) (visible tag=w4 count=2)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "street_pair"
+     },
+     {
+      "type": "visible",
+      "tag": "w4",
+      "count": 2
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "rules",
+     "set": {
+      "dialogue_camera": false
+     }
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "stop"
+    },
+    {
+     "a": "order",
+     "tag": "shield",
+     "type": "stop"
+    },
+    {
+     "a": "order",
+     "tag": "sol",
+     "type": "stop"
+    },
+    {
+     "a": "order",
+     "tag": "sol2",
+     "type": "stop"
+    },
+    {
+     "a": "order",
+     "tag": "medic",
+     "type": "stop"
+    },
+    {
+     "a": "camera",
+     "place": "cell:9,24",
+     "zoom": 2010,
+     "yaw": -82,
+     "pitch": -64
+    },
+    {
+     "a": "wait",
+     "t": 0.45
+    },
+    {
+     "a": "say",
+     "speaker": "sol",
+     "text": "Ещё двое! На улице!",
+     "voice": "V_ch1b_22",
+     "frame": "ivan,shield,w4"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "rules",
+     "set": {
+      "dialogue_camera": true
+     }
+    },
+    {
+     "a": "passive",
+     "tag": "w4",
+     "on": false
+    },
+    {
+     "a": "immortal",
+     "tag": "w4",
+     "on": false
+    },
+    {
+     "a": "hurt",
+     "tag": "w4",
+     "frac": 0.28
+    },
+    {
+     "a": "attack",
+     "tag": "w4",
+     "at": "shield"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "flag",
+     "name": "w4",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L322 all (flag w4) (fewer tag=w4 1)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "w4"
+     },
+     {
+      "type": "fewer",
+      "n": 1,
+      "tag": "w4"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "close_house",
+     "place": "cell:38,28",
+     "to": "Y+2,0"
+    },
+    {
+     "a": "medic_auto",
+     "tag": "medic",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "shield",
+     "type": "run",
+     "place": "cell:38,26"
+    },
+    {
+     "a": "order",
+     "tag": "medic",
+     "type": "run",
+     "place": "cell:39,25"
+    },
+    {
+     "a": "order",
+     "tag": "sol",
+     "type": "run",
+     "place": "cell:37,25"
+    },
+    {
+     "a": "order",
+     "tag": "sol2",
+     "type": "run",
+     "place": "cell:36,26"
+    },
+    {
+     "a": "order",
+     "tag": "tim",
+     "type": "run",
+     "place": "cell:35,26"
+    },
+    {
+     "a": "order",
+     "tag": "rescued",
+     "type": "run",
+     "place": "cell:34,26"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:37,26",
+     "text": "Дом Ивана"
+    },
+    {
+     "a": "flag",
+     "name": "approach_home",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L334 all (flag approach_home) (area @F+1,0 215 tag=shield) (area @F+2,-1 215 tag=medic)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "approach_home"
+     },
+     {
+      "type": "area",
+      "place": "cell:38,26",
+      "radius": 215,
+      "tag": "shield"
+     },
+     {
+      "type": "area",
+      "place": "cell:39,25",
+      "radius": 215,
+      "tag": "medic"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "flag",
+     "name": "at_home",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L337 all (flag at_home) (area @F 340 tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "at_home"
+     },
+     {
+      "type": "area",
+      "place": "cell:37,26",
+      "radius": 340,
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "complete",
+     "id": "o2"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:37,26",
+     "zoom": 1330,
+     "yaw": 52
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "shield"
+    },
+    {
+     "a": "say",
+     "speaker": "shield",
+     "text": "Стой! Мы сами посмотрим.",
+     "voice": "V_ch1b_23",
+     "frame": "ivan,sol,shield"
+    },
+    {
+     "a": "say",
+     "speaker": "sol",
+     "text": "Постой со мной, парень. Они посмотрят и скажут, как там. Ради твоей же безопасности.",
+     "voice": "V_ch1b_24",
+     "frame": "ivan,sol"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "shield",
+     "type": "move",
+     "place": "cell:38,28"
+    },
+    {
+     "a": "order",
+     "tag": "medic",
+     "type": "move",
+     "place": "cell:39,29"
+    },
+    {
+     "a": "order",
+     "tag": "sol",
+     "type": "move",
+     "place": "cell:36,26"
+    },
+    {
+     "a": "face",
+     "tag": "sol",
+     "to": "ivan"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_Look",
+     "loop": true
+    },
+    {
+     "a": "flag",
+     "name": "home_search",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L354 all (flag home_search) (area @I 85 tag=shield) (area @I+1,1 95 tag=medic)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "home_search"
+     },
+     {
+      "type": "area",
+      "place": "cell:38,28",
+      "radius": 85,
+      "tag": "shield"
+     },
+     {
+      "type": "area",
+      "place": "cell:39,29",
+      "radius": 95,
+      "tag": "medic"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 1.8
+    },
+    {
+     "a": "order",
+     "tag": "shield",
+     "type": "move",
+     "place": "cell:38,26"
+    },
+    {
+     "a": "flag",
+     "name": "home_report",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L359 all (flag home_report) (area @F+1,0 125 tag=shield)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "home_report"
+     },
+     {
+      "type": "area",
+      "place": "cell:38,26",
+      "radius": 125,
+      "tag": "shield"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "face",
+     "tag": "shield",
+     "to": "ivan"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "shield"
+    },
+    {
+     "a": "say",
+     "speaker": "shield",
+     "text": "Как бы мне ни хотелось тебе это говорить… Они мертвы. В доме два гуля в форме Декрета королевы. И солдат с женщиной. Мне очень жаль.",
+     "voice": "V_ch1b_25",
+     "frame": "ivan,shield"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_Mourn",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Нет… Нет, это неправда. Я не верю!",
+     "voice": "V_ch1b_26"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Почему я опоздал?! Надо было быстрее!.. Почему вы это допустили?!",
+     "voice": "V_ch1b_27"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "approach",
+     "tag": "tim",
+     "to": "ivan",
+     "dist": 105
+    },
+    {
+     "a": "flag",
+     "name": "tim_approach",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L371 all (flag tim_approach) (near tag=tim to=ivan dist=135)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "tim_approach"
+     },
+     {
+      "type": "near",
+      "tag": "tim",
+      "to": "ivan",
+      "dist": 135
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "tim"
+    },
+    {
+     "a": "face",
+     "tag": "tim",
+     "to": "ivan"
+    },
+    {
+     "a": "anim",
+     "tag": "tim",
+     "name": "Civ_CrouchIdle",
+     "loop": true
+    },
+    {
+     "a": "wait",
+     "t": 0.5
+    },
+    {
+     "a": "say",
+     "speaker": "tim",
+     "text": "Иван, я Тимофей. На западной улице твой отряд спас мне жизнь. Теперь мы побудем рядом. Можешь ничего не говорить.",
+     "voice": "V_ch1b_28_take2"
+    },
+    {
+     "a": "say",
+     "speaker": "tim",
+     "text": "На сегодня у тебя будет койка. А если потом захочешь пойти в армию, я помогу попасть на учёбу. Сейчас тебе ничего решать не надо.",
+     "voice": "V_ch1b_29_take2"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Я останусь с вами. А когда вырасту… хочу научиться защищать людей.",
+     "voice": "V_ch1b_30_take2"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "tim",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 3,
+     "title": "Конец первой главы",
+     "sub": "Потеря"
+    },
+    {
+     "a": "wait",
+     "t": 4
+    },
+    {
+     "a": "next",
+     "mission": "ch2a"
+    }
+   ]
+  }
+ ],
+ "fade_start": true,
+ "map": [
+  "######################################################",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh.....hhhhhhh##",
+  "#..A....l.i...P.......l.q.....i.....l...o.x.......hh##",
+  "#.B.........n...............z...............j.....hh##",
+  "#hhh.L.hhhhhhhhh~~hhhhhhhhhhhhhhh~~~hhhhhhhhhh.V.hhh##",
+  "#hhh...hhhhhhhhh..hhhhhhhhhhhhhhh.l.hhhhhhhhhh...hhh##",
+  "#hhh..xhhhhhhhhho.hhhhhhhhhhhhhhh...hhhhhhhhhh.j.hhh##",
+  "#hhh.l.hhhhhhhhh..hhhhhhhhhhhhhhh...hhhhhhhhhh...hhh##",
+  "#hhh...hhhhhhhhh.zhhhhhhhhhhhhhhh...hhhhhhhhhh.x.hhh##",
+  "#hhh...hhhhhhhhh..hhhhhhhhhhhhhhh...hhhhhhhhhh...hhh##",
+  "#hhh.q.hhhhhhj...z..o...................x.jhhh..zhhh##",
+  "#hhhj..hhhhhh..m...m...m...N..m...m...m....hhh...hhh##",
+  "#hhh...hhhhhh...x...........o..............hhh...hhh##",
+  "#hhh..........x.....i....n.M.....d....x.....~..i.hhh##",
+  "#hhh.............o...g.....w........i....z..~....hhh##",
+  "#hhh.i.hhhhhh................n.............hhh...hhh##",
+  "#hhh...hhhhhh..m...m...m..Cm...m...m...m...hhhl..hhh##",
+  "#hhh...hhhhhhjn............G.............djhhh...hhh##",
+  "#hhh..lhhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhh...hhh##",
+  "#hhh...hhhhhhhhhhhhhh.l.hhhhhhhhhhhhhhhhhhhhhh..ohhh##",
+  "#hhh...hn2l:dhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhh.q.hhh##",
+  "#hhh...h.....hhhhhhhh~~~hhhhhhhhhhhhhhhhhhhhhh...hhh##",
+  "#....O......i............S..j.W........D.l..~....hhh##",
+  "#..o..........x......H....i.........F.......~....hhh##",
+  "#hhh...hv...hhhhhhhhh+hhhhhhhhhhhhhhh+hhhhhhhh.U.hhh##",
+  "#hhhhhhhhhhhhhhhhhrprrrkbhhhhhhhhhhhhIrrvkpbph...hhh##",
+  "#hhhhhhhhhhhhhhhhhbrrRrrrhhhhhhhhhhhhrrrrrrrbh...hhh##",
+  "#hhhhhhhhhhhhhhhhhrrtrrrrhhhhhhhhhhhhrrtrrKreh.j.hhh##",
+  "#hhhhhhhhhhhhhhhhhlrrrruehhhhhhhhhhhhluTrrrrrh...hhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhcQrrrYabh..xhhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh!hh...hhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh....f..x.hhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhho........hhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh........Z..z..hhh##",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhh.......J.v...hhhhhhhhhhh##",
+  "############################.E........################",
+  "############################z.v..o....################",
+  "######################################################",
+  "######################################################"
+ ]
+}

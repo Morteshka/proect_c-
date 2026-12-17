@@ -1,0 +1,2716 @@
+{
+ "id": "ch3c",
+ "title": "Станция Март",
+ "side": "QD",
+ "seed": 33,
+ "rules": {
+  "economy": false,
+  "waves": false,
+  "ai": false,
+  "trains": false,
+  "gas": false,
+  "morale": false,
+  "fog": true,
+  "dialogue_camera": true,
+  "supplies": 0
+ },
+ "briefing": "",
+ "speakers": {
+  "sofia": {
+   "name": "Софья",
+   "faction": "QD",
+   "class": "medic",
+   "voice": "irina",
+   "pitch": 1,
+   "look": "woman_c"
+  },
+  "orderly": {
+   "name": "Санитар",
+   "faction": "QD",
+   "class": "soldier",
+   "voice": "denis",
+   "pitch": -1
+  },
+  "patient": {
+   "name": "Раненый сапёр",
+   "faction": "QD",
+   "class": "engineer",
+   "voice": "ruslan",
+   "pitch": 1
+  },
+  "guard": {
+   "name": "Дежурный",
+   "faction": "QD",
+   "class": "soldier",
+   "voice": "dmitri",
+   "pitch": -2
+  },
+  "ivan": {
+   "name": "Иван",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "denis",
+   "pitch": 0,
+   "look": "ivan19"
+  },
+  "laundry": {
+   "name": "Прачка",
+   "faction": "QD",
+   "class": "officer",
+   "voice": "irina",
+   "pitch": -2,
+   "look": "rmom"
+  },
+  "switchman": {
+   "name": "Телефонист",
+   "faction": "QD",
+   "class": "officer",
+   "voice": "ruslan",
+   "pitch": -2,
+   "look": "man_d"
+  },
+  "waiting": {
+   "name": "Анна",
+   "faction": "QD",
+   "class": "officer",
+   "voice": "irina",
+   "pitch": 1,
+   "look": "woman_d"
+  },
+  "conductor": {
+   "name": "Проводник",
+   "faction": "QD",
+   "class": "officer",
+   "voice": "dmitri",
+   "pitch": 1,
+   "look": "man_b"
+  }
+ },
+ "places": {},
+ "units": [
+  {
+   "faction": "player",
+   "class": "medic",
+   "immortal": true,
+   "passive": true,
+   "name": "Софья",
+   "look": "woman_c",
+   "count": 1,
+   "at": "cell:17,9",
+   "tag": "sofia"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "noselect": true,
+   "passive": true,
+   "name": "Санитар",
+   "count": 1,
+   "at": "cell:14,10",
+   "tag": "orderly"
+  },
+  {
+   "faction": "player",
+   "class": "engineer",
+   "noselect": true,
+   "passive": true,
+   "name": "Сапёр",
+   "count": 1,
+   "at": "cell:4,9",
+   "tag": "patient"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Дежурный",
+   "count": 1,
+   "at": "cell:23,9",
+   "tag": "guard"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "noselect": true,
+   "passive": true,
+   "name": "Связист",
+   "count": 1,
+   "at": "cell:11,9",
+   "tag": "second"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Носильщик",
+   "look": "man_b",
+   "count": 1,
+   "at": "cell:19,10",
+   "tag": "porter"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Путеец",
+   "look": "man_d",
+   "count": 1,
+   "at": "cell:26,9",
+   "tag": "railworker"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Кочегар",
+   "look": "man_a",
+   "count": 1,
+   "at": "cell:6,4",
+   "tag": "stoker"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Прачка",
+   "look": "rmom",
+   "count": 1,
+   "at": "cell:12,5",
+   "tag": "laundry"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Пассажирка",
+   "look": "woman_c",
+   "count": 1,
+   "at": "cell:29,5",
+   "tag": "evacuee"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Регистратор",
+   "look": "man_c",
+   "count": 1,
+   "at": "cell:28,5",
+   "tag": "clerk"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Телефонист",
+   "look": "man_d",
+   "count": 1,
+   "at": "cell:35,4",
+   "tag": "switchman"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Анна",
+   "look": "woman_d",
+   "count": 1,
+   "at": "cell:44,4",
+   "tag": "waiting"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "scale": 0.8,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Сенька",
+   "look": "kid_c",
+   "count": 1,
+   "at": "cell:38,11",
+   "tag": "child"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Проводник",
+   "look": "man_b",
+   "count": 1,
+   "at": "cell:42,10",
+   "tag": "conductor"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Багажник",
+   "look": "man_c",
+   "count": 1,
+   "at": "cell:35,10",
+   "tag": "baggage"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Раненый путеец",
+   "look": "man_c",
+   "count": 1,
+   "at": "cell:36,10",
+   "tag": "walking_wounded"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Посыльный",
+   "look": "man_a",
+   "count": 1,
+   "at": "cell:20,11",
+   "tag": "dispatch_runner"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "immortal": true,
+   "passive": true,
+   "name": "Грузчик",
+   "look": "man_d",
+   "count": 1,
+   "at": "cell:39,11",
+   "tag": "platform_hand"
+  }
+ ],
+ "triggers": [
+  {
+   "name": "L64 start",
+   "when": {
+    "type": "start"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "lore",
+     "place": "cell:17,11",
+     "title": "Плакат западного перрона",
+     "text": "Лазарет за западной аркой. Тележки под погрузку ставить вдоль рельсов, оставляя проход для носилок. По караульному журналу этот перрон до войны служил для отправки соли.\nНа полях приписали: у крайнего фонаря опять течёт с потолка. Не класть там бинты.",
+     "model": "notice",
+     "page": 20,
+     "id": "cell:17,3"
+    },
+    {
+     "a": "lore",
+     "place": "cell:13,11",
+     "title": "Тетрадь перевязочной",
+     "text": "Март. Отправить в церковь ведомость бинтов и запрос на две бочки чистой воды. Большую часть вчерашнего запаса ушло на промывку глаз у путейцев. Виной пыль из восточной трубы. У троих под масками стекло осталось целым, а повязки почернели.",
+     "model": "ledger",
+     "page": 21,
+     "id": "cell:13,6"
+    },
+    {
+     "a": "lore",
+     "place": "cell:9,14",
+     "title": "Надпись у служебного спуска",
+     "text": "Лестницу вырубили до прокладки рельсов. Ниже развилки идти по белым меткам на потолке. Когда насос замолкает, считай ступени вслух. На двадцать третьей в камне трещина.",
+     "model": "slate",
+     "page": 22,
+     "id": "cell:9,9"
+    },
+    {
+     "a": "lore",
+     "place": "cell:13,9",
+     "title": "Коробка с бирками",
+     "text": "На бумажных полосках проступают фамилии. На обороте чьей-то рукой написано: «Я сказала им, что обещала вернуть вещи семьям». Последние две бирки выписаны на людей из нижней палаты.",
+     "model": "tags",
+     "page": 23,
+     "id": "cell:11,6"
+    },
+    {
+     "a": "lore",
+     "place": "cell:11,18",
+     "title": "Метки обходчика",
+     "text": "Две короткие черты показывают ход к часовне. Длинная белая черта ведёт к запасному коллектору. После осыпи только этот путь остался открытым.",
+     "model": "slate",
+     "page": 24,
+     "id": "cell:11,13"
+    },
+    {
+     "a": "hud",
+     "parts": "selection bars"
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "attire",
+     "tag": "sofia",
+     "style": "sister"
+    },
+    {
+     "a": "sit",
+     "tag": "evacuee",
+     "place": "cell:29,5",
+     "anim": "Civ_Sit"
+    },
+    {
+     "a": "face",
+     "tag": "clerk",
+     "to": "evacuee"
+    },
+    {
+     "a": "anim",
+     "tag": "clerk",
+     "name": "Civ_Point",
+     "loop": false
+    },
+    {
+     "a": "face",
+     "tag": "laundry",
+     "face": "cell:12,3"
+    },
+    {
+     "a": "anim",
+     "tag": "laundry",
+     "name": "Civ_Take",
+     "loop": false
+    },
+    {
+     "a": "sit",
+     "tag": "waiting",
+     "place": "cell:44,4",
+     "anim": "Civ_Sit"
+    },
+    {
+     "a": "face",
+     "tag": "child",
+     "to": "baggage"
+    },
+    {
+     "a": "face",
+     "tag": "switchman",
+     "face": "cell:36,3"
+    },
+    {
+     "a": "anim",
+     "tag": "switchman",
+     "name": "Civ_Point",
+     "loop": false
+    },
+    {
+     "a": "face",
+     "tag": "conductor",
+     "to": "walking_wounded"
+    },
+    {
+     "a": "anim",
+     "tag": "conductor",
+     "name": "Civ_Point",
+     "loop": false
+    },
+    {
+     "a": "order",
+     "tag": "baggage",
+     "type": "move",
+     "place": "cell:34,11"
+    },
+    {
+     "a": "medic_auto",
+     "tag": "sofia",
+     "on": false
+    },
+    {
+     "a": "teleport",
+     "tag": "patient",
+     "place": "cell:5,9",
+     "face": "cell:4,9"
+    },
+    {
+     "a": "teleport",
+     "tag": "second",
+     "place": "cell:10,9",
+     "face": "cell:11,9"
+    },
+    {
+     "a": "down",
+     "tag": "patient",
+     "protected": true,
+     "litter": true
+    },
+    {
+     "a": "attire",
+     "tag": "patient",
+     "style": "field_dressing"
+    },
+    {
+     "a": "down",
+     "tag": "second",
+     "protected": true,
+     "litter": true
+    },
+    {
+     "a": "teleport",
+     "tag": "stoker",
+     "place": "cell:6,4",
+     "face": "cell:7,4"
+    },
+    {
+     "a": "down",
+     "tag": "stoker",
+     "protected": true,
+     "litter": true
+    },
+    {
+     "a": "face",
+     "tag": "porter",
+     "face": "cell:19,8"
+    },
+    {
+     "a": "anim",
+     "tag": "porter",
+     "name": "Civ_Take",
+     "loop": false
+    },
+    {
+     "a": "order",
+     "tag": "railworker",
+     "type": "move",
+     "place": "cell:24,10"
+    },
+    {
+     "a": "camera",
+     "place": "cell:19,9",
+     "zoom": 1950,
+     "yaw": -65
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 1.4,
+     "title": "Станция Март",
+     "sub": "Лазарет у западного перрона"
+    },
+    {
+     "a": "wait",
+     "t": 1.6
+    },
+    {
+     "a": "capture",
+     "name": "march_platform",
+     "look_at": "A+4,0"
+    },
+    {
+     "a": "order",
+     "tag": "dispatch_runner",
+     "type": "run",
+     "place": "cell:25,11"
+    },
+    {
+     "a": "order",
+     "tag": "railworker",
+     "type": "move",
+     "place": "cell:19,10"
+    },
+    {
+     "a": "say",
+     "speaker": "guard",
+     "text": "Уберите носилки с платформы! Здесь ставят мешки. Сестра, лазарет вон за аркой.",
+     "voice": "V_ch3c_01"
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "capture",
+     "name": "march_platform_dispatch",
+     "look_at": "A+4,0"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "porter",
+     "type": "move",
+     "place": "cell:18,8"
+    },
+    {
+     "a": "face",
+     "tag": "railworker",
+     "face": "cell:23,9"
+    },
+    {
+     "a": "anim",
+     "tag": "railworker",
+     "name": "Civ_Point",
+     "loop": false
+    },
+    {
+     "a": "sfx",
+     "name": "S_DistantMineFall",
+     "volume": 0.68,
+     "place": "cell:24,14"
+    },
+    {
+     "a": "wait",
+     "t": 0.65
+    },
+    {
+     "a": "say",
+     "speaker": "orderly",
+     "text": "Началось. Сапёра сюда! Вы, сестра, идите к нему.",
+     "voice": "V_ch3c_02"
+    },
+    {
+     "a": "order",
+     "tag": "orderly",
+     "type": "move",
+     "place": "cell:5,8"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "objective",
+     "id": "aid",
+     "text": "Перевязать раненого сапёра"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:5,9",
+     "text": "Носилки сапёра",
+     "dy": 0.32
+    },
+    {
+     "a": "hint",
+     "text": "Подведите Софью к сапёру. Она опустится рядом и начнёт перевязку.",
+     "dur": 14
+    },
+    {
+     "a": "flag",
+     "name": "ward",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L120 area @A+1,-1 95 tag=porter",
+   "when": {
+    "type": "area",
+    "place": "cell:18,8",
+    "radius": 95,
+    "tag": "porter"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "face",
+     "tag": "porter",
+     "face": "cell:19,8"
+    },
+    {
+     "a": "anim",
+     "tag": "porter",
+     "name": "Civ_Take",
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "L124 area @D+2,2 110 tag=dispatch_runner",
+   "when": {
+    "type": "area",
+    "place": "cell:25,11",
+    "radius": 110,
+    "tag": "dispatch_runner"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "face",
+     "tag": "dispatch_runner",
+     "to": "guard"
+    },
+    {
+     "a": "anim",
+     "tag": "dispatch_runner",
+     "name": "Civ_Point",
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "L128 all (flag ward) (near tag=sofia to=patient dist=260)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "ward"
+     },
+     {
+      "type": "near",
+      "tag": "sofia",
+      "to": "patient",
+      "dist": 260
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "hud",
+     "parts": "-bars"
+    },
+    {
+     "a": "hint",
+     "text": "",
+     "dur": 0
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "camera",
+     "place": "cell:5,9",
+     "zoom": 900,
+     "yaw": 48,
+     "pitch": -62
+    },
+    {
+     "a": "say",
+     "speaker": "patient",
+     "text": "Сестра, нога замёрзла. Снимите сапог, пожалуйста.",
+     "voice": "V_ch3c_03",
+     "frame": "sofia"
+    },
+    {
+     "a": "approach",
+     "tag": "sofia",
+     "to": "patient",
+     "dist": 105
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:5,9",
+     "zoom": 900,
+     "yaw": 48,
+     "pitch": -62
+    },
+    {
+     "a": "medic_auto",
+     "tag": "sofia",
+     "on": true
+    },
+    {
+     "a": "flag",
+     "name": "first_approach",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L142 all (flag first_approach) (receiving_aid tag=patient)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "first_approach"
+     },
+     {
+      "type": "receiving_aid",
+      "tag": "patient"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 0.35
+    },
+    {
+     "a": "capture",
+     "name": "ward_sapper_bandage",
+     "look_at": "I+1,0"
+    },
+    {
+     "a": "say",
+     "speaker": "orderly",
+     "text": "Сапог уже сняли. Держите его за руку.",
+     "voice": "V_ch3c_04",
+     "frame": "patient,sofia"
+    },
+    {
+     "a": "flag",
+     "name": "treating",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L148 all (flag treating) (active tag=patient)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "treating"
+     },
+     {
+      "type": "active",
+      "tag": "patient"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "medic_auto",
+     "tag": "sofia",
+     "on": false
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "complete",
+     "id": "aid"
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "hud",
+     "parts": "+bars"
+    },
+    {
+     "a": "hint",
+     "text": "",
+     "dur": 0
+    },
+    {
+     "a": "select",
+     "tag": "sofia"
+    },
+    {
+     "a": "objective",
+     "id": "aid_two",
+     "text": "Помочь связисту у входа в перевязочную"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:10,9",
+     "text": "Носилки связиста",
+     "dy": 0.32
+    },
+    {
+     "a": "flag",
+     "name": "second_ready",
+     "value": true
+    },
+    {
+     "a": "order",
+     "tag": "porter",
+     "type": "run",
+     "place": "cell:22,10"
+    },
+    {
+     "a": "order",
+     "tag": "baggage",
+     "type": "move",
+     "place": "cell:39,10"
+    },
+    {
+     "a": "order",
+     "tag": "walking_wounded",
+     "type": "move",
+     "place": "cell:40,10"
+    },
+    {
+     "a": "order",
+     "tag": "platform_hand",
+     "type": "move",
+     "place": "cell:33,11"
+    },
+    {
+     "a": "order",
+     "tag": "dispatch_runner",
+     "type": "run",
+     "place": "cell:30,11"
+    },
+    {
+     "a": "sfx",
+     "name": "S_TrainChug",
+     "volume": 0.35,
+     "place": "cell:41,9"
+    },
+    {
+     "a": "face",
+     "tag": "guard",
+     "face": "cell:27,10"
+    },
+    {
+     "a": "anim",
+     "tag": "guard",
+     "name": "Civ_Point",
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "L168 all (flag second_ready) (near tag=sofia to=second dist=265)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "second_ready"
+     },
+     {
+      "type": "near",
+      "tag": "sofia",
+      "to": "second",
+      "dist": 265
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "hud",
+     "parts": "-bars"
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "camera",
+     "place": "cell:10,9",
+     "zoom": 900,
+     "yaw": 128,
+     "pitch": -62
+    },
+    {
+     "a": "medic_auto",
+     "tag": "sofia",
+     "on": true
+    },
+    {
+     "a": "flag",
+     "name": "second_treated",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L176 all (flag second_treated) (receiving_aid tag=second)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "second_treated"
+     },
+     {
+      "type": "receiving_aid",
+      "tag": "second"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 0.2
+    },
+    {
+     "a": "capture",
+     "name": "ward_signaller_bandage",
+     "look_at": "J+-1,0"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Смотрите на меня. Вот моя рука, держите её.",
+     "voice": "V_ch3c_05",
+     "frame": "second"
+    }
+   ]
+  },
+  {
+   "name": "L181 all (flag second_treated) (active tag=second)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "second_treated"
+     },
+     {
+      "type": "active",
+      "tag": "second"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "aid_two"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "medic_auto",
+     "tag": "sofia",
+     "on": false
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "hud",
+     "parts": "+bars"
+    },
+    {
+     "a": "objective",
+     "id": "cloth",
+     "text": "Забрать чистую перевязь в бельевой"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:11,4",
+     "text": "Полка с чистыми перевязями"
+    },
+    {
+     "a": "hint",
+     "text": "В соседней палате остался раненый кочегар. Прачка приготовила перевязь у кувшина.",
+     "dur": 9
+    },
+    {
+     "a": "flag",
+     "name": "need_cloth",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L192 all (flag need_cloth) (area @N 135 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "need_cloth"
+     },
+     {
+      "type": "area",
+      "place": "cell:11,4",
+      "radius": 135,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "complete",
+     "id": "cloth"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "face",
+     "tag": "laundry",
+     "to": "sofia"
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:11,3",
+     "anim": "Civ_Walk",
+     "dur": 1.35,
+     "dy": -0.11,
+     "slide": false,
+     "face": "cell:11,2"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "Civ_Take",
+     "loop": false
+    },
+    {
+     "a": "wait",
+     "t": 0.8
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "objective",
+     "id": "stoker_aid",
+     "text": "Отнести перевязь кочегару и помочь ему"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:6,5",
+     "text": "Носилки кочегара",
+     "dy": -0.42
+    },
+    {
+     "a": "flag",
+     "name": "carrying_cloth",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L205 all (flag carrying_cloth) (area @Y+-1,1 84 tag=sofia dy=-0.42)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "carrying_cloth"
+     },
+     {
+      "type": "area",
+      "place": "cell:6,5",
+      "radius": 84,
+      "tag": "sofia",
+      "dy": -0.42
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "hud",
+     "parts": "-bars"
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "camera",
+     "place": "cell:6,4",
+     "zoom": 940,
+     "yaw": 125,
+     "pitch": -64
+    },
+    {
+     "a": "medic_auto",
+     "tag": "sofia",
+     "on": true
+    },
+    {
+     "a": "flag",
+     "name": "third_approach",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L213 all (flag third_approach) (receiving_aid tag=stoker)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "third_approach"
+     },
+     {
+      "type": "receiving_aid",
+      "tag": "stoker"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 0.55
+    },
+    {
+     "a": "capture",
+     "name": "ward_stoker_bandage",
+     "look_at": "Y+-1,0"
+    },
+    {
+     "a": "flag",
+     "name": "helping_stoker",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L218 all (flag helping_stoker) (active tag=stoker)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "helping_stoker"
+     },
+     {
+      "type": "active",
+      "tag": "stoker"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "medic_auto",
+     "tag": "sofia",
+     "on": false
+    },
+    {
+     "a": "hud",
+     "parts": "+bars"
+    },
+    {
+     "a": "complete",
+     "id": "stoker_aid"
+    },
+    {
+     "a": "order",
+     "tag": "orderly",
+     "type": "move",
+     "place": "cell:8,4"
+    },
+    {
+     "a": "sfx",
+     "name": "S_TypeBell",
+     "volume": 0.55,
+     "place": "cell:36,4"
+    },
+    {
+     "a": "say",
+     "speaker": "laundry",
+     "text": "Телефон надрывается. У нас трое на носилках, а с перрона требуют освободить палату. Узнайте, какой вагон подадут.",
+     "voice": "V_ch3c_06_take3",
+     "frame": "sofia"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "objective",
+     "id": "wire",
+     "text": "Узнать у телефониста, куда грузить носилки"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:36,4",
+     "text": "Телефонная за приёмной"
+    },
+    {
+     "a": "flag",
+     "name": "need_wire",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L230 all (flag need_wire) (area @G 145 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "need_wire"
+     },
+     {
+      "type": "area",
+      "place": "cell:36,4",
+      "radius": 145,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "wire"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "to": "switchman"
+    },
+    {
+     "a": "face",
+     "tag": "switchman",
+     "to": "sofia"
+    },
+    {
+     "a": "camera",
+     "place": "cell:36,4",
+     "zoom": 1440,
+     "yaw": -62,
+     "pitch": -53
+    },
+    {
+     "a": "sfx",
+     "name": "S_AmbKnock0",
+     "volume": 0.32,
+     "place": "cell:36,4"
+    },
+    {
+     "a": "say",
+     "speaker": "switchman",
+     "text": "Запасный путь на связи. Подали теплушку с белой полосой. В ней три подвеса под носилки. А из зала ожидания уже всех вывели?",
+     "voice": "V_ch3c_07_take3",
+     "frame": "sofia"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Я слышала женщину за стеной. Покажите дверь, я сама туда пойду.",
+     "voice": "V_ch3c_08_take3",
+     "frame": "switchman"
+    },
+    {
+     "a": "order",
+     "tag": "porter",
+     "type": "run",
+     "place": "cell:37,10"
+    },
+    {
+     "a": "order",
+     "tag": "railworker",
+     "type": "run",
+     "place": "cell:34,11"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "objective",
+     "id": "hall",
+     "text": "Проверить зал ожидания перед посадкой"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:42,4",
+     "text": "Зал за телефонной"
+    },
+    {
+     "a": "flag",
+     "name": "find_family",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L247 all (flag find_family) (area @C 155 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "find_family"
+     },
+     {
+      "type": "area",
+      "place": "cell:42,4",
+      "radius": 155,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "hall"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "to": "waiting"
+    },
+    {
+     "a": "camera",
+     "place": "cell:43,4",
+     "zoom": 1540,
+     "yaw": -64
+    },
+    {
+     "a": "say",
+     "speaker": "waiting",
+     "text": "Мальчик мой был у весов. Взялся держать мою корзинку и пропал. Сенька! У него рукав завязан, пуговицы нет.",
+     "voice": "V_ch3c_09_take3",
+     "frame": "sofia"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Посидите здесь. Пусть он найдёт вас на том же месте, если мы разминёмся.",
+     "voice": "V_ch3c_10_take3",
+     "frame": "waiting"
+    },
+    {
+     "a": "sfx",
+     "name": "S_DistantMineFall",
+     "volume": 0.38,
+     "place": "cell:24,14"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "objective",
+     "id": "boy",
+     "text": "Найти Сеньку у багажных весов"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:37,11",
+     "text": "Багажный пост"
+    },
+    {
+     "a": "flag",
+     "name": "find_boy",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L261 all (flag find_boy) (area @B 155 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "find_boy"
+     },
+     {
+      "type": "area",
+      "place": "cell:37,11",
+      "radius": 155,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "boy"
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "face",
+     "tag": "child",
+     "to": "sofia"
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "to": "child"
+    },
+    {
+     "a": "camera",
+     "place": "cell:37,11",
+     "zoom": 1320,
+     "yaw": -48
+    },
+    {
+     "a": "sfx",
+     "name": "S_TagClink_0",
+     "volume": 0.35,
+     "place": "cell:36,11"
+    },
+    {
+     "a": "order",
+     "tag": "railworker",
+     "type": "run",
+     "place": "cell:36,10"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Так это ты за корзинкой присматривал? Я от мамы. Корзинка тяжёлая, пусть её возьмёт багажник. Пойдём.",
+     "voice": "V_ch3c_11_take3",
+     "frame": "child"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "baggage",
+     "type": "move",
+     "place": "cell:38,11"
+    },
+    {
+     "a": "order",
+     "tag": "child",
+     "type": "move",
+     "place": "cell:42,4"
+    },
+    {
+     "a": "objective",
+     "id": "reunite",
+     "text": "Проводить Сеньку к матери"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:42,5",
+     "text": "К скамье Анны"
+    },
+    {
+     "a": "flag",
+     "name": "walk_family",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L278 all (flag walk_family) (area @C+0,1 185 tag=sofia) (area @C 195 tag=child)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "walk_family"
+     },
+     {
+      "type": "area",
+      "place": "cell:42,5",
+      "radius": 185,
+      "tag": "sofia"
+     },
+     {
+      "type": "area",
+      "place": "cell:42,4",
+      "radius": 195,
+      "tag": "child"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "reunite"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "stand",
+     "tag": "waiting",
+     "walk": true
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:42,4",
+     "zoom": 1030,
+     "yaw": 70,
+     "pitch": -52
+    },
+    {
+     "a": "traverse",
+     "tag": "waiting",
+     "place": "cell:42,4",
+     "anim": "Civ_Walk",
+     "dur": 1.75,
+     "dy": -0.08,
+     "slide": false,
+     "dx": 0.37,
+     "face": "cell:42,4"
+    },
+    {
+     "a": "traverse",
+     "tag": "child",
+     "place": "cell:42,4",
+     "anim": "Civ_Walk",
+     "dur": 0.65,
+     "dy": 0.12,
+     "slide": false,
+     "dx": -0.1,
+     "face": "cell:43,4"
+    },
+    {
+     "a": "face",
+     "tag": "waiting",
+     "to": "child"
+    },
+    {
+     "a": "face",
+     "tag": "child",
+     "to": "waiting"
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "to": "child"
+    },
+    {
+     "a": "anim",
+     "tag": "waiting",
+     "name": "Civ_Take",
+     "loop": false
+    },
+    {
+     "a": "wait",
+     "t": 0.6
+    },
+    {
+     "a": "capture",
+     "name": "march_family_reunion"
+    },
+    {
+     "a": "say",
+     "speaker": "waiting",
+     "text": "Застегни рукав, простынешь… Опять забыла, там же пуговицы нет. Спасибо, сестра. Дальше я его за руку.",
+     "voice": "V_ch3c_12_take3",
+     "frame": "child,sofia"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "waiting",
+     "type": "move",
+     "place": "cell:43,10"
+    },
+    {
+     "a": "order",
+     "tag": "child",
+     "type": "move",
+     "place": "cell:43,9"
+    },
+    {
+     "a": "order",
+     "tag": "baggage",
+     "type": "move",
+     "place": "cell:39,9"
+    },
+    {
+     "a": "order",
+     "tag": "platform_hand",
+     "type": "move",
+     "place": "cell:44,11"
+    },
+    {
+     "a": "order",
+     "tag": "dispatch_runner",
+     "type": "run",
+     "place": "cell:33,10"
+    },
+    {
+     "a": "sfx",
+     "name": "S_TrainWhistle",
+     "volume": 0.33,
+     "place": "cell:41,9"
+    },
+    {
+     "a": "say",
+     "speaker": "switchman",
+     "text": "Сестра! Вагон уже под парами. Проводник берёт носилки только поимённо. Конторку ещё не заперли.",
+     "voice": "V_ch3c_13_take3"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "objective",
+     "id": "transfer",
+     "text": "Передать регистратору три фамилии для эвакуации"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:29,4",
+     "text": "Приёмная у перрона"
+    },
+    {
+     "a": "hint",
+     "text": "Все трое готовы. Регистратор внесёт их в список последнего вагона.",
+     "dur": 8
+    },
+    {
+     "a": "flag",
+     "name": "patients_ready",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L309 all (flag first_boarding) (area @M 155 tag=patient)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "first_boarding"
+     },
+     {
+      "type": "area",
+      "place": "cell:41,9",
+      "radius": 155,
+      "tag": "patient"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "traverse",
+     "tag": "patient",
+     "place": "cell:41,9",
+     "anim": "Rifle_Walk",
+     "dur": 0.85,
+     "dy": -0.42,
+     "slide": false,
+     "face": "cell:41,8"
+    },
+    {
+     "a": "traverse",
+     "tag": "patient",
+     "place": "cell:41,8",
+     "anim": "Rifle_Walk",
+     "dur": 1.05,
+     "dy": 0.08,
+     "slide": false,
+     "rise_cm": 75,
+     "face": "cell:41,8"
+    },
+    {
+     "a": "boarded",
+     "tag": "patient"
+    },
+    {
+     "a": "order",
+     "tag": "second",
+     "type": "move",
+     "place": "cell:41,9"
+    },
+    {
+     "a": "flag",
+     "name": "next_boarding",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L316 all (flag next_boarding) (area @M 155 tag=second)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "next_boarding"
+     },
+     {
+      "type": "area",
+      "place": "cell:41,9",
+      "radius": 155,
+      "tag": "second"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "traverse",
+     "tag": "second",
+     "place": "cell:41,9",
+     "anim": "Rifle_Walk",
+     "dur": 0.85,
+     "dy": -0.42,
+     "slide": false,
+     "face": "cell:41,8"
+    },
+    {
+     "a": "traverse",
+     "tag": "second",
+     "place": "cell:41,8",
+     "anim": "Rifle_Walk",
+     "dur": 1.05,
+     "dy": 0.08,
+     "slide": false,
+     "rise_cm": 75,
+     "face": "cell:41,8"
+    },
+    {
+     "a": "boarded",
+     "tag": "second"
+    },
+    {
+     "a": "flag",
+     "name": "berths_full",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L322 all (flag patients_ready) (area @R 150 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "patients_ready"
+     },
+     {
+      "type": "area",
+      "place": "cell:29,4",
+      "radius": 150,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:29,5",
+     "zoom": 520,
+     "yaw": 90,
+     "pitch": -47
+    },
+    {
+     "a": "list_sheet",
+     "tag": "sofia",
+     "mode": "prepare",
+     "to": "clerk"
+    },
+    {
+     "a": "traverse",
+     "tag": "sofia",
+     "place": "cell:29,4",
+     "anim": "Civ_Walk",
+     "dur": 1.05,
+     "dy": 0.4,
+     "slide": false,
+     "dx": 0.21
+    },
+    {
+     "a": "traverse",
+     "tag": "clerk",
+     "place": "cell:29,4",
+     "anim": "Civ_Walk",
+     "dur": 1.25,
+     "dy": 0.4,
+     "slide": false,
+     "dx": -0.21
+    },
+    {
+     "a": "face",
+     "tag": "clerk",
+     "to": "sofia"
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "to": "clerk"
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "Civ_ListOffer",
+     "loop": false,
+     "blend": 0.12
+    },
+    {
+     "a": "anim",
+     "tag": "clerk",
+     "name": "Civ_ListReceive",
+     "loop": false,
+     "blend": 0.12
+    },
+    {
+     "a": "wait",
+     "t": 0.2
+    },
+    {
+     "a": "list_sheet",
+     "tag": "sofia",
+     "mode": "show"
+    },
+    {
+     "a": "wait",
+     "t": 0.5
+    },
+    {
+     "a": "capture",
+     "name": "march_register_offer",
+     "look_at": "R"
+    },
+    {
+     "a": "wait",
+     "t": 0.9
+    },
+    {
+     "a": "capture",
+     "name": "march_evacuation_register",
+     "look_at": "R"
+    },
+    {
+     "a": "list_sheet",
+     "tag": "sofia",
+     "mode": "pass",
+     "to": "clerk"
+    },
+    {
+     "a": "wait",
+     "t": 1.23
+    },
+    {
+     "a": "capture",
+     "name": "march_register_received",
+     "look_at": "R"
+    },
+    {
+     "a": "wait",
+     "t": 0.91
+    },
+    {
+     "a": "capture",
+     "name": "march_register_stow",
+     "look_at": "R"
+    },
+    {
+     "a": "wait",
+     "t": 0.31
+    },
+    {
+     "a": "list_sheet",
+     "tag": "clerk",
+     "mode": "stow"
+    },
+    {
+     "a": "wait",
+     "t": 0.48
+    },
+    {
+     "a": "anim",
+     "tag": "sofia",
+     "name": "none",
+     "loop": true,
+     "blend": 0.22
+    },
+    {
+     "a": "anim",
+     "tag": "clerk",
+     "name": "none",
+     "loop": true,
+     "blend": 0.22
+    },
+    {
+     "a": "complete",
+     "id": "transfer"
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "stand",
+     "tag": "evacuee",
+     "walk": true
+    },
+    {
+     "a": "order",
+     "tag": "patient",
+     "type": "move",
+     "place": "cell:41,9"
+    },
+    {
+     "a": "order",
+     "tag": "second",
+     "type": "move",
+     "place": "cell:40,10"
+    },
+    {
+     "a": "flag",
+     "name": "first_boarding",
+     "value": true
+    },
+    {
+     "a": "order",
+     "tag": "clerk",
+     "type": "move",
+     "place": "cell:26,10"
+    },
+    {
+     "a": "order",
+     "tag": "evacuee",
+     "type": "move",
+     "place": "cell:25,10"
+    },
+    {
+     "a": "order",
+     "tag": "porter",
+     "type": "move",
+     "place": "cell:40,10"
+    },
+    {
+     "a": "face",
+     "tag": "guard",
+     "face": "cell:24,14"
+    },
+    {
+     "a": "sfx",
+     "name": "S_Rifle_far_0",
+     "volume": 0.42,
+     "place": "cell:24,14"
+    },
+    {
+     "a": "say",
+     "speaker": "conductor",
+     "text": "Я оставил вам три места у самой двери. Передайте старшему санитару, теперь можно грузить. Кочегар всё ещё в малой палате?",
+     "voice": "V_ch3c_14_take4"
+    },
+    {
+     "a": "order",
+     "tag": "orderly",
+     "type": "move",
+     "place": "cell:6,9"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "objective",
+     "id": "wardsweep",
+     "text": "Сверить с санитаром число вывезенных из палаты"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:6,9",
+     "text": "Санитар в перевязочной"
+    },
+    {
+     "a": "flag",
+     "name": "boarding_started",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L368 all (flag boarding_started) (area @I+2,0 155 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "boarding_started"
+     },
+     {
+      "type": "area",
+      "place": "cell:6,9",
+      "radius": 155,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "wardsweep"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "orderly",
+     "to": "sofia"
+    },
+    {
+     "a": "camera",
+     "place": "cell:6,9",
+     "zoom": 1380,
+     "yaw": 70
+    },
+    {
+     "a": "say",
+     "speaker": "orderly",
+     "text": "Сапёр и связист уже ушли с первой парой. Лапшин поднялся. Сказал, до вагона сам дойдёт, лишь бы кто-нибудь рядом шёл.",
+     "voice": "V_ch3c_15_take3",
+     "frame": "sofia"
+    },
+    {
+     "a": "order",
+     "tag": "stoker",
+     "type": "move",
+     "place": "cell:40,9"
+    },
+    {
+     "a": "order",
+     "tag": "orderly",
+     "type": "move",
+     "place": "cell:38,10"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "objective",
+     "id": "board",
+     "text": "Сопроводить кочегара к открытой двери вагона"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:41,9",
+     "text": "Посадка у белой полосы"
+    },
+    {
+     "a": "flag",
+     "name": "last_patient",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L382 all (flag last_patient) (flag berths_full) (area @M 175 tag=sofia) (area @M+-1,0 260 tag=stoker)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "last_patient"
+     },
+     {
+      "type": "flag",
+      "flag": "berths_full"
+     },
+     {
+      "type": "area",
+      "place": "cell:41,9",
+      "radius": 175,
+      "tag": "sofia"
+     },
+     {
+      "type": "area",
+      "place": "cell:40,9",
+      "radius": 260,
+      "tag": "stoker"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "board"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "conductor",
+     "to": "stoker"
+    },
+    {
+     "a": "anim",
+     "tag": "conductor",
+     "name": "Civ_Point",
+     "loop": false
+    },
+    {
+     "a": "camera",
+     "place": "cell:41,9",
+     "zoom": 1430,
+     "yaw": -70
+    },
+    {
+     "a": "sfx",
+     "name": "S_TrainChug",
+     "volume": 0.51,
+     "place": "cell:41,9"
+    },
+    {
+     "a": "wait",
+     "t": 0.6
+    },
+    {
+     "a": "capture",
+     "name": "march_boarding"
+    },
+    {
+     "a": "order",
+     "tag": "dispatch_runner",
+     "type": "run",
+     "place": "cell:39,11"
+    },
+    {
+     "a": "order",
+     "tag": "baggage",
+     "type": "move",
+     "place": "cell:36,9"
+    },
+    {
+     "a": "order",
+     "tag": "platform_hand",
+     "type": "move",
+     "place": "cell:42,11"
+    },
+    {
+     "a": "order",
+     "tag": "railworker",
+     "type": "run",
+     "place": "cell:45,9"
+    },
+    {
+     "a": "sfx",
+     "name": "S_TagChain",
+     "volume": 0.29,
+     "place": "cell:39,10"
+    },
+    {
+     "a": "say",
+     "speaker": "conductor",
+     "text": "Третий на месте. Закрываю дверь. Вы с нами, сестра?",
+     "voice": "V_ch3c_16_take3",
+     "frame": "stoker,sofia"
+    },
+    {
+     "a": "traverse",
+     "tag": "stoker",
+     "place": "cell:41,9",
+     "anim": "Civ_Walk",
+     "dur": 1.15,
+     "dy": -0.42,
+     "slide": false,
+     "face": "cell:41,8"
+    },
+    {
+     "a": "traverse",
+     "tag": "stoker",
+     "place": "cell:41,8",
+     "anim": "Civ_Walk",
+     "dur": 1.05,
+     "dy": 0.08,
+     "slide": false,
+     "rise_cm": 75,
+     "face": "cell:41,8"
+    },
+    {
+     "a": "boarded",
+     "tag": "stoker"
+    },
+    {
+     "a": "coach_close"
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "sfx",
+     "name": "S_LidThud",
+     "volume": 0.28,
+     "place": "cell:41,8"
+    },
+    {
+     "a": "capture",
+     "name": "march_coach_closed"
+    },
+    {
+     "a": "order",
+     "tag": "platform_hand",
+     "type": "move",
+     "place": "cell:44,11"
+    },
+    {
+     "a": "order",
+     "tag": "dispatch_runner",
+     "type": "run",
+     "place": "cell:32,11"
+    },
+    {
+     "a": "order",
+     "tag": "waiting",
+     "type": "move",
+     "place": "cell:44,10"
+    },
+    {
+     "a": "order",
+     "tag": "child",
+     "type": "move",
+     "place": "cell:43,11"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "За палатой ещё служебный ход. Проверю его. Если там кто-то есть, под стрелками они уже не выйдут.",
+     "voice": "V_ch3c_17_take3",
+     "frame": "conductor"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "collapse",
+     "place": "cell:21,10"
+    },
+    {
+     "a": "order",
+     "tag": "porter",
+     "type": "run",
+     "place": "cell:24,10"
+    },
+    {
+     "a": "order",
+     "tag": "guard",
+     "type": "run",
+     "place": "cell:9,13"
+    },
+    {
+     "a": "say",
+     "speaker": "guard",
+     "text": "Больше никого на путь не пускать! У западной арки осыпалось. Сестра, вниз, через катакомбы!",
+     "voice": "V_ch3c_18_take3"
+    },
+    {
+     "a": "order",
+     "tag": "orderly",
+     "type": "move",
+     "place": "cell:4,9"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "objective",
+     "id": "escape",
+     "text": "Уйти из лазарета в катакомбы"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:8,13",
+     "text": "Служебный спуск"
+    },
+    {
+     "a": "flag",
+     "name": "evacuate",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L421 all (flag evacuate) (area @K 190 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "evacuate"
+     },
+     {
+      "type": "area",
+      "place": "cell:8,13",
+      "radius": 190,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "escape"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "Там стреляют… Левее. За дверью свет.",
+     "voice": "V_ch3c_19"
+    },
+    {
+     "a": "objective",
+     "id": "passage",
+     "text": "Пройти по белым меткам к коллектору"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:10,18",
+     "text": "Белые метки в тоннеле"
+    },
+    {
+     "a": "flag",
+     "name": "marked_route",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L428 all (flag marked_route) (area @H 155 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "marked_route"
+     },
+     {
+      "type": "area",
+      "place": "cell:10,18",
+      "radius": 155,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "passage"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "sfx",
+     "name": "S_AmbPebbles1",
+     "volume": 0.45,
+     "place": "cell:12,18"
+    },
+    {
+     "a": "hint",
+     "text": "Под сводом видна длинная белая черта. За изгибом слышно, как качает насос.",
+     "dur": 8
+    },
+    {
+     "a": "objective",
+     "id": "refuge",
+     "text": "Добраться до комнаты за железной дверью"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:7,22",
+     "text": "Укрытие"
+    },
+    {
+     "a": "spawn",
+     "faction": "enemy",
+     "class": "soldier",
+     "noselect": true,
+     "immortal": true,
+     "passive": true,
+     "name": "Иван",
+     "count": 1,
+     "at": "cell:8,23",
+     "tag": "ivan"
+    },
+    {
+     "a": "attire",
+     "tag": "ivan",
+     "style": "commander"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "face": "cell:7,22"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Rifle_CrouchAim",
+     "loop": true
+    },
+    {
+     "a": "flag",
+     "name": "below",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L441 all (flag below) (area @U 165 tag=sofia)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "below"
+     },
+     {
+      "type": "area",
+      "place": "cell:7,22",
+      "radius": 165,
+      "tag": "sofia"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "refuge"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "order",
+     "tag": "sofia",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "sofia"
+    },
+    {
+     "a": "face",
+     "tag": "sofia",
+     "to": "ivan"
+    },
+    {
+     "a": "camera",
+     "place": "cell:7,22",
+     "zoom": 850,
+     "yaw": -55
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Стой! Руки. Чтобы я их видел.",
+     "voice": "V_ch3c_20",
+     "frame": "sofia"
+    },
+    {
+     "a": "say",
+     "speaker": "sofia",
+     "text": "У меня сумка. Я сестра милосердия.",
+     "voice": "V_ch3c_21",
+     "frame": "ivan"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "wait",
+     "t": 0.6
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 1.8,
+     "title": "Глава 4",
+     "sub": "Прорыв"
+    },
+    {
+     "a": "wait",
+     "t": 3.5
+    },
+    {
+     "a": "win",
+     "text": "Другая сторона монеты. Продолжение — «Прорыв»."
+    }
+   ]
+  }
+ ],
+ "fade_start": true,
+ "map": [
+  "###############################################",
+  "#hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh#",
+  "###hrrrphrp2hhhhhhhhhhhhhtccrrlhrpr0rrhlrrnreh#",
+  "###hr1Yr+rNr+rrrrrrrlrrr+rrrRrrhrrrGrr+rrCrrph#",
+  "###hrrrlherrhrrrnrrrrrrnhrrrnrp+rrrrrrhrrrrrnh#",
+  "###hhhrhhhrhhhhhhhhhhrhhhrrbrrrhrlrrrehrznrrlh#",
+  "#hhhhh+hhh+hhhhhhhhhh+hhhhhhhhhhhhhh+hhhhhh+hh#",
+  "##hlrrrrprrhhhh999979999999979999999999989999h#",
+  "##hI1rrrr1Jhrnh3A.....D....q......j.....M....h#",
+  "##hrrrrrrrr+rL+.....j....x.......o.....z....lh#",
+  "##hhhhhrhhhhrlh...q...x...v........&B...e....h#",
+  "#hhhhhh+hhhhhhhhhhh+hhhhhhhhhhhhhhhhhhhhhhhhh#",
+  "#######K.....x####...j##########",
+  "#######......x####.....E.#######",
+  "##########.###########...#######",
+  "##########...j...#######.#######",
+  "###############.......F..#######",
+  "######...H........###...########",
+  "######...############...########",
+  "######.#########################",
+  "####hh+hhhhh####################",
+  "####hrUrrrlh####################",
+  "####herVrrph####################",
+  "####hhhhhhhh####################",
+  "#################################"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "ui": [
+    {"source":"Tools/CharGen/ui/*.png","dest":"UI","preset":"icon","selection":"TW_UI_TEXTURES"},
+    {"source":"Tools/CharGen/out4/portraits/*.png","dest":"UI/Portraits","preset":"icon","unless":"TW_UI_TEXTURES"}
+  ],
+  "sfx": [
+    {"source":"Tools/CharGen/sfx/*.wav","dest":"Audio","loops":["S_Ambient","S_GasHiss"]}
+  ],
+  "barks": [
+    {"source":"Tools/CharGen/barks/*.wav","dest":"Audio/Voice"}
+  ],
+  "story_voice": [
+    {"source":"Tools/Story/voice/V_*.wav","dest":"Audio/Voice","selection":"TW_STORY_IMPORT_IDS"}
+  ],
+  "station_loading": [
+    {"source":"RawAssets/UI/T_UI_StationLoading.png","dest":"UI","preset":"illustration"}
+  ],
+  "chapter_illustrations": [
+    {"source":"RawAssets/UI/T_UI_Chapter_ch1a.png","dest":"UI","preset":"illustration"},
+    {"source":"RawAssets/UI/T_UI_Chapter_ch1b.png","dest":"UI","preset":"illustration"},
+    {"source":"RawAssets/UI/T_UI_Chapter_ch2a.png","dest":"UI","preset":"illustration"},
+    {"source":"RawAssets/UI/T_UI_Chapter_ch2b.png","dest":"UI","preset":"illustration"},
+    {"source":"RawAssets/UI/T_UI_Chapter_ch3a.png","dest":"UI","preset":"illustration"},
+    {"source":"RawAssets/UI/T_UI_Chapter_ch3b.png","dest":"UI","preset":"illustration"},
+    {"source":"RawAssets/UI/T_UI_Chapter_ch3c.png","dest":"UI","preset":"illustration"}
+  ],
+  "notebook": [
+    {"source":"Tools/CharGen/ui_s116/*.png","dest":"UI","preset":"notebook"},
+    {"source":"Tools/CharGen/sfx_s116/*.wav","dest":"Audio"}
+  ],
+  "civilian_portraits": [
+    {"source":"Tools/CharGen/ui_s117/P_*.png","dest":"UI/Portraits","preset":"portrait"}
+  ],
+  "civilian_ui": [
+    {"source":"Tools/CharGen/ui_s117s/T_*.png","dest":"UI","preset":"portrait"}
+  ],
+  "mercy_portrait": [
+    {"source":"Tools/CharGen/mercy/P_MercySister.png","dest":"UI/Portraits","preset":"portraitKeepStreaming"}
+  ],
+  "dream_fire": [
+    {"source":"RawAssets/Textures/T_FlameTongue.png","dest":"FX","width":256}
+  ],
+  "bed_wake_foley": [
+    {"source":"Tools/CharGen/sfx/S_BedWakeCloth.wav","dest":"Audio","seconds":1.56,"forceInline":true}
+  ],
+  "wardrobe_foley": [
+    {"source":"Tools/CharGen/sfx/S_WardrobeDrag.wav","dest":"Audio","seconds":2.2,"forceInline":true},
+    {"source":"Tools/CharGen/sfx/S_CrackCloth.wav","dest":"Audio","seconds":4.8,"forceInline":true}
+  ],
+  "shield_foley": [
+    {"source":"Tools/CharGen/sfx/S_ShieldBodyImpact.wav","dest":"Audio","seconds":0.51}
+  ]
+}

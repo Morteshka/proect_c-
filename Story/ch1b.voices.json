@@ -1,0 +1,242 @@
+[
+ {
+  "id": "V_ch1b_01",
+  "speaker": "ivan",
+  "text": "Помогите! Мои родители в беде, пожалуйста…",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_02",
+  "speaker": "ivan",
+  "text": "…",
+  "mood": "fear",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_03",
+  "speaker": "ivan",
+  "text": "Не подходи! Не подходи!",
+  "mood": "fear",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_04",
+  "speaker": "shield",
+  "text": "Стоять!..",
+  "mood": "shout",
+  "voice": "dmitri",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_05",
+  "speaker": "shield",
+  "text": "Здесь пацан! Медика сюда!",
+  "mood": "shout",
+  "voice": "dmitri",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_06",
+  "speaker": "medic",
+  "text": "Так, парень, ушибы — ерунда, перевяжу. Нам надо убираться: в цитадели объявлена эвакуация. Как тебя зовут и что ты тут делаешь?",
+  "mood": "urgent",
+  "voice": "denis",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1b_07",
+  "speaker": "ivan",
+  "text": "Ив… Иван меня зовут. Я бежал за вами, за помощью. На моих родителей напали, помогите им!",
+  "mood": "fear",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_08",
+  "speaker": "sol",
+  "text": "Нет у нас на это времени. Нам бы самим убраться.",
+  "mood": "urgent",
+  "voice": "ruslan",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch1b_09",
+  "speaker": "shield",
+  "text": "Что ты говоришь? Мы здесь, чтобы защищать гражданских. Это долг. Я для этого и щит сюда принёс.",
+  "mood": "rage",
+  "voice": "dmitri",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_10",
+  "speaker": "medic",
+  "text": "Он прав. Идём.",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1b_11",
+  "speaker": "sol2",
+  "text": "Я с вами.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": 2
+ },
+ {
+  "id": "V_ch1b_12",
+  "speaker": "sol",
+  "text": "Чёрт с вами… Пошли. Иван, показывай путь.",
+  "mood": "urgent",
+  "voice": "ruslan",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch1b_13",
+  "speaker": "sol",
+  "text": "Гули! Трое, с севера!",
+  "mood": "shout",
+  "voice": "ruslan",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch1b_14",
+  "speaker": "medic",
+  "text": "Щитовик, прикрой!",
+  "mood": "shout",
+  "voice": "denis",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1b_15",
+  "speaker": "shield",
+  "text": "Чисто! Дальше, на север!",
+  "mood": "urgent",
+  "voice": "dmitri",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_16_take2",
+  "speaker": "sol2",
+  "text": "Тише. За углом гули.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": 2
+ },
+ {
+  "id": "V_ch1b_17",
+  "speaker": "sol",
+  "text": "Граната!",
+  "mood": "shout",
+  "voice": "ruslan",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch1b_18",
+  "speaker": "medic",
+  "text": "Живы? Двигаем!",
+  "mood": "urgent",
+  "voice": "denis",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1b_19",
+  "speaker": "rescued",
+  "text": "А-а! Меня зацепило!",
+  "mood": "weak",
+  "voice": "dmitri",
+  "pitch": 2
+ },
+ {
+  "id": "V_ch1b_20_take2",
+  "speaker": "medic",
+  "text": "Держись!",
+  "mood": "shout",
+  "voice": "denis",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1b_21",
+  "speaker": "shield",
+  "text": "Последних добили! Вперёд, к дому парня!",
+  "mood": "urgent",
+  "voice": "dmitri",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_22",
+  "speaker": "sol",
+  "text": "Ещё двое! На улице!",
+  "mood": "shout",
+  "voice": "ruslan",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch1b_23",
+  "speaker": "shield",
+  "text": "Стой! Мы сами посмотрим.",
+  "mood": "urgent",
+  "voice": "dmitri",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_24",
+  "speaker": "sol",
+  "text": "Постой со мной, парень. Они посмотрят и скажут, как там. Ради твоей же безопасности.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch1b_25",
+  "speaker": "shield",
+  "text": "Как бы мне ни хотелось тебе это говорить… Они мертвы. В доме два гуля в форме Декрета королевы. И солдат с женщиной. Мне очень жаль.",
+  "mood": "grief",
+  "voice": "dmitri",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_26",
+  "speaker": "ivan",
+  "text": "Нет… Нет, это неправда. Я не верю!",
+  "mood": "grief",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_27",
+  "speaker": "ivan",
+  "text": "Почему я опоздал?! Надо было быстрее!.. Почему вы это допустили?!",
+  "mood": "rage",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1b_28_take2",
+  "speaker": "tim",
+  "text": "Иван, я Тимофей. На западной улице твой отряд спас мне жизнь. Теперь мы побудем рядом. Можешь ничего не говорить.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": -3
+ },
+ {
+  "id": "V_ch1b_29_take2",
+  "speaker": "tim",
+  "text": "На сегодня у тебя будет койка. А если потом захочешь пойти в армию, я помогу попасть на учёбу. Сейчас тебе ничего решать не надо.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": -3
+ },
+ {
+  "id": "V_ch1b_30_take2",
+  "speaker": "ivan",
+  "text": "Я останусь с вами. А когда вырасту… хочу научиться защищать людей.",
+  "mood": "weak",
+  "voice": "irina",
+  "pitch": -2
+ }
+]

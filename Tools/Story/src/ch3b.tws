@@ -1,0 +1,334 @@
+mission ch3b "Церковь Розы II"
+side QD
+seed 32
+start black
+rules economy=off waves=off ai=off trains=off gas=off morale=off fog=on dialogue_camera=on supplies=0
+speaker sofia "Софья" QD medic voice=irina pitch=1 look=woman_c
+speaker mirana "Мирана" QD medic voice=irina pitch=-1 look=woman_d
+speaker abbess "Старшая сестра" QD officer voice=irina pitch=-4 look=rmom
+speaker sister "Сестра Агата" QD medic voice=irina pitch=3 look=mom
+speaker guard "Конвойный" QD soldier voice=dmitri pitch=-2
+speaker captive "Человек за дверью" QD soldier voice=denis pitch=-2
+
+map:
+  #######################
+  #hhhhhhhhhhhhhhhhhhhhh#
+  #h[Aah[rr[hkprrnlphzph#
+  #hrMlhrurrhnrrtrWr+reh#
+  #hurBh[rrehrrTrr2Ehoph#
+  #hh+hhhh+hhhh+hhh+hhhh#
+  #hlrrrCrrr3rrrrHrrGrlh#
+  #hhh+hhhhhhh+hhhhhhhhh#
+  #hprDr?eh[lrrrp?h######
+  #herrrrn+rrrrrSrhhhhhh#
+  #hlru?rphhhh+hhhnOrpeh#
+  #hhhhhhhhhprrr+Rrrrnlh#
+  #########hhhhhhhh+hhhh#
+  ###########hzQrrrrrzlh#
+  ###########hhh4445444h#
+  #############hrrrrrrlh#
+  #############hrrrrrreh#
+  #############hhhhhhhhh#
+  #######################
+
+units:
+  player medic @A tag=sofia name=Софья look=woman_c civ immortal passive
+  player medic @M tag=mirana name=Мирана look=woman_d civ noselect passive
+  player officer @H tag=abbess name="Старшая сестра" look=rmom civ noselect passive
+  player soldier @G tag=guard name=Конвойный noselect passive
+  player civilian @G+-1,0 tag=captive name=Пленный look=man_c noselect passive
+  player medic @T+2,-1 tag=sister name=Агата look=mom civ noselect passive
+  player civilian @A+3,0 tag=sleeper name=Послушница look=woman_c civ noselect passive
+  player civilian @A+5,1 tag=watch name=Дежурная look=woman_d civ noselect passive
+
+on start:
+  lighting night
+  curtain @Q+4,-1 closed
+  hud none
+  cinema on
+  camera @A zoom=900 yaw=60 pitch=-64
+  sit tag=sofia @A+-1,0 anim=Civ_Sleep
+  teleport tag=mirana @A+-1,0 dx=0.48 dy=0.35 to=sofia
+  attire tag=mirana sister
+  attire tag=abbess sister
+  attire tag=sister sister
+  sit tag=sleeper @A+3,0 anim=Civ_Sleep
+  attire tag=watch sister
+  face tag=watch to=sleeper
+  lore @C "Журнал дежурств" "Мирана зачеркнула ночную смену Сони и вписала своё имя. На полях другой рукой: «Я всё равно просыпаюсь. В следующий раз разбуди меня»." model=ledger id=cell:13,7 page=13
+  lore @D+2,1 "Опись нижних палат" "Утром сестра Агата приняла со склада шесть шерстяных одеял. К вечеру все шесть вернулись со старой печатью. Из расходной книги вырван лист." model=ledger id=cell:27,14 page=14
+  lore @S+-2,-1 "Корешок перевода № 17" "Графы «жалобы» и «лечение» пусты. В графе «кому сдал» стоит подпись конвойного. Такой же неровный росчерк Софья видела в книге похоронных расходов." model=tickets id=cell:21,10 page=15
+  lore @A+0,2 "Записка на полке Мираны" "Соня, если опять приснится дом, смотри сначала на половицы. У нас одна с трещиной возле койки. Потом найди мою лампу. Я всегда оставлю её зажжённой." model=letter id=cell:6,4 page=16
+  lore @T+-1,-1 "Доска общей кухни" "Белую ткань выдаёт гардеробная. Столовая сначала кормит ночную смену, затем тех, кто пришёл с улицы. Декрет прислал соль и запретил вносить гостей в расходную книгу." model=slate id=cell:19,4 page=17
+  lore @D+-2,1 "Старая клятва на стене" "«Прими раненого по имени, даже если имя назвал враг». Под строчкой виден свежий след от снятой таблички. Крепления остались в камне." model=slate id=cell:16,11 page=18
+  lore @R+-4,0 "Письмо из Марта" "«Прачечная возвращает мундиры по биркам. У одной связки бирок фамилии срезаны. Если спросят, я записала имена на обороте телеграммы». Конверт вернулся в церковь до рассвета." model=letter id=cell:20,15 page=19
+  fade in 0.9 "Церковь Розы II" "Настоящее время"
+  wait 0.95
+  face tag=mirana to=sofia
+  say mirana "Соня! Это я, Мирана. Сядь. Вот пол, вот твоя койка. Подыши со мной."
+  wait lines
+  flag sofia_wake
+  sfx S_BedWakeCloth 0.62 at=@A+-1,0
+  traverse tag=sofia @A+-1,0 dx=-0.105 dy=0.12 face=@A yaw=6.2 anim=Civ_Wake dur=1.80 sync=on
+  anim tag=sofia Civ_Sit
+  say sofia "Я до сих пор чувствую её руку." mood=fear
+  say mirana "Опять тот сон? Тебя взяли сюда пятнадцать лет назад, а ты всё зовёшь маму."
+  say sofia "Спасибо, что разбудила. Я сейчас воды попью."
+  wait lines
+  order tag=mirana move @C
+  traverse tag=sofia @A+-1,0 dx=0.035 dy=0.12 face=@A yaw=6.2 anim=Civ_BedRise dur=1.54 sync=on
+  stand tag=sofia walk=on
+  traverse tag=sofia @A+1,0 dx=-0.18 dy=0.12 face=@A+1,0 anim=Civ_Walk dur=1.55
+  face tag=sofia @A+1,0
+  anim tag=sofia Civ_Take once blend=0.15
+  wait 0.75
+  fade out 0.28
+  wait 0.32
+  attire tag=sofia sister
+  anim tag=sofia none
+  fade in 0.4
+  wait 0.4
+  camera @A+2,1 zoom=1720 yaw=48 pitch=-70
+  cinema off
+  hud selection
+  select tag=sofia
+  objective water "Дойти до кувшина в трапезной"
+  point @W+0,1 dx=-0.12 dy=-0.26 "Кувшин в трапезной"
+  flag awake
+
+on flag sofia_wake:
+  wait 0.42
+  capture quarters_wake_turn
+  wait 0.55
+  capture quarters_wake_elbow
+  wait 0.70
+  capture quarters_wake_seated
+
+on all (flag awake) (area @W+0,1 145 tag=sofia dx=-0.12 dy=-0.26):
+  cinema on
+  order tag=sofia stop
+  complete water
+  point off
+  camera @W+0,1 zoom=760 yaw=158 pitch=-51
+  traverse tag=sofia @W+0,1 dx=0.035 dy=0.01 face=@W+0,2 end_yaw=90 anim=Civ_Walk dur=0.78
+  flag water_reach
+  traverse tag=sofia @W+0,1 dx=0.035 dy=0.01 face=@W+0,2 yaw=-2 anim=Civ_Take dur=2.60 sync=on
+  anim tag=sofia none
+  cinema off
+  select tag=sofia
+  say captive "Пожалуйста… я сам пойду. Отпустите руку." mood=weak
+  wait lines
+  objective light "Посмотреть в коридор из-за косяка трапезной"
+  point @E dy=-0.12 "Укрытие у двери трапезной"
+  flag heard
+
+on flag water_reach:
+  wait 1.36
+  sfx S_TagClink_0 0.22 at=@W+0,1
+  capture quarters_water_stand look_at=@W+0,1
+
+on all (flag heard) (area @E 100 tag=sofia dy=-0.12):
+  order tag=sofia stop
+  cinema on
+  complete light
+  point off
+  traverse tag=sofia @E dx=-0.49 dy=-0.12 face=@G anim=Civ_Walk dur=0.75
+  face tag=sofia to=guard
+  anim tag=sofia Civ_CrouchIdle
+  noselect tag=guard off
+  noselect tag=captive off
+  face tag=guard to=captive
+  face tag=captive to=abbess
+  camera @G+-2,-1 zoom=1970 yaw=100
+  wait 0.75
+  capture church_convoy_watch look_at=@G
+  say guard "Они уже изголодались, сестра. Ночью слышно даже у ворот." frame=captive,abbess
+  wait lines
+  face tag=abbess @S
+  anim tag=abbess Civ_Point once
+  say abbess "Заприте нижнюю дверь. Скоро можно будет выпустить их на прогулку." frame=guard,captive
+  wait lines
+  order tag=captive move @S
+  wait 0.55
+  order tag=guard move @S+1,0
+  wait 1.2
+  say captive "Помогите… Кто-нибудь!" mood=fear frame=guard
+  wait lines
+  capture church_convoy_pass look_at=@S
+  order tag=captive move @Q
+  order tag=guard move @Q+1,0
+  sfx S_TagClink_0 0.34 at=@E
+  wait 0.42
+  face tag=abbess to=sofia
+  say abbess "Погоди. Кто поставил кружку на пол?" frame=sofia
+  wait lines
+  anim tag=sofia none
+  noselect tag=guard
+  noselect tag=captive
+  cinema off
+  select tag=sofia
+  objective shelter "Скрыться в своей келье"
+  point @B "Келья"
+  flag noticed
+
+on all (flag noticed) (area @B 185 tag=sofia):
+  complete shelter
+  cinema on
+  point off
+  fade out 1
+  wait 1.2
+  kill tag=captive
+  lighting morning
+  stand tag=sleeper walk=on
+  attire tag=sleeper sister
+  order tag=watch move @W+3,0
+  order tag=sleeper move @D+-1,0
+  flag morning_duty
+  sit tag=sofia @T+1,-1 seat=0 anim=Civ_SitTalk
+  sit tag=mirana @T+1,-1 seat=2 anim=Civ_Sit
+  sit tag=sister @T+1,-1 seat=3 anim=Civ_SitTalk
+  teleport tag=guard @Q+2,0
+  teleport tag=abbess @O
+  camera @T+1,-1 zoom=1120 yaw=-53 pitch=-57
+  fade in 1.3 "Утро" "Трапезная"
+  wait 1.35
+  say sofia "Ночью старшая сестра вела человека вниз с конвоем. Он просил помочь." frame=mirana,sister
+  say sister "С нижних палат каждый вечер слышно больных. Доешь, пока каша тёплая." frame=sofia,mirana
+  say sofia "А зачем больному конвой?" frame=mirana,sister
+  say mirana "У дверей я утром нашла твою кружку. Я тебе верю." frame=sofia,sister
+  wait lines
+  stand tag=sofia walk=on
+  stand tag=sister walk=on
+  cinema off
+  select tag=sofia
+  objective linen "Сверить выдачу одеял с дневной сменой"
+  point @D+1,2 dy=-0.26 "Шкаф с одеялами"
+  order tag=sister move @D+0,1
+  flag after_breakfast
+
+on all (flag morning_duty) (area @W+3,0 92 tag=watch):
+  face tag=watch @W+4,0
+  anim tag=watch Civ_Take once
+  wait 1.4
+  anim tag=watch none
+
+on all (flag morning_duty) (area @D+-1,0 92 tag=sleeper):
+  face tag=sleeper @D+-2,0
+  anim tag=sleeper Civ_Take once
+  wait 1.4
+  anim tag=sleeper none
+
+on all (flag after_breakfast) (area @D+1,2 140 tag=sofia dy=-0.26):
+  complete linen
+  point off
+  cinema on
+  camera @D+1,2 zoom=850 yaw=152 pitch=-53
+  order tag=sofia stop
+  traverse tag=sofia @D+1,2 dx=-0.06 dy=0.01 face=@D+1,3 end_yaw=90 anim=Civ_Walk dur=0.78
+  flag linen_reach
+  traverse tag=sofia @D+1,2 dx=-0.06 dy=0.01 face=@D+1,3 yaw=3.5 anim=Civ_Take dur=2.60 sync=on
+  hint "Шесть одеял вернулись с нераспечатанной биркой. В палату их так и не выдали." 9
+  anim tag=sofia none
+  cinema off
+  select tag=sofia
+  objective wardbook "Проверить, записали ли ночного больного в нижнюю палату"
+  point @S+-2,0 "Полка с журналом дежурной"
+  flag checked_linen
+
+on flag linen_reach:
+  wait 1.36
+  sfx S_BookFlip 0.34 at=@D+1,2
+  capture quarters_linen_press look_at=@D+1,2
+
+on all (flag checked_linen) (area @S+-2,0 130 tag=sofia):
+  complete wardbook
+  point off
+  order tag=sofia stop
+  cinema on
+  face tag=sofia @S+-2,-1
+  anim tag=sofia Civ_Take once
+  wait 0.85
+  hint "В журнал вложен корешок перевода. Строка для назначения врача пустая." 8
+  anim tag=sofia none
+  cinema off
+  objective return_cell "Вернуться в келью до прихода старшей сестры"
+  point @B "Дорога обратно в келью"
+  flag checked_ward
+
+on all (flag checked_ward) (area @B 145 tag=sofia):
+  complete return_cell
+  point off
+  cinema on
+  order tag=sofia stop
+  fade out 0.85
+  wait 1
+  teleport tag=abbess @B+-1,2 to=sofia
+  teleport tag=guard @B+0,2
+  camera @B zoom=1000 yaw=-70
+  fade in 0.95 "Через час" "Келья Софьи"
+  sfx S_AmbKnock0 0.42 at=@B+-1,1
+  wait 2.65
+  say abbess "Сестра Софья, открой. Пройдём ко мне."
+  wait lines
+  order tag=abbess move @O
+  order tag=guard move @O+1,0
+  cinema off
+  select tag=sofia
+  objective office "Пройти со старшей сестрой в кабинет"
+  point @R "Кабинет"
+  flag summoned
+
+on all (flag summoned) (area @R 170 tag=sofia):
+  complete office
+  point off
+  cinema on
+  order tag=sofia stop
+  approach tag=abbess to=sofia dist=245
+  face tag=sofia to=abbess
+  say abbess "Ты видела достаточно, чтобы замолчать, и слишком мало, чтобы понять."
+  say abbess "Люди Отпуска короля идут на наши станции. Раньше я писала списки погибших. Теперь я попробую их остановить."
+  say sofia "Кого вы там держите?"
+  wait lines
+  traverse tag=sofia @Q+4,-2 anim=Civ_Walk dur=1.95
+  anim tag=sofia none
+  face tag=abbess @Q
+  anim tag=abbess Civ_Point once
+  camera @Q+4,-1 zoom=790 yaw=66 pitch=-33
+  traverse tag=sofia @Q+4,-1 dx=0.28 dy=-0.23 face=@Q+4,0 anim=Civ_Walk dur=1.40
+  anim tag=sofia Civ_Take once blend=0.15
+  wait 0.45
+  capture church_curtain_closed look_at=@Q+4,-1
+  wait 0.18
+  curtain @Q+4,-1 open
+  spawn ghouls ghoul @Q+1,2 tag=pen passive immortal
+  spawn ghouls ghoul @Q+2,3 tag=pen passive immortal
+  spawn ghouls ghoul @Q+3,2 tag=pen passive immortal
+  spawn ghouls ghoul @Q+4,3 tag=pen passive immortal
+  spawn ghouls ghoul @Q+5,2 tag=pen passive immortal
+  spawn ghouls ghoul @Q+6,3 tag=pen passive immortal
+  sfx S_TagClink_0 0.25 at=@Q+4,-1
+  wait 1.2
+  traverse tag=sofia @Q+4,0 dy=-0.39 anim=Civ_Walk dur=1.75
+  anim tag=sofia none
+  face tag=sofia @Q+4,2
+  order tag=abbess move @Q+2,0
+  camera @Q+3,2 zoom=2240 yaw=82
+  sfx S_GGrowl2 0.62 at=@Q
+  wait 1.3
+  capture church_pen_open look_at=@Q+3,2
+  say sofia "Гули… За стеной наших палат?" mood=fear frame=pen
+  say abbess "Направим их к неверным. Пока они рвут друг друга, наши дети будут спать." frame=sofia
+  say sofia "А тот человек ночью? И он для вас неверный?" frame=abbess
+  say abbess "Утром идёт состав на Март. Возьмёшь сумку и поедешь с ним. Фронту нужны сёстры."
+  say sofia "Прошу вас. Мы похоронили всех, кого вы отправляли туда до меня." mood=weak
+  say abbess "Проводите её."
+  wait lines
+  approach tag=guard to=sofia dist=120
+  face tag=sofia to=guard
+  order tag=guard move @O+1,0
+  wait 0.55
+  order tag=sofia move @O
+  wait 1.05
+  fade out 1.2
+  wait 1.35
+  next ch3c

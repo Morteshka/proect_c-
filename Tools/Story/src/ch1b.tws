@@ -1,0 +1,385 @@
+# Глава 1 «Потеря», часть 2 (сессия 117): бегство, гуль, щитовик и медик, проводы через хаос, дом, Тимофей
+mission ch1b "Глава 1. Потеря — бегство"
+side KL
+seed 11
+start black
+rules economy=off waves=off ai=off trains=off gas=off morale=off fog=on dialogue_camera=on supplies=0
+
+speaker ivan "Иван" KL officer voice=irina pitch=-2 look=ivan
+speaker shield "Щитовик" KL shield voice=dmitri pitch=-2
+speaker medic "Медик" KL medic voice=denis pitch=0
+speaker sol "Солдат" KL soldier voice=ruslan pitch=1
+speaker sol2 "Солдат" KL soldier voice=dmitri pitch=2
+speaker rescued "Раненый солдат" KL soldier voice=dmitri pitch=2
+speaker tim "Тимофей" KL officer voice=ruslan pitch=-3 look=timofey
+
+map:
+  ######################################################
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh.....hhhhhhh##
+  #..A....l.i...P.......l.q.....i.....l...o.x.......hh##
+  #.B.........n...............z...............j.....hh##
+  #hhh.L.hhhhhhhhh~~hhhhhhhhhhhhhhh~~~hhhhhhhhhh.V.hhh##
+  #hhh...hhhhhhhhh..hhhhhhhhhhhhhhh.l.hhhhhhhhhh...hhh##
+  #hhh..xhhhhhhhhho.hhhhhhhhhhhhhhh...hhhhhhhhhh.j.hhh##
+  #hhh.l.hhhhhhhhh..hhhhhhhhhhhhhhh...hhhhhhhhhh...hhh##
+  #hhh...hhhhhhhhh.zhhhhhhhhhhhhhhh...hhhhhhhhhh.x.hhh##
+  #hhh...hhhhhhhhh..hhhhhhhhhhhhhhh...hhhhhhhhhh...hhh##
+  #hhh.q.hhhhhhj...z..o...................x.jhhh..zhhh##
+  #hhhj..hhhhhh..m...m...m...N..m...m...m....hhh...hhh##
+  #hhh...hhhhhh...x...........o..............hhh...hhh##
+  #hhh..........x.....i....n.M.....d....x.....~..i.hhh##
+  #hhh.............o...g.....w........i....z..~....hhh##
+  #hhh.i.hhhhhh................n.............hhh...hhh##
+  #hhh...hhhhhh..m...m...m..Cm...m...m...m...hhhl..hhh##
+  #hhh...hhhhhhjn............G.............djhhh...hhh##
+  #hhh..lhhhhhhhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhh...hhh##
+  #hhh...hhhhhhhhhhhhhh.l.hhhhhhhhhhhhhhhhhhhhhh..ohhh##
+  #hhh...hn2l:dhhhhhhhh...hhhhhhhhhhhhhhhhhhhhhh.q.hhh##
+  #hhh...h.....hhhhhhhh~~~hhhhhhhhhhhhhhhhhhhhhh...hhh##
+  #....O......i............S..j.W........D.l..~....hhh##
+  #..o..........x......H....i.........F.......~....hhh##
+  #hhh...hv...hhhhhhhhh+hhhhhhhhhhhhhhh+hhhhhhhh.U.hhh##
+  #hhhhhhhhhhhhhhhhhrprrrkbhhhhhhhhhhhhIrrvkpbph...hhh##
+  #hhhhhhhhhhhhhhhhhbrrRrrrhhhhhhhhhhhhrrrrrrrbh...hhh##
+  #hhhhhhhhhhhhhhhhhrrtrrrrhhhhhhhhhhhhrrtrrKreh.j.hhh##
+  #hhhhhhhhhhhhhhhhhlrrrruehhhhhhhhhhhhluTrrrrrh...hhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhcQrrrYabh..xhhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh!hh...hhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh....f..x.hhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhho........hhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh........Z..z..hhh##
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhh.......J.v...hhhhhhhhhhh##
+  ############################.E........################
+  ############################z.v..o....################
+  ######################################################
+  ######################################################
+
+units:
+  player civilian @Z tag=ivan name=Иван look=ivan scale=0.8 immortal
+  player civilian @E tag=body noselect look=man_b
+  ghouls ghoul @E+1,0 tag=g0 passive look=infected_qd_a
+
+on start:
+  lore @Z+-2,0 "Затёртая табличка у дворов" "При обвале верхней улицы держаться вдоль несущих стоек. Белая насечка на камне означает выход, две косые — тупик. У нижнего водосбора ждать проводника. Не возвращаться за вещами." model=slate page=3
+  lore @O+-1,0 "Мелом на листе фанеры" "С третьей смены. В западном дворе нас было девять, двоих увели к медикам. Кто выбрался через склады, оставьте имя здесь.\nКлим. Вера. Сашка из литейной. Нина и дети. После последней строки мелом проведена черта." model=slate page=4
+  cinema on
+  hud selection bars
+  journal_unlock quiet
+  teleport tag=body @E dx=-0.33 dy=0.16 face=@E+-2,1
+  corpse tag=body anim=Death shadow=on
+  teleport tag=g0 @E dx=0.47 dy=-0.18 face=@E+-1,1
+  anim tag=g0 Ghoul_Feed
+  shadow tag=g0
+  camera @Z zoom=1350 yaw=160 pitch=-58
+  fade in 1.2
+  wait 1.25
+  cinema off
+  select tag=ivan
+  objective o1 "Найти солдат — позвать на помощь"
+  point @E "Осмотреть дальний двор"
+
+on area @E 420 tag=ivan:
+  point off
+  cinema on
+  order tag=ivan stop
+  camera @E+1,0 zoom=1150 yaw=160 pitch=-58
+  face tag=ivan @E
+  say ivan "Помогите! Мои родители в беде, пожалуйста…" mood=shout frame=g0,body
+  wait lines
+  capture ch1b_yard_hidden look_tag=g0
+  wait 0.5
+  say ivan "…" mood=fear dur=1.2 frame=g0,body
+  sfx S_Growl0 0.9 at=@E+1,0
+  shadow tag=g0 off dur=1.5
+  shadow tag=body off dur=1.5
+  traverse tag=g0 @E dx=0.47 dy=-0.18 face=@E+-1,1 anim=Ghoul_Rise dur=1.5 sync=on
+  face tag=g0 to=ivan anim=Ghoul_Turn dur=1.1
+  capture ch1b_yard_revealed look_tag=g0
+  wait lines
+  anim tag=g0 none
+  approach tag=g0 to=ivan dist=220
+  anim tag=ivan Civ_Fall once
+  wait 1.2
+  anim tag=ivan Civ_BackCrawl
+  say ivan "Не подходи! Не подходи!" mood=fear frame=g0
+  wait 1.2
+  spawn player shield @J tag=shield name=Щитовик noselect immortal passive
+  approach tag=shield to=g0 dist=170 run=on
+  flag shield_on_way
+
+on all (flag shield_on_way) (near tag=shield to=g0 dist=245):
+  camera @E+1,0 frame=shield,g0,ivan yaw=-108 pitch=-63 zoom=850
+  shield_rescue tag=shield at=g0 toward=ivan
+  wait lines
+  anim tag=ivan Civ_Cower
+  say shield "Стоять!.." mood=shout dur=1.4 frame=ivan
+  say shield "Здесь пацан! Медика сюда!" mood=shout frame=ivan
+  wait lines
+  spawn player medic @J tag=medic name=Медик noselect immortal
+  spawn player soldier @J+1,0 tag=sol name=Солдат noselect immortal
+  spawn player soldier @J+1,1 tag=sol2 name=Солдат noselect immortal
+  approach tag=medic to=ivan dist=95 run=on
+  order tag=sol run @E+4,1
+  order tag=sol2 run @E+5,0
+  flag medic_on_way
+
+on all (flag medic_on_way) (near tag=medic to=ivan dist=145):
+  face tag=medic to=ivan
+  anim tag=medic Medic_Bandage
+  anim tag=ivan Civ_CrouchIdle
+  say medic "Так, парень, ушибы — ерунда, перевяжу. Нам надо убираться: в цитадели объявлена эвакуация. Как тебя зовут и что ты тут делаешь?" mood=urgent frame=ivan,shield
+  say ivan "Ив… Иван меня зовут. Я бежал за вами, за помощью. На моих родителей напали, помогите им!" mood=fear
+  say sol "Нет у нас на это времени. Нам бы самим убраться." mood=urgent
+  say shield "Что ты говоришь? Мы здесь, чтобы защищать гражданских. Это долг. Я для этого и щит сюда принёс." mood=rage
+  say medic "Он прав. Идём." mood=calm
+  say sol2 "Я с вами." mood=calm
+  say sol "Чёрт с вами… Пошли. Иван, показывай путь." mood=urgent
+  wait lines
+  anim tag=medic none
+  anim tag=ivan none
+  passive tag=shield off
+  cinema off
+  select tag=ivan
+  complete o1
+  objective o2 "Вести солдат к дому — держаться позади них"
+  hint "Идите по стрелке за щитовиком — покажите отряду дорогу к дому" 10
+  point @U "Домой — в обход"
+  order tag=shield run @U+0,-1
+  order tag=sol run @U+-1,0
+  order tag=sol2 run @U+1,0
+  order tag=medic run @U+0,1
+  flag go1
+
+# Волна начинается, когда щитовик вышел вперёд, а стрелки заняли края улицы.
+on all (flag go1) (area @U 500 tag=ivan) (area @U+0,-1 165 tag=shield) (area @U+-1,0 165 tag=sol) (area @U+1,0 165 tag=sol2):
+  point off
+  face tag=shield @U+0,-7
+  brace tag=shield
+  order tag=sol stop
+  order tag=sol2 stop
+  order tag=medic stop
+  camera @U+0,-2 yaw=-4 pitch=-68 zoom=2500
+  spawn player civilian @U+-1,1 tag=flee_woman noselect passive look=woman_d
+  order tag=flee_woman run @Z+0,-1
+  wait 0.30
+  spawn player civilian @U+0,-2 tag=flee_man noselect passive look=man_a
+  order tag=flee_man run @U+-2,-1
+  wait 0.38
+  spawn player civilian @U+1,1 tag=flee_child noselect passive look=kid_c
+  order tag=flee_child run @U+1,4
+  spawn ghouls ghoul @U+-1,-5 tag=w1_west
+  hurt tag=w1_west frac=0.28
+  attack tag=w1_west at=sol
+  wait 0.31
+  spawn ghouls ghoul @U+1,-6 tag=w1_east
+  hurt tag=w1_east frac=0.28
+  attack tag=w1_east at=sol2
+  wait 0.36
+  spawn ghouls ghoul @U+0,-3 tag=w1_middle
+  hurt tag=w1_middle frac=0.28
+  attack tag=w1_middle at=shield
+  capture ch1b_north_flight look_tag=shield
+  say sol "Гули! Трое, с севера!" mood=shout
+  say medic "Щитовик, прикрой!" mood=shout
+  hint "Щитовик поднял щит — гули не могут к нему подступиться. Держите Ивана за его спиной" 8
+  flag w1
+
+on all (flag w1) (fewer tag=w1_west 1) (fewer tag=w1_east 1) (fewer tag=w1_middle 1):
+  capture ch1b_north_clear look_tag=shield
+  brace tag=shield off
+  say shield "Чисто! Дальше, на север!" mood=urgent
+  wait lines
+  point @V+0,2 "За отрядом"
+  order tag=shield run @V+1,0
+  order tag=sol run @V+-1,0
+  order tag=sol2 run @V+0,-1
+  order tag=medic run @V+1,1
+  flag go2
+
+# Дозорный доходит до поперечной улицы и видит её вдоль. Остальным хватает места за углом.
+on all (flag go2) (area @V+0,2 240 tag=ivan) (area @V+0,-1 145 tag=sol2) (area @V+-1,0 165 tag=sol) (area @V+1,0 300 tag=shield) (area @V+1,1 500 tag=medic):
+  point off
+  cinema on
+  rules dialogue_camera=off
+  order tag=ivan stop
+  passive tag=shield
+  passive tag=sol
+  passive tag=sol2
+  spawn ghouls ghoul @V+-4,-1 tag=w2 passive immortal
+  spawn ghouls ghoul @V+-4,-2 tag=w2 passive immortal
+  spawn ghouls ghoul @V+-6,-1 tag=w2 passive immortal
+  spawn ghouls ghoul @V+-6,-2 tag=w2 passive immortal
+  face tag=w2 @V+-8,-1
+  face tag=sol2 @V+-5,-1
+  camera @V+-3,-1 yaw=85 pitch=-68 zoom=2350
+  say sol2 "Тише. За углом гули." mood=calm take=2
+  traverse tag=sol @V+-1,-1 anim=Rifle_Walk dur=1.2
+  anim tag=sol none
+  face tag=sol @V+-5,-1
+  wait lines
+  grenade tag=sol @V+-5,-1 at=w2
+  say sol "Граната!" mood=shout
+  flag w2
+
+on all (flag w2) (fewer tag=w2 1):
+  passive tag=sol off
+  passive tag=sol2 off
+  passive tag=shield off
+  say medic "Живы? Двигаем!" mood=urgent
+  wait lines
+  rules dialogue_camera=on
+  cinema off
+  select tag=ivan
+  point @L "Через западную улицу"
+  order tag=shield run @L+0,1
+  order tag=sol run @L+-1,0
+  order tag=sol2 run @L+1,0
+  order tag=medic run @L+0,-1
+  flag go3
+
+on all (flag go3) (area @L 500 tag=ivan) (area @L+0,1 235 tag=shield) (area @L 420 tag=medic):
+  rules auto_grenades=off
+  point off
+  order tag=medic stop
+  # Восточная сторона улицы остаётся у раненых; медик подходит с её северного конца.
+  spawn player soldier @L+1,3 tag=rescued name="Раненый солдат" noselect
+  spawn player civilian @L+1,5 tag=tim name=Тимофей look=timofey noselect passive
+  face tag=rescued @L+1,1
+  face tag=tim @L+1,7
+  down tag=rescued protected=on waiting=on
+  down tag=tim protected=on waiting=on
+  spawn ghouls ghoul @L+-1,4 tag=w3
+  spawn ghouls ghoul @L+-1,5 tag=w3
+  spawn ghouls ghoul @L+0,5 tag=w3
+  hurt tag=w3 frac=0.28
+  attack tag=w3 at=shield
+  objective o3 "Спасти солдата и офицера"
+  point @L "За щитовиком"
+  flag aid_safety
+  camera @L+1,4 frame=shield,rescued,tim yaw=63 pitch=-64 zoom=1690
+  wait 0.35
+  say rescued "А-а! Меня зацепило!" mood=weak
+  wait lines
+  camera @L+0,2 frame=medic,rescued yaw=18 pitch=-68 zoom=1820
+  say medic "Держись!" mood=shout take=2
+  hint "Оставайтесь за щитовиком, пока медик перевязывает раненых." 10
+  flag w3
+  wait lines
+  flag aid_close
+
+on all (flag aid_safety) (noflag aid_done) (area @L 145 tag=ivan):
+  point off
+
+on all (flag aid_close) (noflag aid_done) (any (receiving_aid tag=rescued) (receiving_aid tag=tim)):
+  camera @L+1,4 frame=rescued,tim yaw=73 pitch=-66 zoom=1430
+
+on all (flag w3) (fewer tag=w3 1) (standing tag=rescued) (standing tag=tim):
+  rules auto_grenades=on
+  flag aid_done
+  point off
+  complete o3
+  camera @L+0,3 frame=shield,medic,rescued,tim yaw=0 pitch=-68 zoom=1910
+  say shield "Последних добили! Вперёд, к дому парня!" mood=urgent
+  wait lines
+  point @O "Почти пришли"
+  order tag=shield run @O+1,0
+  order tag=sol run @O+0,-1
+  order tag=sol2 run @O+-1,0
+  order tag=medic run @O+0,1
+  order tag=tim run @O+1,1
+  order tag=rescued run @O+-1,1
+  flag go4
+
+on all (flag go4) (area @O 325 tag=ivan) (area @O+1,0 190 tag=shield):
+  spawn ghouls ghoul @O+4,1 tag=w4 passive immortal
+  spawn ghouls ghoul @O+5,0 tag=w4 passive immortal
+  flag street_pair
+
+on all (flag street_pair) (visible tag=w4 count=2):
+  cinema on
+  rules dialogue_camera=off
+  order tag=ivan stop
+  order tag=shield stop
+  order tag=sol stop
+  order tag=sol2 stop
+  order tag=medic stop
+  camera @O+3,-1 zoom=2010 yaw=-82 pitch=-64
+  wait 0.45
+  say sol "Ещё двое! На улице!" mood=shout frame=ivan,shield,w4
+  wait lines
+  rules dialogue_camera=on
+  passive tag=w4 off
+  immortal tag=w4 off
+  hurt tag=w4 frac=0.28
+  attack tag=w4 at=shield
+  point off
+  cinema off
+  select tag=ivan
+  flag w4
+
+on all (flag w4) (fewer tag=w4 1):
+  close_house @I to=@Y+2,0
+  medic_auto tag=medic off
+  order tag=shield run @F+1,0
+  order tag=medic run @F+2,-1
+  order tag=sol run @F+0,-1
+  order tag=sol2 run @F+-1,0
+  order tag=tim run @F+-2,0
+  order tag=rescued run @F+-3,0
+  point @F "Дом Ивана"
+  flag approach_home
+
+on all (flag approach_home) (area @F+1,0 215 tag=shield) (area @F+2,-1 215 tag=medic):
+  flag at_home
+
+on all (flag at_home) (area @F 340 tag=ivan):
+  point off
+  complete o2
+  cinema on
+  camera @F zoom=1330 yaw=52
+  order tag=ivan stop
+  face tag=ivan to=shield
+  say shield "Стой! Мы сами посмотрим." mood=urgent frame=ivan,sol,shield
+  say sol "Постой со мной, парень. Они посмотрят и скажут, как там. Ради твоей же безопасности." mood=calm frame=ivan,sol
+  wait lines
+  order tag=shield move @I
+  order tag=medic move @I+1,1
+  order tag=sol move @F+-1,0
+  face tag=sol to=ivan
+  anim tag=ivan Civ_Look
+  flag home_search
+
+on all (flag home_search) (area @I 85 tag=shield) (area @I+1,1 95 tag=medic):
+  wait 1.8
+  order tag=shield move @F+1,0
+  flag home_report
+
+on all (flag home_report) (area @F+1,0 125 tag=shield):
+  face tag=shield to=ivan
+  face tag=ivan to=shield
+  say shield "Как бы мне ни хотелось тебе это говорить… Они мертвы. В доме два гуля в форме Декрета королевы. И солдат с женщиной. Мне очень жаль." mood=grief frame=ivan,shield
+  wait lines
+  anim tag=ivan Civ_Mourn
+  say ivan "Нет… Нет, это неправда. Я не верю!" mood=grief
+  say ivan "Почему я опоздал?! Надо было быстрее!.. Почему вы это допустили?!" mood=rage
+  wait lines
+  approach tag=tim to=ivan dist=105
+  flag tim_approach
+
+on all (flag tim_approach) (near tag=tim to=ivan dist=135):
+  face tag=ivan to=tim
+  face tag=tim to=ivan
+  anim tag=tim Civ_CrouchIdle
+  wait 0.5
+  say tim "Иван, я Тимофей. На западной улице твой отряд спас мне жизнь. Теперь мы побудем рядом. Можешь ничего не говорить." mood=calm take=2
+  say tim "На сегодня у тебя будет койка. А если потом захочешь пойти в армию, я помогу попасть на учёбу. Сейчас тебе ничего решать не надо." mood=calm take=2
+  wait lines
+  wait 1
+  say ivan "Я останусь с вами. А когда вырасту… хочу научиться защищать людей." mood=weak take=2
+  wait lines
+  anim tag=tim none
+  fade out 3 "Конец первой главы" "Потеря"
+  wait 4
+  next ch2a

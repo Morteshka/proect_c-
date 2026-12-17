@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="428" viewBox="0 0 1180 428" role="img" aria-labelledby="title description">
+<title id="title">Как боец относит раненого к медику</title>
+<desc id="description">Пять состояний CarryPhase. Если медиков не осталось, боец опускает раненого на месте. Новый приказ прерывает переноску.</desc>
+<rect width="1180" height="428" fill="#faf6eb"/>
+<rect width="9" height="428" fill="#00665c"/>
+<g font-family="PT Sans, Arial, sans-serif" fill="#203936">
+<text x="40" y="52" font-weight="bold" font-size="32">Путь к медику</text>
+<text x="1136" y="49" font-size="19" text-anchor="end" fill="#00665c">TWUnit.cpp  /  UpdateCarry</text>
+<path d="M40 77H1138" stroke="#69837a" stroke-width="1"/>
+<g transform="translate(40 104)">
+<path d="M46 23H211l-8 -7m8 7l-8 7" fill="none" stroke="#628c80" stroke-width="2.5"/>
+<circle cx="23" cy="23" r="23" fill="#00665c"/>
+<text x="23" y="31" font-size="24" fill="white" text-anchor="middle" font-weight="bold">0</text>
+<text y="88" font-weight="bold" font-size="25">Поиск</text><text y="125" font-size="20">Выбрать своего</text><text y="151" font-size="20">раненого</text></g>
+<g transform="translate(266 104)">
+<path d="M46 23H211l-8 -7m8 7l-8 7" fill="none" stroke="#628c80" stroke-width="2.5"/>
+<circle cx="23" cy="23" r="23" fill="#00665c"/>
+<text x="23" y="31" font-size="24" fill="white" text-anchor="middle" font-weight="bold">1</text>
+<text y="88" font-weight="bold" font-size="25">Подход</text><text y="125" font-size="20">Проверить место</text><text y="151" font-size="20">у его ног</text></g>
+<g transform="translate(492 104)">
+<path d="M46 23H211l-8 -7m8 7l-8 7" fill="none" stroke="#628c80" stroke-width="2.5"/>
+<circle cx="23" cy="23" r="23" fill="#00665c"/>
+<text x="23" y="31" font-size="24" fill="white" text-anchor="middle" font-weight="bold">2</text>
+<text y="88" font-weight="bold" font-size="25">Подъём</text><text y="125" font-size="20">Согласовать</text><text y="151" font-size="20">две анимации</text></g>
+<g transform="translate(718 104)">
+<path d="M46 23H211l-8 -7m8 7l-8 7" fill="none" stroke="#628c80" stroke-width="2.5"/>
+<circle cx="23" cy="23" r="23" fill="#963820"/>
+<text x="23" y="31" font-size="24" fill="white" text-anchor="middle" font-weight="bold">3</text>
+<text y="88" font-weight="bold" font-size="25">Переноска</text><text y="125" font-size="20">Идти к ближайшему</text><text y="151" font-size="20">медику</text></g>
+<g transform="translate(944 104)">
+
+<circle cx="23" cy="23" r="23" fill="#00665c"/>
+<text x="23" y="31" font-size="24" fill="white" text-anchor="middle" font-weight="bold">4</text>
+<text y="88" font-weight="bold" font-size="25">Остановка</text><text y="125" font-size="20">Опустить бойца</text><text y="151" font-size="20">на землю</text></g>
+<rect x="40" y="292" width="529" height="106" fill="#dbeae2"/><rect x="585" y="292" width="555" height="106" fill="#f3e1cb"/>
+<text x="60" y="328" font-size="22" font-weight="bold">Игрок приказал идти в другое место</text>
+<text x="60" y="366" font-size="19">EndCarry освобождает бойца и сбрасывает фазу</text>
+<text x="605" y="328" font-size="22" fill="#863524" font-weight="bold">Медиков больше нет</text>
+<text x="605" y="366" font-size="19">В фазе 3 боец останавливается и переходит к фазе 4</text>
+</g></svg>

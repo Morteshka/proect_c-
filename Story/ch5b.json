@@ -1,0 +1,101 @@
+{
+ "id": "ch5b", "title": "Под стеной Марии", "side": "KL", "seed": 52, "fade_start": true,
+ "rules": {"economy":false,"waves":false,"ai":false,"trains":false,"gas":false,"morale":false,"fog":true,"dialogue_camera":false,"supplies":0},
+ "map": [
+  "###############################################",
+  "##:.....l..####..z..l...#####..l...k....#######",
+  "##.A.B.C.D...l..E...F..G...H......I..J..#######",
+  "##..:.l....##...1.....r.###..l.......:..#######",
+  "#####..######h...2...r..#########..#..#########",
+  "#####..l..###hhhhh.hhh###########..#..#########",
+  "######K...l.......L.......M....l.N...O..k######",
+  "#####..:.##7...:....###......:......l...l######",
+  "########################..#######..############",
+  "##################..l....R.....l......z...#####",
+  "##################....7....P..Q......S....#####",
+  "##################.....:.l.......l........#####",
+  "###############################################"
+ ],
+ "speakers":{
+  "ivan":{"name":"Иван","faction":"KL","class":"soldier"}, "roma":{"name":"Рома","faction":"KL","class":"soldier"},
+  "vitya":{"name":"Витя","faction":"KL","class":"soldier"}, "fedya":{"name":"Федя","faction":"KL","class":"engineer"},
+  "sofia":{"name":"Софья","faction":"QD","class":"medic"}, "shield":{"name":"Щитовик Декрета","faction":"QD","class":"shield"}
+ },
+ "units":[
+  {"tag":"ivan","name":"Иван","at":"A","class":"soldier","immortal":true,"passive":true},
+  {"tag":"roma","name":"Рома","at":"C","class":"soldier","passive":true,"immortal":true,"noselect":true},
+  {"tag":"vitya","name":"Витя","at":"D","class":"soldier","passive":true,"noselect":true},
+  {"tag":"fedya","name":"Федя","at":"D+1,0","class":"engineer","passive":true,"noselect":true},
+  {"tag":"signals","name":"Связист","at":"C+0,1","class":"soldier","passive":true,"noselect":true},
+  {"tag":"runner","name":"Стрелок","at":"D+-1,1","class":"soldier","passive":true,"noselect":true},
+  {"tag":"sofia","name":"Софья","at":"F","class":"medic","look":"woman_c","passive":true,"immortal":true,"noselect":true},
+  {"tag":"shield","name":"Щитовик Декрета","faction":"enemy","at":"G","class":"shield","passive":true,"immortal":true,"noselect":true},
+  {"tag":"patrol","name":"Патруль Декрета","faction":"enemy","at":"G+1,0","class":"soldier","count":2,"passive":true,"noselect":true},
+  {"tag":"rear","name":"Арьергард","at":"G+-1,1","class":"soldier","count":2,"passive":true,"noselect":true}
+ ],
+ "triggers":[
+  {"name":"Насосная","when":{"type":"start"},"do":[
+   {"a":"lighting","night":true},{"a":"attire","tag":"sofia","style":"sister"},{"a":"medic_auto","tag":"sofia","on":false},
+   {"a":"story_cargo","kind":"litter","mode":"place","place":"G+-1,0"},{"a":"story_cargo","kind":"rifle","mode":"place","place":"M"},
+   {"a":"suspended_beam","place":"Q","height":250},{"a":"select","tag":"ivan"},{"a":"hud","parts":"selection bars"},
+   {"a":"camera","place":"C","zoom":1620,"yaw":-80},{"a":"fade","dir":"in","t":1,"title":"Под стеной Марии","sub":"Переход над насосом"},
+   {"a":"say","speaker":"vitya","text":"У насоса! Федя со мной."},{"a":"wait_lines"},
+   {"a":"objective","id":"s57","text":"Собрать отделение у перехода над насосом"},{"a":"point","place":"B","text":"Переход к отделению"},{"a":"flag","name":"crossing"}]},
+  {"name":"Перекличка","when":{"type":"all","of":[{"type":"flag","flag":"crossing"},{"type":"area","tag":"ivan","place":"B","radius":150}]},"do":[
+   {"a":"cinema","on":true},{"a":"order","tag":"ivan","type":"stop"},{"a":"point","on":false},{"a":"camera","place":"C","zoom":1300,"yaw":-75},
+   {"a":"spawn","tag":"pack","faction":"ghouls","class":"ghoul","at":"D+3,0","count":3,"passive":true},{"a":"order","tag":"pack","type":"run","place":"D"},
+   {"a":"collapse","place":"C+0,1"},{"a":"slay","tag":"signals"},{"a":"slay","tag":"runner"},{"a":"wait","t":0.55},{"a":"sfx","name":"S_AmbPebbles1","volume":0.48,"place":"D"},
+   {"a":"say","speaker":"fedya","text":"Рому уведи!"},{"a":"wait_lines"},{"a":"slay","tag":"fedya"},{"a":"slay","tag":"vitya"},
+   {"a":"order","tag":"roma","type":"run","place":"M+-1,0"},{"a":"say","speaker":"ivan","text":"Вить, вы где? Ромка!"},{"a":"wait_lines"},{"a":"sfx","name":"S_AmbDrip1","place":"C"},
+   {"a":"complete","id":"s57"},{"a":"cinema","on":false},{"a":"objective","id":"s58","text":"Дойти по белым меткам до железной двери"},{"a":"point","place":"E","text":"Свет из насосной"},{"a":"flag","name":"door"}]},
+  {"name":"За железной дверью","when":{"type":"all","of":[{"type":"flag","flag":"door"},{"type":"area","tag":"ivan","place":"E","radius":155}]},"do":[
+   {"a":"cinema","on":true},{"a":"order","tag":"ivan","type":"stop"},{"a":"point","on":false},{"a":"camera","place":"E+2,0","zoom":1100,"yaw":-70},
+   {"a":"face","tag":"ivan","to":"sofia"},{"a":"face","tag":"sofia","to":"ivan"},
+   {"a":"say","speaker":"ivan","text":"Стой! Руки. Чтобы я их видел.","voice":"V_ch3c_20"},{"a":"say","speaker":"sofia","text":"У меня сумка. Я сестра милосердия.","voice":"V_ch3c_21"},{"a":"wait_lines"},
+   {"a":"traverse","tag":"sofia","place":"E+1,0","dx":-0.42,"face":"E","anim":"Civ_Walk","dur":1.8},
+   {"a":"anim","tag":"sofia","name":"Medic_Bandage","loop":false},{"a":"say","speaker":"sofia","text":"Дай руку. Под палатами клетки с гулями. Их хотят выпустить на ваших."},{"a":"say","speaker":"ivan","text":"У меня четверо там. Пойдём. Твоим тоже скажи."},{"a":"wait_lines"},{"a":"anim","tag":"sofia","name":"none"},
+   {"a":"order","tag":"sofia","type":"move","place":"G+-2,1"},{"a":"complete","id":"s58"},{"a":"cinema","on":false},
+   {"a":"objective","id":"s59","text":"Подойти к носилкам между двумя патрулями"},{"a":"point","place":"G+-2,0","text":"Помочь поднять носилки"},{"a":"flag","name":"aid"}]},
+  {"name":"Одни носилки","when":{"type":"all","of":[{"type":"flag","flag":"aid"},{"type":"area","tag":"ivan","place":"G+-2,0","radius":155}]},"do":[
+   {"a":"cinema","on":true},{"a":"point","on":false},{"a":"order","tag":"ivan","type":"stop"},{"a":"camera","place":"G+-1,0","zoom":1200,"yaw":-75},
+   {"a":"say","speaker":"sofia","text":"У кого руки свободны? За тот конец."},{"a":"face","tag":"ivan","to":"shield"},{"a":"face","tag":"shield","to":"ivan"},
+   {"a":"anim","tag":"ivan","name":"Carry_Lift","loop":false},{"a":"anim","tag":"shield","name":"Carry_Lift","loop":false},{"a":"wait","t":0.8},
+   {"a":"story_cargo","kind":"litter","mode":"carry","tag":"shield"},{"a":"order","tag":"shield","type":"move","place":"H+2,0"},{"a":"order","tag":"patrol","type":"move","place":"H+2,1"},{"a":"order","tag":"rear","type":"move","place":"H+3,0"},
+   {"a":"say","speaker":"ivan","text":"Если гули следом — идём вместе. До поезда."},{"a":"say","speaker":"shield","text":"Мои слышали. Пошли."},{"a":"wait_lines"},{"a":"anim","tag":"ivan","name":"none"},{"a":"anim","tag":"shield","name":"none"},
+   {"a":"order","tag":"sofia","type":"move","place":"I"},{"a":"complete","id":"s59"},{"a":"cinema","on":false},
+   {"a":"objective","id":"s510","text":"Вывести Софью в коллектор и уйти от гиганта"},{"a":"point","place":"H","text":"Вдоль трубы к коллектору"},{"a":"flag","name":"collect"}]},
+  {"name":"Погоня","when":{"type":"all","of":[{"type":"flag","flag":"collect"},{"type":"area","tag":"ivan","place":"H","radius":180}]},"do":[
+   {"a":"story_cargo","kind":"litter","mode":"put","place":"H+3,0"},{"a":"collapse","place":"H+-1,1"},{"a":"anim","tag":"sofia","name":"Civ_Cower"},
+   {"a":"spawn","tag":"giant","faction":"ghouls","class":"ghoul","at":"H+-2,0","immortal":true,"passive":true,"scale":2.35},
+   {"a":"sfx","name":"S_GGrowl1","place":"H+-2,0"},{"a":"order","tag":"giant","type":"move","place":"J"},
+   {"a":"say","speaker":"ivan","text":"Сиди у трубы, Софья! Я отведу его вниз."},{"a":"camera","place":"J","zoom":1750,"yaw":-70},
+   {"a":"point","place":"N","text":"Обогнуть завал и добежать до мостка"},{"a":"flag","name":"pursuit"}]},
+  {"name":"Другой ход","when":{"type":"all","of":[{"type":"flag","flag":"pursuit"},{"type":"area","tag":"ivan","place":"N","radius":165}]},"do":[
+   {"a":"point","on":false},{"a":"order","tag":"ivan","type":"stop"},{"a":"order","tag":"giant","type":"move","place":"Q+2,0"},
+   {"a":"traverse","tag":"ivan","place":"N+0,1","anim":"Rifle_FieldGetUp","dur":1.0},{"a":"order","tag":"ivan","type":"run","place":"P"},
+   {"a":"anim","tag":"sofia","name":"none"},{"a":"noselect","tag":"ivan","on":true},{"a":"noselect","tag":"sofia","on":false},{"a":"select","tag":"sofia"},
+   {"a":"camera","place":"I","zoom":1550,"yaw":-75},{"a":"complete","id":"s510"},{"a":"objective","id":"s511","text":"Софья. Найти Рому на верхнем складе"},{"a":"point","place":"M","text":"Тележка у верхнего склада"},{"a":"flag","name":"store"}]},
+  {"name":"Он там","when":{"type":"all","of":[{"type":"flag","flag":"store"},{"type":"area","tag":"sofia","place":"M","radius":155}]},"do":[
+   {"a":"cinema","on":true},{"a":"order","tag":"sofia","type":"stop"},{"a":"camera","place":"M","zoom":1150,"yaw":-52},{"a":"point","on":false},
+   {"a":"face","tag":"roma","to":"sofia"},{"a":"say","speaker":"roma","text":"Ещё шаг…"},{"a":"say","speaker":"sofia","text":"Я хочу помочь. Иван там."},{"a":"say","speaker":"ivan","text":"Ромка! Сюда!"},{"a":"wait_lines"},
+   {"a":"face","tag":"sofia","to":"roma"},{"a":"anim","tag":"sofia","name":"Civ_Take","loop":false},{"a":"say","speaker":"roma","text":"Бери за ремень. Только до края."},{"a":"wait_lines"},
+   {"a":"story_cargo","kind":"rifle","mode":"carry","tag":"roma"},{"a":"order","tag":"roma","type":"move","place":"R"},{"a":"cinema","on":false},
+   {"a":"point","place":"R","text":"Дотащить ружьё к кромке мостка"},{"a":"flag","name":"bring"}]},
+  {"name":"Передача ружья","when":{"type":"all","of":[{"type":"flag","flag":"bring"},{"type":"area","tag":"sofia","place":"R","radius":175},{"type":"area","tag":"roma","place":"R","radius":250}]},"do":[
+   {"a":"point","on":false},{"a":"cinema","on":true},{"a":"camera","place":"Q+-2,0","zoom":1760,"yaw":-80},
+   {"a":"say","speaker":"roma","text":"Вань! Лови!"},{"a":"wait_lines"},{"a":"story_cargo","kind":"rifle","mode":"put","place":"P"},
+   {"a":"order","tag":"roma","type":"run","place":"S"},{"a":"face","tag":"ivan","face":"Q"},{"a":"sfx","name":"S_CheckRifle","place":"P"},
+   {"a":"order","tag":"giant","type":"move","place":"Q"},{"a":"say","speaker":"ivan","text":"Рома, под мосток! Вижу балку."},{"a":"wait_lines"},{"a":"flag","name":"lured"}]},
+  {"name":"Гигант под балкой","when":{"type":"all","of":[{"type":"flag","flag":"lured"},{"type":"area","tag":"giant","place":"Q","radius":165}]},"do":[
+   {"a":"order","tag":"giant","type":"stop"},{"a":"face","tag":"giant","to":"roma"},{"a":"sfx","name":"S_AmbCreak1","place":"Q"},
+   {"a":"noselect","tag":"sofia","on":true},{"a":"noselect","tag":"ivan","on":false},{"a":"select","tag":"ivan"},{"a":"story_cargo","kind":"rifle","mode":"hide"},
+   {"a":"camera","place":"Q+-1,0","zoom":1660,"yaw":-80,"pitch":-54},{"a":"complete","id":"s511"},{"a":"objective","id":"s512","text":"Иван. Выстрелить по отмеченной балке над гигантом"},
+   {"a":"point","place":"Q","height":250,"shot_flag":"beam_hit","shooter":"ivan","text":"Выстрелить по балке (ПКМ)"},{"a":"hint","text":"Иван с ружьём. Нажмите правой кнопкой на подвесную балку под стрелкой.","dur":20},{"a":"cinema","on":false}]},
+  {"name":"Под мостком","when":{"type":"flag","flag":"beam_hit"},"do":[
+   {"a":"cinema","on":true},{"a":"suspended_beam","drop":true}]},
+  {"name":"Удар балки","when":{"type":"beam_landed"},"do":[
+   {"a":"collapse","place":"Q"},{"a":"immortal","tag":"giant","on":false},{"a":"slay","tag":"giant"},
+   {"a":"say","speaker":"ivan","text":"Ты цел?"},{"a":"say","speaker":"roma","text":"Сейчас проверю. Идём, путь там."},{"a":"wait_lines"},
+   {"a":"complete","id":"s512"},{"a":"fade","dir":"out","t":0.9,"title":"Запасной путь","sub":"За складом"},{"a":"wait","t":1},{"a":"next","mission":"ch5c"}]}
+ ]
+}

@@ -1,0 +1,436 @@
+# Глава 2 «Братья по оружию»: казарма, построение и полигон
+mission ch2a "Глава 2. Братья по оружию"
+side KL
+seed 2
+start black
+rules economy=off waves=off ai=off trains=off gas=off morale=off fog=on dialogue_camera=on supplies=0
+
+speaker off "Офицер" KL officer voice=ruslan pitch=-1 look=officer
+speaker ivan "Иван" KL soldier voice=denis pitch=0 look=ivan19
+speaker vitya "Витя" KL soldier voice=denis pitch=2 look=rec_b
+speaker rec "Новобранец" KL soldier voice=dmitri pitch=1 look=rec_a
+
+loading "Три года спустя":
+  Прошло около трёх лет с тех пор, как я потерял родителей. Месяц назад мне исполнилось девятнадцать, и ребята из полка подарили мне перьевую ручку и флягу.
+
+  На удивление, у всех у них семьи. Вите всего семнадцать, а у него уже сын — два месяца, ха-ха.
+
+  Кажись, сегодня День короля. Наконец поем крысиного мяса, а не эту похлёбку с грибами.
+
+map:
+  ########################################
+  #hhhhhhhhhhhhhhhhh#hhhhhhhhhhhhhhhhhhhh#
+  #hkpr2lprha[e[l[phhhhhhhhhhhhhhhhhhhhhh#
+  #hrrrrrrrhrCrIrr?h.l.zv..v.l..eleee.eoh#
+  #hrtrtrrr+rruBrEL+..D...P...x.........h#
+  #hrrrTrrrh[[e[e[2hon..........z....j..h#
+  #hornrzrlhhhhhhhhhh....666..o...x....oh#
+  #hhhhhhhhhhhhhhhhh#.l___G.....X.o.....h#
+  ###################z.S.......__.......h#
+  ###################hx..j........Y.66..h#
+  ###################hhl....v.M.x.......h#
+  ###################hh7^......z....v..oh#
+  ###################hh.j....**......x.hh#
+  ###################hhv.J=..**....6.6.hh#
+  ###################hh.........j......hh#
+  ###################hhz.........R..Z2.hh#
+  ###################hhx.........1.].l.hh#
+  ###################hhhhvx..l..n..n.hhhh#
+  ###################hhhhhhhhhhhhhhhhhhhh#
+  ########################################
+
+units:
+  player soldier @I tag=ivan name=Иван look=ivan19 civ immortal
+  player soldier @B tag=vitya name=Витя look=rec_b civ passive noselect
+  player soldier @C tag=rec look=rec_a civ passive noselect
+  player soldier @E tag=bunkmate look=rec_c civ passive noselect
+  player soldier x3 @T tag=squad noselect civ passive look=rec_c|rec_a|rec_b
+
+on start:
+  lore @T+3,-3 "Казарменная доска" "Порядок в оружейной проверяет дежурный. Мокрые противогазы держать выше печки и никогда на ней.\nВ День короля учебные караулы остаются на рубежах. Праздничную порцию получат все смены, включая тех, кто сегодня в наряде." model=notice id=cell:11,5 page=5
+  lore @P+2,0 "Записка на учебном рубеже" "После завала в Северной штольне нашли троих, у которых целы фляги, но сломаны фонари. На учениях потерять свет считается хуже, чем промахнуться. Проверь свой фонарь, потом попроси проверить его товарища." model=letter id=cell:25,4 page=6
+  lore @Z+0,-3 "Карточка из ящика сигнальщиков" "На платформе Март две галереи с одинаковыми арками. Из западной видно стрелку, из восточной — водомер. Перед тем как звать помощь, назови примету. На прошлой неделе санитарный вагон ждали у другой арки." model=tickets id=cell:33,20 page=7
+  hud none
+  cinema on
+  sit tag=ivan @I+0,-1 anim=Civ_SitWrite
+  hold tag=ivan book
+  sit tag=rec @C+0,-1 anim=Civ_SitRead
+  sit tag=bunkmate @E+0,1 anim=Civ_SitRead
+  sit tag=squad @T+0,-1 anim=Civ_SitEat
+  teleport tag=vitya @I+-1,0 dx=0.36 dy=-0.20 to=ivan
+  face tag=vitya to=ivan
+  anim tag=vitya Civ_Talk
+  camera @I frame=ivan,vitya,rec zoom=1120 yaw=-68 pitch=-47
+  kit tag=ivan @I+-1,-1
+  kit tag=vitya @B+1,1
+  kit tag=rec @Y+-2,-6
+  kit tag=bunkmate @Y+4,-6
+  kit tag=squad @Y+0,-6 stride_x=1
+  fade in 3 "Глава 2" "Братья по оружию"
+  wait 3
+  capture barracks_morning_book look_at=@I+0,-1
+  wait 0.20
+  say vitya "Вань, опять в своей тетрадке? Что пишешь — про День короля?" mood=calm frame=ivan,rec
+  say ivan "Про мясо. Крысиное. Наконец-то." mood=calm frame=vitya,rec
+  say rec "Ха! Святое дело." mood=calm frame=ivan,vitya
+  wait lines
+  anim tag=ivan Civ_SitRead
+  wait 1
+  spawn player civilian @D tag=off name=Офицер look=officer noselect
+  camera @L zoom=1510 yaw=55 pitch=-56
+  order tag=off move @L
+  flag officer_entering
+
+on all (flag officer_entering) (area @L 100 tag=off):
+  order tag=off stop
+  face tag=off to=ivan
+  capture barracks_officer_door look_at=@L
+  wait 0.20
+  say off "Всем встать!" mood=shout frame=ivan,vitya
+  wait lines
+  camera @I zoom=1460 yaw=40 pitch=-54
+  hold tag=ivan off
+  stand tag=ivan walk=on
+  anim tag=vitya none
+  stand tag=rec walk=on
+  stand tag=bunkmate walk=on
+  stand tag=squad walk=on
+  anim tag=squad none
+  face tag=ivan to=off
+  face tag=vitya to=off
+  face tag=rec to=off
+  face tag=bunkmate to=off
+  face tag=squad to=off
+  wait 1
+  say off "Сегодня вы — те, кто пожелал повыситься до звания командира отряда, — должны будете пройти тренировку. А перед этим — повторить тренировку обычного бойца." mood=urgent
+  say off "Построились — и за мной!" mood=shout
+  wait lines
+  order tag=off move @S+3,1
+  order tag=vitya move @B+1,0
+  order tag=rec move @Y+-2,-5
+  order tag=bunkmate move @Y+4,-5
+  order tag=squad move @Y+1,-5
+  noselect tag=ivan off
+  cinema off
+  select tag=ivan
+  camera @I zoom=1330 yaw=-72 pitch=-55
+  hud selection bars
+  objective kit "Забрать снаряжение с сундука"
+  point @I+-1,-1 dy=0.20 "Снаряжение"
+  hint "Подойдите к сундуку с брезентовой скаткой" 9
+  flag range_open
+
+on all (flag range_open) (area @I+-1,-1 95 tag=ivan dy=0.20):
+  cinema on
+  hint "" 0
+  order tag=ivan stop
+  point off
+  camera @I+-1,-1 zoom=745 yaw=-145 pitch=-48
+  kit tag=ivan approach
+  anim tag=ivan Civ_Equip once blend=0.12
+  wait 1
+  kit tag=ivan take
+  capture barracks_kit_in_hands look_at=@I+-1,-1
+  wait 1.4
+  look tag=ivan none
+  civ tag=ivan off
+  kit tag=ivan wear
+  anim tag=ivan Rifle_IdleCheck once blend=0.15
+  wait 0.65
+  anim tag=ivan none
+  complete kit
+  cinema off
+  select tag=ivan
+  camera @D+-3,1 zoom=2180 yaw=46 pitch=-58
+  objective sprint "Добежать до линии полигона"
+  point @S "Марш-бросок"
+  hint "Дважды щёлкните правой кнопкой по отметке, чтобы отправить Ивана бегом" 20
+  flag sprint_order
+
+# The recruits work in separate lanes, without targets shared with Ivan.
+on all (flag range_open) (area @B+1,0 110 tag=vitya):
+  order tag=vitya stop
+  kit tag=vitya approach
+  anim tag=vitya Civ_Equip once blend=0.12
+  wait 1
+  kit tag=vitya take
+  wait 1.4
+  look tag=vitya none
+  civ tag=vitya off
+  kit tag=vitya wear
+  order tag=vitya move @Y+2,-1
+  flag vitya_equipped
+
+on all (flag vitya_equipped) (area @Y+2,-1 150 tag=vitya):
+  order tag=vitya stop
+  face tag=vitya @Y+2,2
+  anim tag=vitya Rifle_CrouchAim
+  flag vitya_drill
+
+repeat on flag vitya_drill:
+  unflag vitya_drill
+  anim tag=vitya Rifle_CrouchAim
+  wait 4.2
+  anim tag=vitya Rifle_CrouchReload once blend=0.2
+  wait 3.1
+  flag vitya_drill
+
+on all (flag range_open) (area @Y+-2,-5 150 tag=rec):
+  order tag=rec stop
+  kit tag=rec approach
+  anim tag=rec Civ_Equip once blend=0.12
+  wait 1
+  kit tag=rec take
+  wait 1.4
+  look tag=rec none
+  civ tag=rec off
+  kit tag=rec wear
+  order tag=rec move @Y+-2,-5
+  flag rec_equipped
+
+on all (flag rec_equipped) (area @Y+-2,-5 90 tag=rec):
+  order tag=rec stop
+  face tag=rec @Y+-2,-6
+  anim tag=rec Rifle_IdleCheck
+
+on all (flag range_open) (area @Y+4,-5 150 tag=bunkmate):
+  order tag=bunkmate stop
+  kit tag=bunkmate approach
+  anim tag=bunkmate Civ_Equip once blend=0.12
+  wait 1
+  kit tag=bunkmate take
+  wait 1.4
+  look tag=bunkmate none
+  civ tag=bunkmate off
+  kit tag=bunkmate wear
+  order tag=bunkmate run @Y+4,-3
+  flag lap_out
+
+repeat on all (flag lap_out) (area @Y+4,-3 145 tag=bunkmate):
+  unflag lap_out
+  order tag=bunkmate run @Y+4,2
+  flag lap_back
+
+repeat on all (flag lap_back) (area @Y+4,2 145 tag=bunkmate):
+  unflag lap_back
+  order tag=bunkmate run @Y+4,-3
+  flag lap_out
+
+on all (flag range_open) (area @Y+1,-5 360 tag=squad 3):
+  order tag=squad stop
+  kit tag=squad approach
+  anim tag=squad Civ_Equip once blend=0.12
+  wait 1
+  kit tag=squad take
+  wait 1.4
+  look tag=squad none
+  civ tag=squad off
+  kit tag=squad wear
+  order tag=squad move @Y+2,-3
+  flag squad_equipped
+
+on all (flag squad_equipped) (area @Y+2,-3 290 tag=squad 3):
+  wait 0.9
+  order tag=squad stop
+  face tag=squad @Y+1,-6
+  anim tag=squad Rifle_IdleCheck
+
+on all (flag sprint_order) (running tag=ivan):
+  flag sprint_started
+
+on all (flag sprint_started) (area @S 155 tag=ivan):
+  complete sprint
+  spawn enemy soldier x2 @P tag=range_dummy name="Учебная мишень" practice=rifle noselect immortal
+  face tag=range_dummy @G
+  camera @G+-1,-1 frame=ivan,range_dummy zoom=2070 yaw=35 pitch=-58
+  objective cover "Занять укрытие за мешками"
+  point @G dy=-0.32 "За мешки"
+  hint "Встаньте у отметки так, чтобы мешки оказались между Иваном и мишенями" 20
+  flag cover_order
+
+on flag cover_order:
+  wait 0.75
+  capture range_first_lane look_at=@G
+
+on all (flag cover_order) (area @G 100 tag=ivan dy=-0.32) (cover tag=ivan from=range_dummy):
+  complete cover
+  immortal tag=range_dummy off
+  hurt tag=range_dummy frac=0.20
+  objective rifle "Поразить две мишени из винтовки"
+  point tag=range_dummy "Стрельба"
+  hint "Щёлкните правой кнопкой по мишени. Повторите для второй" 20
+  flag rifle_order
+
+on all (flag rifle_order) (dead tag=range_dummy):
+  complete rifle
+  hud +commands
+  spawn enemy soldier @X+0,-1 tag=blast_dummy name="Мишень для гранаты" practice=grenade noselect
+  spawn enemy soldier @X+0,1 tag=blast_dummy name="Мишень для гранаты" practice=grenade noselect
+  hurt tag=blast_dummy frac=0.16
+  face tag=blast_dummy @G
+  objective grenade "Сбить мишени гранатой"
+  camera @X+-1,0 zoom=1820 yaw=-75
+  point @X+-3,0 "Рубеж броска"
+  hint "Подведите Ивана к рубежу броска" 16
+  flag grenade_order
+
+on flag grenade_order:
+  wait 0.85
+  capture range_crate_targets look_at=@X
+
+on all (flag grenade_order) (noflag grenade_done) (area @X+-3,0 150 tag=ivan):
+  point @X "Между мишенями"
+  hint "Выберите гранату на панели и щёлкните левой кнопкой между мишенями" 25
+
+repeat on all (flag grenade_order) (noflag grenade_done) (no_grenades tag=ivan):
+  grenades tag=ivan n=1
+
+on all (flag grenade_order) (dead tag=blast_dummy):
+  flag grenade_done
+  complete grenade
+  hud +bayonet
+  spawn enemy soldier @M tag=melee_dummy name="Мишень для штыка" practice=melee noselect
+  hurt tag=melee_dummy frac=0.22
+  face tag=melee_dummy @X
+  objective melee "Ударить учебную мишень штыком"
+  camera @M+0,-1 zoom=1750 yaw=-75
+  point tag=melee_dummy
+  hint "Выберите Ивана, нажмите «Штык» рядом со «Стоп» на панели действий и щёлкните по мишени. Иван подойдёт сам." 25
+  flag melee_order
+
+on flag melee_order:
+  wait 0.85
+  capture range_straw_target look_at=@M
+
+on all (flag melee_order) (dead tag=melee_dummy):
+  complete melee
+  order tag=off move @J+-2,1
+  spawn player engineer @J+-1,1 tag=engineer name=Федя immortal
+  camera @J zoom=1750 yaw=-70
+  objective engineering "Открыть проход инженером"
+  point tag=engineer "Инженер Федя"
+  say off "Теперь принимаешь отделение, Иван. Синий гребень на шлеме — знак тактика. В бою твои приказы выполняю даже я. В казарме за порядок отвечаю я, а если потеряем командира, принимаю отряд."
+  attire tag=ivan commander
+  wait lines
+  say off "Федя умеет убирать рыхлую породу. Выведи его к учебному забою."
+  wait lines
+  camera @J zoom=1750 yaw=-70
+  hint "Щёлкните по инженеру Феде левой кнопкой." 60
+  flag engineering_order
+
+on all (flag engineering_order) (selected tag=engineer):
+  point @J+1,1 dy=-1 "Рыхлый грунт"
+  hint "Щёлкните правой кнопкой по рыхлой породе под стрелкой. Инженер подойдёт и прокопает клетку." 90
+  flag digging_order
+
+on all (flag digging_order) (excavated @J+1,0):
+  complete engineering
+  engineering_stock tag=engineer
+  flag engineer_store
+  camera @J+3,0 zoom=1850 yaw=-75
+  objective blastwork "Расчистить плотную породу динамитом"
+  point @J+3,0 "Место закладки"
+  hint "Выберите Федю и динамит на панели способностей. Щёлкните ЛКМ по отметке возле породы. После установки Федя отойдёт сам." 90
+  flag engineer_blast
+
+repeat on all (flag engineer_store) (needs_engineering_stock tag=engineer):
+  engineering_stock tag=engineer
+
+on all (flag engineer_blast) (excavated @J+4,0):
+  complete blastwork
+  camera @J+3,2 zoom=1950 yaw=-75
+  objective bags "Построить укрытие из мешков на рубеже"
+  point @J+2,2 "Позиция для мешков"
+  hint "У инженера выберите мешки на панели команд. Колесо мыши поворачивает укрытие. ЛКМ у стрелки — начать постройку." 90
+  flag engineer_bags
+
+on all (flag engineer_bags) (built_bags @J+2,2):
+  complete bags
+  objective gun "Развернуть станковый пулемёт у второй отметки"
+  point @J+5,2 "Пулемётная позиция"
+  hint "Выберите станковый пулемёт на панели способностей Феди. ЛКМ у второй отметки. Дождитесь, пока инженер соберёт станок." 90
+  flag engineer_gun
+
+on all (flag engineer_gun) (built_mg @J+5,2):
+  complete gun
+  unflag engineer_store
+  point off
+  hint "" 0
+  cinema on
+  order tag=engineer move @J+6,3
+  camera @J+4,2 zoom=1520 yaw=-65 pitch=-49
+  wait 1.45
+  capture range_workshop_finished look_at=@J+5,2
+  wait 0.20
+  cinema off
+  say off "Проход есть. Теперь выбирай медика. Раненого доверь ему."
+  spawn player soldier @R tag=casualty name="Учебный раненый" noselect
+  down tag=casualty protected=on
+  spawn player medic @Z tag=instructor_medic name="Учебный медик"
+  medic_auto tag=instructor_medic off
+  wait lines
+  camera @R+1,0 zoom=1750 yaw=-75
+  objective aid "Подвести медика к раненому"
+  point tag=instructor_medic "Выбрать медика"
+  hint "Выберите медика левой кнопкой, затем прикажите ему подойти к раненому" 22
+  flag aid_order
+
+on all (flag aid_order) (selected tag=instructor_medic):
+  point tag=casualty "Раненый"
+  hint "ПКМ рядом с раненым. Когда медик окажется рядом, он сам начнёт перевязку." 90
+  flag medic_selected
+
+on all (flag medic_selected) (near tag=instructor_medic to=casualty dist=230):
+  order tag=instructor_medic stop
+  medic_auto tag=instructor_medic
+  point tag=casualty "Перевязка"
+  flag aid_arrived
+
+on all (flag aid_arrived) (active tag=casualty):
+  complete aid
+  point off
+  spawn player shield @Y+0,5 tag=shield name=Клим
+  objective brace "Упереть щит на отмеченной позиции"
+  point tag=shield "Щитовик Клим"
+  camera @Y+1,4 zoom=1750 yaw=-65
+  say off "Клим держит проход. Поставь его на рубеж и вели упереть щит."
+  wait lines
+  hint "Выберите щитовика Клима левой кнопкой." 60
+  flag brace_order
+
+on all (flag brace_order) (selected tag=shield):
+  point @Y+2,4 "Рубеж щитовика"
+  hint "ПКМ по отметке. На месте нажмите «Упереть щит» на панели действий." 90
+  flag shield_selected
+
+on all (flag shield_selected) (area @Y+2,4 165 tag=shield) (braced tag=shield):
+  complete brace
+  spawn player officer @R+1,0 tag=lieutenant name=Поручик
+  objective signal "Осветить дальний рубеж ракетой офицера"
+  point tag=lieutenant "Поручик"
+  say off "Поручик прибыл. Задай ему цель для осветительной ракеты. Посмотри, как далеко теперь видно."
+  wait lines
+  camera @R+2,-2 zoom=1880 yaw=-75
+  hint "Щёлкните по поручику левой кнопкой." 60
+  flag flare_order
+
+on all (flag flare_order) (selected tag=lieutenant):
+  point @R+4,-4 "Сигнальный рубеж"
+  hint "На панели действий нажмите осветительную ракету, затем левой кнопкой укажите отметку." 90
+  flag flare_selected
+
+repeat on all (flag flare_selected) (noflag flare_done) (no_flares tag=lieutenant):
+  flares tag=lieutenant n=1
+
+on all (flag flare_selected) (flare_lit @R+4,-4):
+  flag flare_done
+  complete signal
+  point off
+  hint "" 0
+  cinema on
+  camera @J+-1,1 zoom=1700 yaw=-70
+  fade out 1.1
+  wait 1.2
+  say off "Остальные кандидаты, снова к забою. Каждый проведёт отделение по тому же маршруту. Иван, до отбоя свободен."
+  wait lines
+  next ch2b

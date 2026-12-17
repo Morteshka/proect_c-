@@ -1,0 +1,10 @@
+Сессия 111 — звуки из настоящих записей (вместо синтеза)
+
+* Печатная машинка Hermes Precisa 305: «Typewriter, Key» (2842), «Typewriter, space» (2843), «Typewriter, Bell #1» (2844) —
+  BigSoundBank (Joseph Sardin, bigsoundbank.com), лицензия CC0. -> S_Type_0..7, S_TypeSpace_0..1, S_TypeBell
+* Kenney «Impact Sounds» и «RPG Audio» (kenney.nl), лицензия CC0: удары, мягкие удары, шаги по бетону, ткань, ремень, кожа,
+  металл, монеты (звон патронов). -> S_Hit*, S_HitGhoul*, S_Punch*, S_Blunt*, S_Stab*, S_Shove_*, S_Struggle_*, S_Bite_*, S_MG*
+* «Zombies sound pack» — artisticdude, OpenGameArt.org, лицензия CC0. -> S_Growl0_0..3, слои в S_Struggle_*, S_Bite_*
+* «Effort Sounds (Male) — Audio Pack» — VoiceBosch (voicebosch.com), OpenGameArt.org, лицензия CC-BY-SA 4.0.
+  -> S_Effort_0..7 (натужное кряхтение бойца: обрезка, нормализация, эхо). Производные файлы — тоже под CC-BY-SA 4.0.
+Обработка: Tools\CharGen\make_sfx111.py (обрезка тишины, нормализация, лёгкое эхо штольни, смешивание слоёв).

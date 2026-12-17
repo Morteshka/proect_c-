@@ -1,0 +1,370 @@
+[
+ {
+  "id": "V_ch1a_01",
+  "speaker": "roma",
+  "text": "Ваня, догоняй! Кто последний до рынка — тот тухлый гриб!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch1a_02",
+  "speaker": "trader",
+  "text": "Мальчишки, не носитесь у прилавков! Яйца побьёте!",
+  "mood": "urgent",
+  "voice": "irina",
+  "pitch": 2
+ },
+ {
+  "id": "V_ch1a_03",
+  "speaker": "ivan",
+  "text": "Простите, тётя Марфа! Мы аккуратно!",
+  "mood": "urgent",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_04",
+  "speaker": "roma",
+  "text": "В кого попадут — тот проиграл! Держи!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch1a_05",
+  "speaker": "ivan",
+  "text": "Мимо! Не попадёшь!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_06",
+  "speaker": "roma",
+  "text": "Ай!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch1a_07",
+  "speaker": "ivan",
+  "text": "Ром, ты как? Сильно я тебя?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_08",
+  "speaker": "roma",
+  "text": "Да это царапина! Чтобы стать солдатом — это пустяк.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch1a_09",
+  "speaker": "ivan",
+  "text": "Солдатом… Говорят, в полк с четырнадцати берут.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_10",
+  "speaker": "roma",
+  "text": "Вот подрасту — и сразу в строй. Будем гулей бить!",
+  "mood": "urgent",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch1a_11",
+  "speaker": "smith",
+  "text": "Рано вам ещё в строй, вояки. Ноги сперва отрастите.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_12",
+  "speaker": "roma",
+  "text": "Отрастим, дядя Кузьма! Ещё как отрастим!",
+  "mood": "urgent",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch1a_13",
+  "speaker": "smith",
+  "text": "Ну-ну. Отрастят они… Бегите уж.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_14",
+  "speaker": "roma",
+  "text": "Ладно, пошли домой, а то родители распереживаются.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch1a_15",
+  "speaker": "rmom",
+  "text": "Рома! Опять по рынку носился? Весь в пыли! А ну марш домой!",
+  "mood": "rage",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch1a_16",
+  "speaker": "rmom",
+  "text": "А ты, Ваня, беги к маме — она уж вся извелась.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch1a_17",
+  "speaker": "ivan",
+  "text": "Папа!!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_18",
+  "speaker": "mom",
+  "text": "Иван! Ты где пропада…",
+  "mood": "rage",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1a_19",
+  "speaker": "dad",
+  "text": "Ну привет, Иван! Почему не на посту? Одну маму оставил — она вся извелась.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_20",
+  "speaker": "ivan",
+  "text": "А я покинул позиции… для разведки обстановки!",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_21",
+  "speaker": "dad",
+  "text": "Ну, ты ослушался приказа. Поэтому — садись за стол и ешь суп. А ещё… вот тебе мой подарок.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_22",
+  "speaker": "ivan",
+  "text": "Ура! Блокнот! Спасибо, папа!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_23",
+  "speaker": "dad",
+  "text": "Будешь записывать всё, что случилось за день. Как настоящий разведчик.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_24",
+  "speaker": "mom",
+  "text": "Я так понимаю, ты ненадолго?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1a_25",
+  "speaker": "dad",
+  "text": "Конечно. На фронте рук не хватает, а эти святоши непонятно как давят. Ещё и гулей развелось в последнее время.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_26",
+  "speaker": "ivan",
+  "text": "Папа, ты опять уйдёшь?",
+  "mood": "weak",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_27",
+  "speaker": "dad",
+  "text": "Ну конечно. Мне дали час с вами встретиться — и опять надо идти. Вот такая ноша солдата.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_28",
+  "speaker": "dad",
+  "text": "Ну ничего. Ещё два месяца — и можно на пенсию. Уже лет шесть с половиной служу, скоро и отдохнуть можно будет.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_29",
+  "speaker": "ivan",
+  "text": "Мы будем ждать. С мамой.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_30",
+  "speaker": "dad",
+  "text": "Спасибо королю за эту пищу.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_31",
+  "speaker": "mom",
+  "text": "Спасибо королю за эту пищу.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1a_32",
+  "speaker": "ivan",
+  "text": "Спасибо королю…",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_33",
+  "speaker": "mom",
+  "text": "Иван, пойдём проводим отца.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1a_34",
+  "speaker": "ivan",
+  "text": "Иду, мам!",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_35",
+  "speaker": "dad",
+  "text": "Ну, вояка, остаёшься за старшего. Береги маму.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_36",
+  "speaker": "ivan",
+  "text": "Есть беречь маму!",
+  "mood": "urgent",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_37",
+  "speaker": "mom",
+  "text": "Возвращайся живым. Слышишь?",
+  "mood": "grief",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1a_38",
+  "speaker": "dad",
+  "text": "Куда я денусь. Два месяца — и я дома насовсем.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_39",
+  "speaker": "ivan",
+  "text": "Мам… что это?",
+  "mood": "fear",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch1a_40",
+  "speaker": "mom",
+  "text": "Не знаю, сынок… Сиди тихо. Может, в шахте обвал.",
+  "mood": "fear",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1a_41",
+  "speaker": "dad",
+  "text": "Надо убираться из цитадели! Сейчас же!",
+  "mood": "shout",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_42",
+  "speaker": "mom",
+  "text": "Что случилось?!",
+  "mood": "fear",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1a_43",
+  "speaker": "dad",
+  "text": "На нас напал Декрет королевы… но они какие-то странные. Дёрганые.",
+  "mood": "urgent",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_44",
+  "speaker": "dad",
+  "text": "Уводи Ивана! Быстро!",
+  "mood": "shout",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch1a_45_take3",
+  "speaker": "mom",
+  "text": "Иван, беги и не оглядывайся. А я помогу отцу. Мы тебя найдём, и всё будет хорошо. Только беги.",
+  "mood": "grief",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch1a_46",
+  "speaker": "ivan",
+  "text": "Нет, мам! Я вернусь… с солдатами!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -2
+ }
+]

@@ -1,0 +1,624 @@
+{
+ "id": "ch2b",
+ "title": "Глава 2. Перед отбоем",
+ "side": "KL",
+ "seed": 2,
+ "rules": {
+  "economy": false,
+  "waves": false,
+  "ai": false,
+  "trains": false,
+  "gas": false,
+  "morale": false,
+  "fog": true,
+  "dialogue_camera": false,
+  "supplies": 0
+ },
+ "briefing": "",
+ "speakers": {
+  "ivan": {
+   "name": "Иван",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "denis",
+   "pitch": 0,
+   "look": "ivan19"
+  },
+  "vitya": {
+   "name": "Витя",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "denis",
+   "pitch": 2,
+   "look": "rec_b"
+  },
+  "rec": {
+   "name": "Федя",
+   "faction": "KL",
+   "class": "engineer",
+   "voice": "dmitri",
+   "pitch": 1,
+   "look": "rec_a"
+  }
+ },
+ "places": {},
+ "units": [
+  {
+   "faction": "player",
+   "class": "soldier",
+   "civ": true,
+   "immortal": true,
+   "name": "Иван",
+   "look": "ivan19",
+   "count": 1,
+   "at": "cell:6,6",
+   "tag": "ivan"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Витя",
+   "look": "rec_b",
+   "count": 1,
+   "at": "cell:7,4",
+   "tag": "vitya"
+  },
+  {
+   "faction": "player",
+   "class": "engineer",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Федя",
+   "look": "rec_a",
+   "count": 1,
+   "at": "cell:5,4",
+   "tag": "rec"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "look": "rec_c",
+   "count": 1,
+   "at": "cell:4,6",
+   "tag": "diners"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "look": "rec_a",
+   "count": 1,
+   "at": "cell:4,4",
+   "tag": "tablemate"
+  },
+  {
+   "faction": "player",
+   "class": "officer",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Дежурная",
+   "look": "woman_d",
+   "count": 1,
+   "at": "cell:3,4",
+   "tag": "server"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Новобранец",
+   "look": "rec_b",
+   "count": 1,
+   "at": "cell:16,5",
+   "tag": "reader"
+  }
+ ],
+ "triggers": [
+  {
+   "name": "L32 start",
+   "when": {
+    "type": "start"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "lore",
+     "place": "cell:9,3",
+     "title": "Листок над выходом из столовой",
+     "text": "День короля. На ужин выдано крысиное мясо по одной порции на человека. Порции тех, кто у платформы, подписаны и оставлены у очага.\nЛожки с клеймом из общего зала не уносить. Две опять нашли в уборной.",
+     "model": "notice",
+     "page": 8,
+     "id": "cell:14,8"
+    },
+    {
+     "a": "lore",
+     "place": "cell:19,5",
+     "title": "График у казарменной двери",
+     "text": "Первый гудок — встать, второй — быть у платформы. Родные провожают до первой решётки. Письма оставить у дежурного.\nНа полях карандашом: Вить, если я просплю, ткни сапогом в койку. Федя.",
+     "model": "notice",
+     "page": 9,
+     "id": "cell:29,7"
+    },
+    {
+     "a": "hud",
+     "parts": "none"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "sit",
+     "tag": "ivan",
+     "place": "cell:6,5",
+     "anim": "Civ_SitEat",
+     "seat": 0
+    },
+    {
+     "a": "sit",
+     "tag": "tablemate",
+     "place": "cell:4,5",
+     "anim": "Civ_SitTalk",
+     "seat": 2
+    },
+    {
+     "a": "sit",
+     "tag": "reader",
+     "place": "cell:16,6",
+     "anim": "Civ_SitRead"
+    },
+    {
+     "a": "hold",
+     "tag": "reader",
+     "what": "book"
+    },
+    {
+     "a": "wait",
+     "t": 0.39
+    },
+    {
+     "a": "sit",
+     "tag": "diners",
+     "place": "cell:4,5",
+     "anim": "Civ_SitEat",
+     "seat": 0
+    },
+    {
+     "a": "wait",
+     "t": 0.47
+    },
+    {
+     "a": "sit",
+     "tag": "vitya",
+     "place": "cell:6,5",
+     "anim": "Civ_SitEat",
+     "seat": 2
+    },
+    {
+     "a": "wait",
+     "t": 0.52
+    },
+    {
+     "a": "sit",
+     "tag": "rec",
+     "place": "cell:6,5",
+     "anim": "Civ_SitEat",
+     "seat": 3
+    },
+    {
+     "a": "face",
+     "tag": "server",
+     "face": "cell:3,3"
+    },
+    {
+     "a": "anim",
+     "tag": "server",
+     "name": "Civ_Take",
+     "loop": false
+    },
+    {
+     "a": "camera",
+     "place": "cell:6,5",
+     "zoom": 1080,
+     "yaw": 83,
+     "pitch": -54
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 1.3,
+     "title": "Общая столовая",
+     "sub": "Вечер после учений"
+    },
+    {
+     "a": "wait",
+     "t": 1.4
+    },
+    {
+     "a": "capture",
+     "name": "evening_mess_table",
+     "look_at": "T+0,-1"
+    },
+    {
+     "a": "anim",
+     "tag": "vitya",
+     "name": "Civ_SitTalk",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "vitya",
+     "text": "Слышали? К платформе состав подали. На Март пойдём.",
+     "voice": "V_ch2b_01"
+    },
+    {
+     "a": "say",
+     "speaker": "rec",
+     "text": "Через бронестену Марии Первой? Я видел, какие там ворота.",
+     "voice": "V_ch2b_02"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Говорят, наша смена идёт на прорыв первой. Значит, состав для нас.",
+     "voice": "V_ch2b_03"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "server",
+     "type": "move",
+     "place": "cell:6,4"
+    },
+    {
+     "a": "anim",
+     "tag": "vitya",
+     "name": "Civ_SitEat",
+     "loop": true
+    },
+    {
+     "a": "anim",
+     "tag": "rec",
+     "name": "Civ_SitTalk",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "rec",
+     "text": "Вань, а когда гули на вашу цитадель напали, охрана где была?",
+     "voice": "V_ch2b_04"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Не знаю. Помню только, что мама шкаф толкала, а в стенах уже трещало.",
+     "voice": "V_ch2b_05"
+    },
+    {
+     "a": "say",
+     "speaker": "vitya",
+     "text": "В карауле шепчутся, будто Декрет им дорогу открыл. Грёбаные святоши.",
+     "voice": "V_ch2b_06"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Кто сам видел, тот пусть и скажет. Я тогда пацаном был.",
+     "voice": "V_ch2b_07"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "rec",
+     "name": "Civ_SitEat",
+     "loop": true
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_SitEat",
+     "loop": true
+    },
+    {
+     "a": "wait",
+     "t": 1.1
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_SitTalk",
+     "loop": true
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Всё, доел. Пойду на отбой. Оставишь мне утром место у окна, Вить?",
+     "voice": "V_ch2b_08"
+    },
+    {
+     "a": "say",
+     "speaker": "vitya",
+     "text": "На бронепоезде-то? Ладно, машинист. Доброй ночи.",
+     "voice": "V_ch2b_09"
+    },
+    {
+     "a": "say",
+     "speaker": "rec",
+     "text": "До подъёма, Вань.",
+     "voice": "V_ch2b_10"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "stand",
+     "tag": "ivan",
+     "walk": true
+    },
+    {
+     "a": "anim",
+     "tag": "vitya",
+     "name": "Civ_SitEat",
+     "loop": true
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "hud",
+     "parts": "selection bars"
+    },
+    {
+     "a": "camera",
+     "place": "cell:9,5",
+     "zoom": 1560,
+     "yaw": -76,
+     "pitch": -62
+    },
+    {
+     "a": "objective",
+     "id": "bed",
+     "text": "Вернуться в казарму и записать день в блокнот"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:14,4",
+     "text": "Койка Ивана",
+     "dy": -0.25
+    },
+    {
+     "a": "hint",
+     "text": "За дверью столовой поверните налево. Койка Ивана стоит между сундуком и лампой.",
+     "dur": 14
+    },
+    {
+     "a": "flag",
+     "name": "bedtime",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L85 area @T+0,-2 95 tag=server",
+   "when": {
+    "type": "area",
+    "place": "cell:6,4",
+    "radius": 95,
+    "tag": "server"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "face",
+     "tag": "server",
+     "face": "cell:6,3"
+    },
+    {
+     "a": "anim",
+     "tag": "server",
+     "name": "Civ_Take",
+     "loop": false
+    }
+   ]
+  },
+  {
+   "name": "L89 all (flag bedtime) (area @D+1,0 140 tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "bedtime"
+     },
+     {
+      "type": "area",
+      "place": "cell:10,5",
+      "radius": 140,
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "capture",
+     "name": "evening_barracks_door",
+     "look_at": "D+1,0"
+    }
+   ]
+  },
+  {
+   "name": "L92 all (flag bedtime) (area @B 95 tag=ivan dy=-0.25)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "bedtime"
+     },
+     {
+      "type": "area",
+      "place": "cell:14,4",
+      "radius": 95,
+      "tag": "ivan",
+      "dy": -0.25
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "bed"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "hint",
+     "text": "",
+     "dur": 0
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "stop"
+    },
+    {
+     "a": "camera",
+     "place": "cell:14,3",
+     "zoom": 810,
+     "yaw": -76,
+     "pitch": -45
+    },
+    {
+     "a": "step_to_seat",
+     "tag": "ivan",
+     "place": "cell:14,3",
+     "anim": "Sit"
+    },
+    {
+     "a": "sit",
+     "tag": "ivan",
+     "place": "cell:14,3",
+     "anim": "Civ_SitDown",
+     "blend": 0.12
+    },
+    {
+     "a": "wait",
+     "t": 0.55
+    },
+    {
+     "a": "capture",
+     "name": "evening_bed_sitting",
+     "look_at": "B+0,-1"
+    },
+    {
+     "a": "wait",
+     "t": 0.55
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_SitWrite",
+     "loop": true
+    },
+    {
+     "a": "hold",
+     "tag": "ivan",
+     "what": "book"
+    },
+    {
+     "a": "wait",
+     "t": 1.15
+    },
+    {
+     "a": "capture",
+     "name": "evening_diary_writing",
+     "look_at": "B+0,-1"
+    },
+    {
+     "a": "wait",
+     "t": 0.85
+    },
+    {
+     "a": "journal_unlock",
+     "quiet": true
+    },
+    {
+     "a": "journal",
+     "id": "ch2_evening",
+     "title": "Перед первым боем",
+     "text": "Сегодня мне дали четырёх бойцов. Федя взялся за породу, медик поднял раненого, Клим прикрыл проход. Когда поручик спросил, куда дать свет, я сперва оглянулся на инструктора. А решать уже мне.\nХочу попасть на прорыв к Марту. Завтра впервые поеду на бронепоезде. Папа рассказывал, как дрожит ложка в стакане, когда состав начинает тянуть в гору. В детстве я прикладывал ухо к рельсу и пытался это услышать. Вот бы утром рассказать ему самому."
+    },
+    {
+     "a": "journal_write",
+     "id": "ch2_evening"
+    },
+    {
+     "a": "hold",
+     "tag": "ivan",
+     "what": "off"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_SitRead",
+     "loop": true
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 1.6
+    },
+    {
+     "a": "wait",
+     "t": 1.7
+    },
+    {
+     "a": "next",
+     "mission": "ch3a"
+    }
+   ]
+  }
+ ],
+ "fade_start": true,
+ "map": [
+  "######################",
+  "#hhhhhhhhhhhhhhhhh####",
+  "#hkpr2lprha[e[l[phhhh#",
+  "#hrrrrrrrhrrrBrr?h..v#",
+  "#hrtrtrrD+rrurrrr+..l#",
+  "#hrrrTrrrh[[e[e[2ho.z#",
+  "#hornrzrlhhhhhhhhhhhh#",
+  "#hhhhhhhhhhhhhhhhh####",
+  "######################"
+ ]
+}

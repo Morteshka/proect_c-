@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 432" width="1000" height="432" role="img" aria-labelledby="name">
+<title id="name">Профиль игрока</title>
+<rect width="1000" height="432" fill="#faf6eb"/><rect width="9" height="432" fill="#00665c"/>
+<g font-family="PT Sans, Arial, sans-serif" fill="#203936">
+<text x="40" y="46" font-weight="bold" font-size="26">Что остаётся после выхода из игры</text>
+<g fill="#00665c" font-size="15" font-weight="bold"><text x="40" y="88">СОБЫТИЕ</text><text x="336" y="88">ФАЙЛ ПРОФИЛЯ</text><text x="715" y="88">ПРИ НОВОМ ЗАПУСКЕ</text></g>
+<rect x="320" y="105" width="340" height="190" rx="8" fill="#dbeae2"/><rect x="320" y="312" width="340" height="92" rx="8" fill="#f3e1cb"/>
+<path d="M336 199H644" stroke="#88afa3"/>
+<g transform="translate(0 152)"><path d="M267 0h38l-8 -7m8 7l-8 7M670 0h31l-8 -7m8 7l-8 7" stroke="#00665c" stroke-width="2" fill="none"/><g font-size="19" font-weight="bold"><text x="40" y="-3">Миссия пройдена</text><text x="336" y="-3">GameUserSettings.ini</text><text x="715" y="-14">Продолжить сюжет</text></g><g font-size="16"><text x="40" y="20">Победа или переход</text><text x="336" y="20">TunnelWar.Story</text><text x="715" y="9">Первая открытая миссия</text><text x="715" y="29">без отметки о победе</text></g></g>
+<g transform="translate(0 247)"><path d="M267 0h38l-8 -7m8 7l-8 7M670 0h31l-8 -7m8 7l-8 7" stroke="#00665c" stroke-width="2" fill="none"/><g font-size="19" font-weight="bold"><text x="40" y="-3">Изменены настройки</text><text x="336" y="-3">GameUserSettings.ini</text><text x="715" y="-14">Настройки игрока</text></g><g font-size="16"><text x="40" y="20">Звук, графика, клавиши</text><text x="336" y="20">TunnelWar</text><text x="715" y="9">Игра применяет выбор</text><text x="715" y="29">из прошлого сеанса</text></g></g>
+<g transform="translate(0 358)"><path d="M267 0h38l-8 -7m8 7l-8 7M670 0h31l-8 -7m8 7l-8 7" stroke="#00665c" stroke-width="2" fill="none"/><g font-size="19" font-weight="bold"><text x="40" y="-3">Добавлена запись</text><text x="336" y="-3">TWJournal.json</text><text x="715" y="-14">Блокнот Ивана</text></g><g font-size="16"><text x="40" y="20">Новая страница или правка</text><text x="336" y="20">id, title, text, sketch</text><text x="715" y="9">Загружаются страницы</text><text x="715" y="29">и ссылки на рисунки</text></g></g>
+</g></svg>

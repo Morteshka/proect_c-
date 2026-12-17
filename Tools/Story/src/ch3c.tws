@@ -1,0 +1,455 @@
+mission ch3c "Станция Март"
+side QD
+seed 33
+start black
+rules economy=off waves=off ai=off trains=off gas=off morale=off fog=on dialogue_camera=on supplies=0
+speaker sofia "Софья" QD medic voice=irina pitch=1 look=woman_c
+speaker orderly "Санитар" QD soldier voice=denis pitch=-1
+speaker patient "Раненый сапёр" QD engineer voice=ruslan pitch=1
+speaker guard "Дежурный" QD soldier voice=dmitri pitch=-2
+speaker ivan "Иван" KL soldier voice=denis pitch=0 look=ivan19
+speaker laundry "Прачка" QD officer voice=irina pitch=-2 look=rmom
+speaker switchman "Телефонист" QD officer voice=ruslan pitch=-2 look=man_d
+speaker waiting "Анна" QD officer voice=irina pitch=1 look=woman_d
+speaker conductor "Проводник" QD officer voice=dmitri pitch=1 look=man_b
+
+map:
+  ###############################################
+  #hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh#
+  ###hrrrphrp2hhhhhhhhhhhhhtccrrlhrpr0rrhlrrnreh#
+  ###hr1Yr+rNr+rrrrrrrlrrr+rrrRrrhrrrGrr+rrCrrph#
+  ###hrrrlherrhrrrnrrrrrrnhrrrnrp+rrrrrrhrrrrrnh#
+  ###hhhrhhhrhhhhhhhhhhrhhhrrbrrrhrlrrrehrznrrlh#
+  #hhhhh+hhh+hhhhhhhhhh+hhhhhhhhhhhhhh+hhhhhh+hh#
+  ##hlrrrrprrhhhh999979999999979999999999989999h#
+  ##hI1rrrr1Jhrnh3A.....D....q......j.....M....h#
+  ##hrrrrrrrr+rL+.....j....x.......o.....z....lh#
+  ##hhhhhrhhhhrlh...q...x...v........&B...e....h#
+  #hhhhhh+hhhhhhhhhhh+hhhhhhhhhhhhhhhhhhhhhhhhh#
+  #######K.....x####...j##########
+  #######......x####.....E.#######
+  ##########.###########...#######
+  ##########...j...#######.#######
+  ###############.......F..#######
+  ######...H........###...########
+  ######...############...########
+  ######.#########################
+  ####hh+hhhhh####################
+  ####hrUrrrlh####################
+  ####herVrrph####################
+  ####hhhhhhhh####################
+  #################################
+
+units:
+  player medic @A tag=sofia name=Софья look=woman_c immortal passive
+  player soldier @L tag=orderly name=Санитар noselect passive
+  player engineer @I tag=patient name=Сапёр noselect passive
+  player soldier @D tag=guard name=Дежурный noselect passive immortal
+  player soldier @J tag=second name=Связист noselect passive
+  player civilian @A+2,1 tag=porter name=Носильщик look=man_b noselect passive immortal
+  player civilian @D+3,0 tag=railworker name=Путеец look=man_d noselect passive immortal
+  player civilian @Y+-1,0 tag=stoker name=Кочегар look=man_a noselect passive
+  player civilian @N+1,1 tag=laundry name=Прачка look=rmom noselect passive immortal
+  player civilian @R+0,1 tag=evacuee name=Пассажирка look=woman_c noselect passive immortal
+  player civilian @R+-1,1 tag=clerk name=Регистратор look=man_c noselect passive immortal
+  player civilian @G+-1,0 tag=switchman name=Телефонист look=man_d noselect passive immortal
+  player civilian @C+2,0 tag=waiting name=Анна look=woman_d noselect passive immortal
+  player kid @B+1,0 tag=child name=Сенька look=kid_c noselect passive immortal
+  player civilian @M+1,1 tag=conductor name=Проводник look=man_b noselect passive immortal
+  player civilian @B+-2,-1 tag=baggage name=Багажник look=man_c noselect passive immortal
+  player civilian @M+-5,1 tag=walking_wounded name="Раненый путеец" look=man_c noselect passive immortal
+  player civilian @A+3,2 tag=dispatch_runner name=Посыльный look=man_a noselect passive immortal
+  player civilian @M+-2,2 tag=platform_hand name=Грузчик look=man_d noselect passive immortal
+
+on start:
+  lore @A+0,2 "Плакат западного перрона" "Лазарет за западной аркой. Тележки под погрузку ставить вдоль рельсов, оставляя проход для носилок. По караульному журналу этот перрон до войны служил для отправки соли.\nНа полях приписали: у крайнего фонаря опять течёт с потолка. Не класть там бинты." model=notice id=cell:17,3 page=20
+  lore @L+-1,1 "Тетрадь перевязочной" "Март. Отправить в церковь ведомость бинтов и запрос на две бочки чистой воды. Большую часть вчерашнего запаса ушло на промывку глаз у путейцев. Виной пыль из восточной трубы. У троих под масками стекло осталось целым, а повязки почернели." model=ledger id=cell:13,6 page=21
+  lore @K+1,1 "Надпись у служебного спуска" "Лестницу вырубили до прокладки рельсов. Ниже развилки идти по белым меткам на потолке. Когда насос замолкает, считай ступени вслух. На двадцать третьей в камне трещина." model=slate id=cell:9,9 page=22
+  lore @L+-1,-1 "Коробка с бирками" "На бумажных полосках проступают фамилии. На обороте чьей-то рукой написано: «Я сказала им, что обещала вернуть вещи семьям». Последние две бирки выписаны на людей из нижней палаты." model=tags id=cell:11,6 page=23
+  lore @H+1,0 "Метки обходчика" "Две короткие черты показывают ход к часовне. Длинная белая черта ведёт к запасному коллектору. После осыпи только этот путь остался открытым." model=slate id=cell:11,13 page=24
+  hud selection bars
+  select tag=sofia
+  attire tag=sofia sister
+  sit tag=evacuee @R+0,1 anim=Civ_Sit
+  face tag=clerk to=evacuee
+  anim tag=clerk Civ_Point once
+  face tag=laundry @N+1,-1
+  anim tag=laundry Civ_Take once
+  sit tag=waiting @C+2,0 anim=Civ_Sit
+  face tag=child to=baggage
+  face tag=switchman @G+0,-1
+  anim tag=switchman Civ_Point once
+  face tag=conductor to=walking_wounded
+  anim tag=conductor Civ_Point once
+  order tag=baggage move @B+-3,0
+  medic_auto tag=sofia off
+  teleport tag=patient @I+1,0 face=@I
+  teleport tag=second @J+-1,0 face=@J
+  down tag=patient protected=on litter=on
+  attire tag=patient field_dressing
+  down tag=second protected=on litter=on
+  teleport tag=stoker @Y+-1,0 face=@Y
+  down tag=stoker protected=on litter=on
+  face tag=porter @A+2,-1
+  anim tag=porter Civ_Take once
+  order tag=railworker move @D+1,1
+  camera @A+2,0 zoom=1950 yaw=-65
+  fade in 1.4 "Станция Март" "Лазарет у западного перрона"
+  wait 1.6
+  capture march_platform look_at=@A+4,0
+  order tag=dispatch_runner run @D+2,2
+  order tag=railworker move @A+2,1
+  say guard "Уберите носилки с платформы! Здесь ставят мешки. Сестра, лазарет вон за аркой."
+  wait 1.0
+  capture march_platform_dispatch look_at=@A+4,0
+  wait lines
+  order tag=porter move @A+1,-1
+  face tag=railworker @D
+  anim tag=railworker Civ_Point once
+  sfx S_DistantMineFall 0.68 at=@E
+  wait 0.65
+  say orderly "Началось. Сапёра сюда! Вы, сестра, идите к нему."
+  order tag=orderly move @I+1,-1
+  wait lines
+  select tag=sofia
+  objective aid "Перевязать раненого сапёра"
+  point @I+1,0 dy=0.32 "Носилки сапёра"
+  hint "Подведите Софью к сапёру. Она опустится рядом и начнёт перевязку." 14
+  flag ward
+
+on area @A+1,-1 95 tag=porter:
+  face tag=porter @A+2,-1
+  anim tag=porter Civ_Take once
+
+on area @D+2,2 110 tag=dispatch_runner:
+  face tag=dispatch_runner to=guard
+  anim tag=dispatch_runner Civ_Point once
+
+on all (flag ward) (near tag=sofia to=patient dist=260):
+  cinema on
+  hud -bars
+  hint "" 0
+  point off
+  order tag=sofia stop
+  camera @I+1,0 zoom=900 yaw=48 pitch=-62
+  say patient "Сестра, нога замёрзла. Снимите сапог, пожалуйста." mood=weak frame=sofia
+  approach tag=sofia to=patient dist=105
+  wait lines
+  camera @I+1,0 zoom=900 yaw=48 pitch=-62
+  medic_auto tag=sofia
+  flag first_approach
+
+on all (flag first_approach) (receiving_aid tag=patient):
+  wait 0.35
+  capture ward_sapper_bandage look_at=@I+1,0
+  say orderly "Сапог уже сняли. Держите его за руку." frame=patient,sofia
+  flag treating
+
+on all (flag treating) (active tag=patient):
+  medic_auto tag=sofia off
+  wait lines
+  complete aid
+  cinema off
+  hud +bars
+  hint "" 0
+  select tag=sofia
+  objective aid_two "Помочь связисту у входа в перевязочную"
+  point @J+-1,0 dy=0.32 "Носилки связиста"
+  flag second_ready
+  order tag=porter run @D+-1,1
+  order tag=baggage move @M+-2,1
+  order tag=walking_wounded move @M+-1,1
+  order tag=platform_hand move @B+-4,0
+  order tag=dispatch_runner run @B+-7,0
+  sfx S_TrainChug 0.35 at=@M
+  face tag=guard @D+4,1
+  anim tag=guard Civ_Point once
+
+on all (flag second_ready) (near tag=sofia to=second dist=265):
+  hud -bars
+  order tag=sofia stop
+  point off
+  camera @J+-1,0 zoom=900 yaw=128 pitch=-62
+  medic_auto tag=sofia
+  flag second_treated
+
+on all (flag second_treated) (receiving_aid tag=second):
+  wait 0.20
+  capture ward_signaller_bandage look_at=@J+-1,0
+  say sofia "Смотрите на меня. Вот моя рука, держите её." frame=second
+
+on all (flag second_treated) (active tag=second):
+  complete aid_two
+  point off
+  medic_auto tag=sofia off
+  wait lines
+  hud +bars
+  objective cloth "Забрать чистую перевязь в бельевой"
+  point @N "Полка с чистыми перевязями"
+  hint "В соседней палате остался раненый кочегар. Прачка приготовила перевязь у кувшина." 9
+  flag need_cloth
+
+on all (flag need_cloth) (area @N 135 tag=sofia):
+  order tag=sofia stop
+  complete cloth
+  point off
+  face tag=laundry to=sofia
+  traverse tag=sofia @N+0,-1 dy=-0.11 face=@N+0,-2 anim=Civ_Walk dur=1.35
+  anim tag=sofia Civ_Take once
+  wait 0.8
+  anim tag=sofia none
+  objective stoker_aid "Отнести перевязь кочегару и помочь ему"
+  point @Y+-1,1 dy=-0.42 "Носилки кочегара"
+  flag carrying_cloth
+
+on all (flag carrying_cloth) (area @Y+-1,1 84 tag=sofia dy=-0.42):
+  hud -bars
+  order tag=sofia stop
+  point off
+  camera @Y+-1,0 zoom=940 yaw=125 pitch=-64
+  medic_auto tag=sofia
+  flag third_approach
+
+on all (flag third_approach) (receiving_aid tag=stoker):
+  wait 0.55
+  capture ward_stoker_bandage look_at=@Y+-1,0
+  flag helping_stoker
+
+on all (flag helping_stoker) (active tag=stoker):
+  medic_auto tag=sofia off
+  hud +bars
+  complete stoker_aid
+  order tag=orderly move @Y+1,0
+  sfx S_TypeBell 0.55 at=@G
+  say laundry "Телефон надрывается. У нас трое на носилках, а с перрона требуют освободить палату. Узнайте, какой вагон подадут." take=3 frame=sofia
+  wait lines
+  objective wire "Узнать у телефониста, куда грузить носилки"
+  point @G "Телефонная за приёмной"
+  flag need_wire
+
+on all (flag need_wire) (area @G 145 tag=sofia):
+  complete wire
+  point off
+  order tag=sofia stop
+  face tag=sofia to=switchman
+  face tag=switchman to=sofia
+  camera @G zoom=1440 yaw=-62 pitch=-53
+  sfx S_AmbKnock0 0.32 at=@G
+  say switchman "Запасный путь на связи. Подали теплушку с белой полосой. В ней три подвеса под носилки. А из зала ожидания уже всех вывели?" take=3 frame=sofia
+  say sofia "Я слышала женщину за стеной. Покажите дверь, я сама туда пойду." take=3 frame=switchman
+  order tag=porter run @M+-4,1
+  order tag=railworker run @B+-3,0
+  wait lines
+  objective hall "Проверить зал ожидания перед посадкой"
+  point @C "Зал за телефонной"
+  flag find_family
+
+on all (flag find_family) (area @C 155 tag=sofia):
+  complete hall
+  point off
+  order tag=sofia stop
+  face tag=sofia to=waiting
+  camera @C+1,0 zoom=1540 yaw=-64
+  say waiting "Мальчик мой был у весов. Взялся держать мою корзинку и пропал. Сенька! У него рукав завязан, пуговицы нет." take=3 frame=sofia
+  say sofia "Посидите здесь. Пусть он найдёт вас на том же месте, если мы разминёмся." take=3 frame=waiting
+  sfx S_DistantMineFall 0.38 at=@E
+  wait lines
+  objective boy "Найти Сеньку у багажных весов"
+  point @B "Багажный пост"
+  flag find_boy
+
+on all (flag find_boy) (area @B 155 tag=sofia):
+  complete boy
+  order tag=sofia stop
+  point off
+  face tag=child to=sofia
+  face tag=sofia to=child
+  camera @B zoom=1320 yaw=-48
+  sfx S_TagClink_0 0.35 at=@B+-1,0
+  order tag=railworker run @M+-5,1
+  say sofia "Так это ты за корзинкой присматривал? Я от мамы. Корзинка тяжёлая, пусть её возьмёт багажник. Пойдём." take=3 frame=child
+  wait lines
+  order tag=baggage move @B+1,0
+  order tag=child move @C
+  objective reunite "Проводить Сеньку к матери"
+  point @C+0,1 "К скамье Анны"
+  flag walk_family
+
+on all (flag walk_family) (area @C+0,1 185 tag=sofia) (area @C 195 tag=child):
+  complete reunite
+  point off
+  order tag=sofia stop
+  stand tag=waiting walk=on
+  cinema on
+  camera @C zoom=1030 yaw=70 pitch=-52
+  traverse tag=waiting @C dx=0.37 dy=-0.08 face=@C anim=Civ_Walk dur=1.75
+  traverse tag=child @C dx=-0.10 dy=0.12 face=@C+1,0 anim=Civ_Walk dur=0.65
+  face tag=waiting to=child
+  face tag=child to=waiting
+  face tag=sofia to=child
+  anim tag=waiting Civ_Take once
+  wait 0.6
+  capture march_family_reunion
+  say waiting "Застегни рукав, простынешь… Опять забыла, там же пуговицы нет. Спасибо, сестра. Дальше я его за руку." take=3 frame=child,sofia
+  wait lines
+  cinema off
+  order tag=waiting move @M+2,1
+  order tag=child move @M+2,0
+  order tag=baggage move @M+-2,0
+  order tag=platform_hand move @M+3,2
+  order tag=dispatch_runner run @M+-8,1
+  sfx S_TrainWhistle 0.33 at=@M
+  say switchman "Сестра! Вагон уже под парами. Проводник берёт носилки только поимённо. Конторку ещё не заперли." take=3
+  wait lines
+  objective transfer "Передать регистратору три фамилии для эвакуации"
+  point @R "Приёмная у перрона"
+  hint "Все трое готовы. Регистратор внесёт их в список последнего вагона." 8
+  flag patients_ready
+
+on all (flag first_boarding) (area @M 155 tag=patient):
+  traverse tag=patient @M dy=-0.42 face=@M+0,-1 anim=Rifle_Walk dur=0.85
+  traverse tag=patient @M+0,-1 dy=0.08 rise_cm=75 face=@M+0,-1 anim=Rifle_Walk dur=1.05
+  boarded tag=patient
+  order tag=second move @M
+  flag next_boarding
+
+on all (flag next_boarding) (area @M 155 tag=second):
+  traverse tag=second @M dy=-0.42 face=@M+0,-1 anim=Rifle_Walk dur=0.85
+  traverse tag=second @M+0,-1 dy=0.08 rise_cm=75 face=@M+0,-1 anim=Rifle_Walk dur=1.05
+  boarded tag=second
+  flag berths_full
+
+on all (flag patients_ready) (area @R 150 tag=sofia):
+  order tag=sofia stop
+  point off
+  cinema on
+  camera @R+0,1 zoom=520 yaw=90 pitch=-47
+  list_sheet tag=sofia prepare to=clerk
+  traverse tag=sofia @R dx=0.21 dy=0.40 anim=Civ_Walk dur=1.05
+  traverse tag=clerk @R dx=-0.21 dy=0.40 anim=Civ_Walk dur=1.25
+  face tag=clerk to=sofia
+  face tag=sofia to=clerk
+  anim tag=sofia Civ_ListOffer once blend=0.12
+  anim tag=clerk Civ_ListReceive once blend=0.12
+  wait 0.20
+  list_sheet tag=sofia show
+  wait 0.50
+  capture march_register_offer look_at=@R
+  wait 0.90
+  capture march_evacuation_register look_at=@R
+  list_sheet tag=sofia pass to=clerk
+  wait 1.23
+  capture march_register_received look_at=@R
+  wait 0.91
+  capture march_register_stow look_at=@R
+  wait 0.31
+  list_sheet tag=clerk stow
+  wait 0.48
+  anim tag=sofia none blend=0.22
+  anim tag=clerk none blend=0.22
+  complete transfer
+  cinema off
+  stand tag=evacuee walk=on
+  order tag=patient move @M
+  order tag=second move @M+-1,1
+  flag first_boarding
+  order tag=clerk move @D+3,1
+  order tag=evacuee move @D+2,1
+  order tag=porter move @M+-1,1
+  face tag=guard @E
+  sfx S_Rifle_far_0 0.42 at=@E
+  say conductor "Я оставил вам три места у самой двери. Передайте старшему санитару, теперь можно грузить. Кочегар всё ещё в малой палате?" take=4
+  order tag=orderly move @I+2,0
+  wait lines
+  objective wardsweep "Сверить с санитаром число вывезенных из палаты"
+  point @I+2,0 "Санитар в перевязочной"
+  flag boarding_started
+
+on all (flag boarding_started) (area @I+2,0 155 tag=sofia):
+  complete wardsweep
+  point off
+  order tag=sofia stop
+  face tag=orderly to=sofia
+  camera @I+2,0 zoom=1380 yaw=70
+  say orderly "Сапёр и связист уже ушли с первой парой. Лапшин поднялся. Сказал, до вагона сам дойдёт, лишь бы кто-нибудь рядом шёл." take=3 frame=sofia
+  order tag=stoker move @M+-1,0
+  order tag=orderly move @M+-3,1
+  wait lines
+  objective board "Сопроводить кочегара к открытой двери вагона"
+  point @M "Посадка у белой полосы"
+  flag last_patient
+
+on all (flag last_patient) (flag berths_full) (area @M 175 tag=sofia) (area @M+-1,0 260 tag=stoker):
+  complete board
+  point off
+  order tag=sofia stop
+  face tag=conductor to=stoker
+  anim tag=conductor Civ_Point once
+  camera @M zoom=1430 yaw=-70
+  sfx S_TrainChug 0.51 at=@M
+  wait 0.6
+  capture march_boarding
+  order tag=dispatch_runner run @M+-2,2
+  order tag=baggage move @M+-5,0
+  order tag=platform_hand move @M+1,2
+  order tag=railworker run @M+4,0
+  sfx S_TagChain 0.29 at=@M+-2,1
+  say conductor "Третий на месте. Закрываю дверь. Вы с нами, сестра?" take=3 frame=stoker,sofia
+  traverse tag=stoker @M dy=-0.42 face=@M+0,-1 anim=Civ_Walk dur=1.15
+  traverse tag=stoker @M+0,-1 dy=0.08 rise_cm=75 face=@M+0,-1 anim=Civ_Walk dur=1.05
+  boarded tag=stoker
+  coach_close
+  wait 1.0
+  sfx S_LidThud 0.28 at=@M+0,-1
+  capture march_coach_closed
+  order tag=platform_hand move @M+3,2
+  order tag=dispatch_runner run @M+-9,2
+  order tag=waiting move @M+3,1
+  order tag=child move @M+2,2
+  say sofia "За палатой ещё служебный ход. Проверю его. Если там кто-то есть, под стрелками они уже не выйдут." take=3 frame=conductor
+  wait lines
+  collapse @D+-2,1
+  order tag=porter run @D+1,1
+  order tag=guard run @K+1,0
+  say guard "Больше никого на путь не пускать! У западной арки осыпалось. Сестра, вниз, через катакомбы!" mood=shout take=3
+  order tag=orderly move @I
+  wait lines
+  objective escape "Уйти из лазарета в катакомбы"
+  point @K "Служебный спуск"
+  flag evacuate
+
+on all (flag evacuate) (area @K 190 tag=sofia):
+  complete escape
+  say sofia "Там стреляют… Левее. За дверью свет."
+  objective passage "Пройти по белым меткам к коллектору"
+  point @H "Белые метки в тоннеле"
+  flag marked_route
+
+on all (flag marked_route) (area @H 155 tag=sofia):
+  complete passage
+  point off
+  sfx S_AmbPebbles1 0.45 at=@H+2,0
+  hint "Под сводом видна длинная белая черта. За изгибом слышно, как качает насос." 8
+  objective refuge "Добраться до комнаты за железной дверью"
+  point @U "Укрытие"
+  spawn enemy soldier @V tag=ivan name=Иван passive immortal noselect
+  attire tag=ivan commander
+  face tag=ivan @U
+  anim tag=ivan Rifle_CrouchAim
+  flag below
+
+on all (flag below) (area @U 165 tag=sofia):
+  complete refuge
+  point off
+  cinema on
+  order tag=sofia stop
+  face tag=ivan to=sofia
+  face tag=sofia to=ivan
+  camera @U zoom=850 yaw=-55
+  say ivan "Стой! Руки. Чтобы я их видел." mood=urgent frame=sofia
+  say sofia "У меня сумка. Я сестра милосердия." mood=weak frame=ivan
+  wait lines
+  wait 0.6
+  fade out 1.8 "Глава 4" "Прорыв"
+  wait 3.5
+  win "Другая сторона монеты. Продолжение — «Прорыв»."

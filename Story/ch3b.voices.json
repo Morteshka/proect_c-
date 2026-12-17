@@ -1,0 +1,186 @@
+[
+ {
+  "id": "V_ch3b_01",
+  "speaker": "mirana",
+  "text": "Соня! Это я, Мирана. Сядь. Вот пол, вот твоя койка. Подыши со мной.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch3b_02",
+  "speaker": "sofia",
+  "text": "Я до сих пор чувствую её руку.",
+  "mood": "fear",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch3b_03",
+  "speaker": "mirana",
+  "text": "Опять тот сон? Тебя взяли сюда пятнадцать лет назад, а ты всё зовёшь маму.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch3b_04",
+  "speaker": "sofia",
+  "text": "Спасибо, что разбудила. Я сейчас воды попью.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch3b_05",
+  "speaker": "captive",
+  "text": "Пожалуйста… я сам пойду. Отпустите руку.",
+  "mood": "weak",
+  "voice": "denis",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch3b_06",
+  "speaker": "guard",
+  "text": "Они уже изголодались, сестра. Ночью слышно даже у ворот.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch3b_07",
+  "speaker": "abbess",
+  "text": "Заприте нижнюю дверь. Скоро можно будет выпустить их на прогулку.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch3b_08",
+  "speaker": "captive",
+  "text": "Помогите… Кто-нибудь!",
+  "mood": "fear",
+  "voice": "denis",
+  "pitch": -2
+ },
+ {
+  "id": "V_ch3b_09",
+  "speaker": "abbess",
+  "text": "Погоди. Кто поставил кружку на пол?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch3b_10",
+  "speaker": "sofia",
+  "text": "Ночью старшая сестра вела человека вниз с конвоем. Он просил помочь.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch3b_11",
+  "speaker": "sister",
+  "text": "С нижних палат каждый вечер слышно больных. Доешь, пока каша тёплая.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 3
+ },
+ {
+  "id": "V_ch3b_12",
+  "speaker": "sofia",
+  "text": "А зачем больному конвой?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch3b_13",
+  "speaker": "mirana",
+  "text": "У дверей я утром нашла твою кружку. Я тебе верю.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -1
+ },
+ {
+  "id": "V_ch3b_14",
+  "speaker": "abbess",
+  "text": "Сестра Софья, открой. Пройдём ко мне.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch3b_15",
+  "speaker": "abbess",
+  "text": "Ты видела достаточно, чтобы замолчать, и слишком мало, чтобы понять.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch3b_16",
+  "speaker": "abbess",
+  "text": "Люди Отпуска короля идут на наши станции. Раньше я писала списки погибших. Теперь я попробую их остановить.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch3b_17",
+  "speaker": "sofia",
+  "text": "Кого вы там держите?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch3b_18",
+  "speaker": "sofia",
+  "text": "Гули… За стеной наших палат?",
+  "mood": "fear",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch3b_19",
+  "speaker": "abbess",
+  "text": "Направим их к неверным. Пока они рвут друг друга, наши дети будут спать.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch3b_20",
+  "speaker": "sofia",
+  "text": "А тот человек ночью? И он для вас неверный?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch3b_21",
+  "speaker": "abbess",
+  "text": "Утром идёт состав на Март. Возьмёшь сумку и поедешь с ним. Фронту нужны сёстры.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_ch3b_22",
+  "speaker": "sofia",
+  "text": "Прошу вас. Мы похоронили всех, кого вы отправляли туда до меня.",
+  "mood": "weak",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch3b_23",
+  "speaker": "abbess",
+  "text": "Проводите её.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -4
+ }
+]

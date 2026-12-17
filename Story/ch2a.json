@@ -1,0 +1,2540 @@
+{
+ "id": "ch2a",
+ "title": "Глава 2. Братья по оружию",
+ "side": "KL",
+ "seed": 2,
+ "rules": {
+  "economy": false,
+  "waves": false,
+  "ai": false,
+  "trains": false,
+  "gas": false,
+  "morale": false,
+  "fog": true,
+  "dialogue_camera": true,
+  "supplies": 0
+ },
+ "briefing": "",
+ "speakers": {
+  "off": {
+   "name": "Офицер",
+   "faction": "KL",
+   "class": "officer",
+   "voice": "ruslan",
+   "pitch": -1,
+   "look": "officer"
+  },
+  "ivan": {
+   "name": "Иван",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "denis",
+   "pitch": 0,
+   "look": "ivan19"
+  },
+  "vitya": {
+   "name": "Витя",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "denis",
+   "pitch": 2,
+   "look": "rec_b"
+  },
+  "rec": {
+   "name": "Новобранец",
+   "faction": "KL",
+   "class": "soldier",
+   "voice": "dmitri",
+   "pitch": 1,
+   "look": "rec_a"
+  }
+ },
+ "places": {},
+ "units": [
+  {
+   "faction": "player",
+   "class": "soldier",
+   "civ": true,
+   "immortal": true,
+   "name": "Иван",
+   "look": "ivan19",
+   "count": 1,
+   "at": "cell:14,4",
+   "tag": "ivan"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "name": "Витя",
+   "look": "rec_b",
+   "count": 1,
+   "at": "cell:14,5",
+   "tag": "vitya"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "look": "rec_a",
+   "count": 1,
+   "at": "cell:12,4",
+   "tag": "rec"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "look": "rec_c",
+   "count": 1,
+   "at": "cell:16,5",
+   "tag": "bunkmate"
+  },
+  {
+   "faction": "player",
+   "class": "soldier",
+   "civ": true,
+   "noselect": true,
+   "passive": true,
+   "look": "rec_c|rec_a|rec_b",
+   "count": 3,
+   "at": "cell:6,6",
+   "tag": "squad"
+  }
+ ],
+ "triggers": [
+  {
+   "name": "L49 start",
+   "when": {
+    "type": "start"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "lore",
+     "place": "cell:9,3",
+     "title": "Казарменная доска",
+     "text": "Порядок в оружейной проверяет дежурный. Мокрые противогазы держать выше печки и никогда на ней.\nВ День короля учебные караулы остаются на рубежах. Праздничную порцию получат все смены, включая тех, кто сегодня в наряде.",
+     "model": "notice",
+     "page": 5,
+     "id": "cell:11,5"
+    },
+    {
+     "a": "lore",
+     "place": "cell:27,5",
+     "title": "Записка на учебном рубеже",
+     "text": "После завала в Северной штольне нашли троих, у которых целы фляги, но сломаны фонари. На учениях потерять свет считается хуже, чем промахнуться. Проверь свой фонарь, потом попроси проверить его товарища.",
+     "model": "letter",
+     "page": 6,
+     "id": "cell:25,4"
+    },
+    {
+     "a": "lore",
+     "place": "cell:35,13",
+     "title": "Карточка из ящика сигнальщиков",
+     "text": "На платформе Март две галереи с одинаковыми арками. Из западной видно стрелку, из восточной — водомер. Перед тем как звать помощь, назови примету. На прошлой неделе санитарный вагон ждали у другой арки.",
+     "model": "tickets",
+     "page": 7,
+     "id": "cell:33,20"
+    },
+    {
+     "a": "hud",
+     "parts": "none"
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "sit",
+     "tag": "ivan",
+     "place": "cell:14,3",
+     "anim": "Civ_SitWrite"
+    },
+    {
+     "a": "hold",
+     "tag": "ivan",
+     "what": "book"
+    },
+    {
+     "a": "sit",
+     "tag": "rec",
+     "place": "cell:12,3",
+     "anim": "Civ_SitRead"
+    },
+    {
+     "a": "sit",
+     "tag": "bunkmate",
+     "place": "cell:16,6",
+     "anim": "Civ_SitRead"
+    },
+    {
+     "a": "sit",
+     "tag": "squad",
+     "place": "cell:6,5",
+     "anim": "Civ_SitEat"
+    },
+    {
+     "a": "teleport",
+     "tag": "vitya",
+     "place": "cell:13,4",
+     "dx": 0.36,
+     "dy": -0.2,
+     "to": "ivan"
+    },
+    {
+     "a": "face",
+     "tag": "vitya",
+     "to": "ivan"
+    },
+    {
+     "a": "anim",
+     "tag": "vitya",
+     "name": "Civ_Talk",
+     "loop": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:14,4",
+     "frame": "ivan,vitya,rec",
+     "zoom": 1120,
+     "yaw": -68,
+     "pitch": -47
+    },
+    {
+     "a": "kit",
+     "tag": "ivan",
+     "mode": "place",
+     "place": "cell:13,3"
+    },
+    {
+     "a": "kit",
+     "tag": "vitya",
+     "mode": "place",
+     "place": "cell:15,6"
+    },
+    {
+     "a": "kit",
+     "tag": "rec",
+     "mode": "place",
+     "place": "cell:31,4"
+    },
+    {
+     "a": "kit",
+     "tag": "bunkmate",
+     "mode": "place",
+     "place": "cell:37,4"
+    },
+    {
+     "a": "kit",
+     "tag": "squad",
+     "mode": "place",
+     "place": "cell:33,4",
+     "stride_x": 1
+    },
+    {
+     "a": "fade",
+     "dir": "in",
+     "t": 3,
+     "title": "Глава 2",
+     "sub": "Братья по оружию"
+    },
+    {
+     "a": "wait",
+     "t": 3
+    },
+    {
+     "a": "capture",
+     "name": "barracks_morning_book",
+     "look_at": "I+0,-1"
+    },
+    {
+     "a": "wait",
+     "t": 0.2
+    },
+    {
+     "a": "say",
+     "speaker": "vitya",
+     "text": "Вань, опять в своей тетрадке? Что пишешь — про День короля?",
+     "voice": "V_ch2a_01",
+     "frame": "ivan,rec"
+    },
+    {
+     "a": "say",
+     "speaker": "ivan",
+     "text": "Про мясо. Крысиное. Наконец-то.",
+     "voice": "V_ch2a_02",
+     "frame": "vitya,rec"
+    },
+    {
+     "a": "say",
+     "speaker": "rec",
+     "text": "Ха! Святое дело.",
+     "voice": "V_ch2a_03",
+     "frame": "ivan,vitya"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_SitRead",
+     "loop": true
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "officer",
+     "civ": true,
+     "noselect": true,
+     "name": "Офицер",
+     "look": "officer",
+     "count": 1,
+     "at": "cell:21,5",
+     "tag": "off"
+    },
+    {
+     "a": "camera",
+     "place": "cell:17,5",
+     "zoom": 1510,
+     "yaw": 55,
+     "pitch": -56
+    },
+    {
+     "a": "order",
+     "tag": "off",
+     "type": "move",
+     "place": "cell:17,5"
+    },
+    {
+     "a": "flag",
+     "name": "officer_entering",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L84 all (flag officer_entering) (area @L 100 tag=off)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "officer_entering"
+     },
+     {
+      "type": "area",
+      "place": "cell:17,5",
+      "radius": 100,
+      "tag": "off"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "off",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "off",
+     "to": "ivan"
+    },
+    {
+     "a": "capture",
+     "name": "barracks_officer_door",
+     "look_at": "L"
+    },
+    {
+     "a": "wait",
+     "t": 0.2
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Всем встать!",
+     "voice": "V_ch2a_04",
+     "frame": "ivan,vitya"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:14,4",
+     "zoom": 1460,
+     "yaw": 40,
+     "pitch": -54
+    },
+    {
+     "a": "hold",
+     "tag": "ivan",
+     "what": "off"
+    },
+    {
+     "a": "stand",
+     "tag": "ivan",
+     "walk": true
+    },
+    {
+     "a": "anim",
+     "tag": "vitya",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "stand",
+     "tag": "rec",
+     "walk": true
+    },
+    {
+     "a": "stand",
+     "tag": "bunkmate",
+     "walk": true
+    },
+    {
+     "a": "stand",
+     "tag": "squad",
+     "walk": true
+    },
+    {
+     "a": "anim",
+     "tag": "squad",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "face",
+     "tag": "ivan",
+     "to": "off"
+    },
+    {
+     "a": "face",
+     "tag": "vitya",
+     "to": "off"
+    },
+    {
+     "a": "face",
+     "tag": "rec",
+     "to": "off"
+    },
+    {
+     "a": "face",
+     "tag": "bunkmate",
+     "to": "off"
+    },
+    {
+     "a": "face",
+     "tag": "squad",
+     "to": "off"
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Сегодня вы — те, кто пожелал повыситься до звания командира отряда, — должны будете пройти тренировку. А перед этим — повторить тренировку обычного бойца.",
+     "voice": "V_ch2a_05"
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Построились — и за мной!",
+     "voice": "V_ch2a_06"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "order",
+     "tag": "off",
+     "type": "move",
+     "place": "cell:25,10"
+    },
+    {
+     "a": "order",
+     "tag": "vitya",
+     "type": "move",
+     "place": "cell:15,5"
+    },
+    {
+     "a": "order",
+     "tag": "rec",
+     "type": "move",
+     "place": "cell:31,5"
+    },
+    {
+     "a": "order",
+     "tag": "bunkmate",
+     "type": "move",
+     "place": "cell:37,5"
+    },
+    {
+     "a": "order",
+     "tag": "squad",
+     "type": "move",
+     "place": "cell:34,5"
+    },
+    {
+     "a": "noselect",
+     "tag": "ivan",
+     "on": false
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "camera",
+     "place": "cell:14,4",
+     "zoom": 1330,
+     "yaw": -72,
+     "pitch": -55
+    },
+    {
+     "a": "hud",
+     "parts": "selection bars"
+    },
+    {
+     "a": "objective",
+     "id": "kit",
+     "text": "Забрать снаряжение с сундука"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:13,3",
+     "text": "Снаряжение",
+     "dy": 0.2
+    },
+    {
+     "a": "hint",
+     "text": "Подойдите к сундуку с брезентовой скаткой",
+     "dur": 9
+    },
+    {
+     "a": "flag",
+     "name": "range_open",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L123 all (flag range_open) (area @I+-1,-1 95 tag=ivan dy=0.20)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "range_open"
+     },
+     {
+      "type": "area",
+      "place": "cell:13,3",
+      "radius": 95,
+      "tag": "ivan",
+      "dy": 0.2
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "hint",
+     "text": "",
+     "dur": 0
+    },
+    {
+     "a": "order",
+     "tag": "ivan",
+     "type": "stop"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "camera",
+     "place": "cell:13,3",
+     "zoom": 745,
+     "yaw": -145,
+     "pitch": -48
+    },
+    {
+     "a": "kit",
+     "tag": "ivan",
+     "mode": "approach"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Civ_Equip",
+     "loop": false,
+     "blend": 0.12
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "kit",
+     "tag": "ivan",
+     "mode": "take"
+    },
+    {
+     "a": "capture",
+     "name": "barracks_kit_in_hands",
+     "look_at": "I+-1,-1"
+    },
+    {
+     "a": "wait",
+     "t": 1.4
+    },
+    {
+     "a": "look",
+     "tag": "ivan",
+     "name": "none"
+    },
+    {
+     "a": "civ",
+     "tag": "ivan",
+     "on": false
+    },
+    {
+     "a": "kit",
+     "tag": "ivan",
+     "mode": "wear"
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "Rifle_IdleCheck",
+     "loop": false,
+     "blend": 0.15
+    },
+    {
+     "a": "wait",
+     "t": 0.65
+    },
+    {
+     "a": "anim",
+     "tag": "ivan",
+     "name": "none",
+     "loop": true
+    },
+    {
+     "a": "complete",
+     "id": "kit"
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "select",
+     "tag": "ivan"
+    },
+    {
+     "a": "camera",
+     "place": "cell:18,6",
+     "zoom": 2180,
+     "yaw": 46,
+     "pitch": -58
+    },
+    {
+     "a": "objective",
+     "id": "sprint",
+     "text": "Добежать до линии полигона"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:22,9",
+     "text": "Марш-бросок"
+    },
+    {
+     "a": "hint",
+     "text": "Дважды щёлкните правой кнопкой по отметке, чтобы отправить Ивана бегом",
+     "dur": 20
+    },
+    {
+     "a": "flag",
+     "name": "sprint_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L151 all (flag range_open) (area @B+1,0 110 tag=vitya)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "range_open"
+     },
+     {
+      "type": "area",
+      "place": "cell:15,5",
+      "radius": 110,
+      "tag": "vitya"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "vitya",
+     "type": "stop"
+    },
+    {
+     "a": "kit",
+     "tag": "vitya",
+     "mode": "approach"
+    },
+    {
+     "a": "anim",
+     "tag": "vitya",
+     "name": "Civ_Equip",
+     "loop": false,
+     "blend": 0.12
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "kit",
+     "tag": "vitya",
+     "mode": "take"
+    },
+    {
+     "a": "wait",
+     "t": 1.4
+    },
+    {
+     "a": "look",
+     "tag": "vitya",
+     "name": "none"
+    },
+    {
+     "a": "civ",
+     "tag": "vitya",
+     "on": false
+    },
+    {
+     "a": "kit",
+     "tag": "vitya",
+     "mode": "wear"
+    },
+    {
+     "a": "order",
+     "tag": "vitya",
+     "type": "move",
+     "place": "cell:35,9"
+    },
+    {
+     "a": "flag",
+     "name": "vitya_equipped",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L164 all (flag vitya_equipped) (area @Y+2,-1 150 tag=vitya)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "vitya_equipped"
+     },
+     {
+      "type": "area",
+      "place": "cell:35,9",
+      "radius": 150,
+      "tag": "vitya"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "vitya",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "vitya",
+     "face": "cell:35,12"
+    },
+    {
+     "a": "anim",
+     "tag": "vitya",
+     "name": "Rifle_CrouchAim",
+     "loop": true
+    },
+    {
+     "a": "flag",
+     "name": "vitya_drill",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L170 flag vitya_drill",
+   "when": {
+    "type": "flag",
+    "flag": "vitya_drill"
+   },
+   "once": false,
+   "do": [
+    {
+     "a": "flag",
+     "name": "vitya_drill",
+     "value": false
+    },
+    {
+     "a": "anim",
+     "tag": "vitya",
+     "name": "Rifle_CrouchAim",
+     "loop": true
+    },
+    {
+     "a": "wait",
+     "t": 4.2
+    },
+    {
+     "a": "anim",
+     "tag": "vitya",
+     "name": "Rifle_CrouchReload",
+     "loop": false,
+     "blend": 0.2
+    },
+    {
+     "a": "wait",
+     "t": 3.1
+    },
+    {
+     "a": "flag",
+     "name": "vitya_drill",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L178 all (flag range_open) (area @Y+-2,-5 150 tag=rec)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "range_open"
+     },
+     {
+      "type": "area",
+      "place": "cell:31,5",
+      "radius": 150,
+      "tag": "rec"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "rec",
+     "type": "stop"
+    },
+    {
+     "a": "kit",
+     "tag": "rec",
+     "mode": "approach"
+    },
+    {
+     "a": "anim",
+     "tag": "rec",
+     "name": "Civ_Equip",
+     "loop": false,
+     "blend": 0.12
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "kit",
+     "tag": "rec",
+     "mode": "take"
+    },
+    {
+     "a": "wait",
+     "t": 1.4
+    },
+    {
+     "a": "look",
+     "tag": "rec",
+     "name": "none"
+    },
+    {
+     "a": "civ",
+     "tag": "rec",
+     "on": false
+    },
+    {
+     "a": "kit",
+     "tag": "rec",
+     "mode": "wear"
+    },
+    {
+     "a": "order",
+     "tag": "rec",
+     "type": "move",
+     "place": "cell:31,5"
+    },
+    {
+     "a": "flag",
+     "name": "rec_equipped",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L191 all (flag rec_equipped) (area @Y+-2,-5 90 tag=rec)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "rec_equipped"
+     },
+     {
+      "type": "area",
+      "place": "cell:31,5",
+      "radius": 90,
+      "tag": "rec"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "rec",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "rec",
+     "face": "cell:31,4"
+    },
+    {
+     "a": "anim",
+     "tag": "rec",
+     "name": "Rifle_IdleCheck",
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "L196 all (flag range_open) (area @Y+4,-5 150 tag=bunkmate)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "range_open"
+     },
+     {
+      "type": "area",
+      "place": "cell:37,5",
+      "radius": 150,
+      "tag": "bunkmate"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "bunkmate",
+     "type": "stop"
+    },
+    {
+     "a": "kit",
+     "tag": "bunkmate",
+     "mode": "approach"
+    },
+    {
+     "a": "anim",
+     "tag": "bunkmate",
+     "name": "Civ_Equip",
+     "loop": false,
+     "blend": 0.12
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "kit",
+     "tag": "bunkmate",
+     "mode": "take"
+    },
+    {
+     "a": "wait",
+     "t": 1.4
+    },
+    {
+     "a": "look",
+     "tag": "bunkmate",
+     "name": "none"
+    },
+    {
+     "a": "civ",
+     "tag": "bunkmate",
+     "on": false
+    },
+    {
+     "a": "kit",
+     "tag": "bunkmate",
+     "mode": "wear"
+    },
+    {
+     "a": "order",
+     "tag": "bunkmate",
+     "type": "run",
+     "place": "cell:37,7"
+    },
+    {
+     "a": "flag",
+     "name": "lap_out",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L209 all (flag lap_out) (area @Y+4,-3 145 tag=bunkmate)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "lap_out"
+     },
+     {
+      "type": "area",
+      "place": "cell:37,7",
+      "radius": 145,
+      "tag": "bunkmate"
+     }
+    ]
+   },
+   "once": false,
+   "do": [
+    {
+     "a": "flag",
+     "name": "lap_out",
+     "value": false
+    },
+    {
+     "a": "order",
+     "tag": "bunkmate",
+     "type": "run",
+     "place": "cell:37,12"
+    },
+    {
+     "a": "flag",
+     "name": "lap_back",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L214 all (flag lap_back) (area @Y+4,2 145 tag=bunkmate)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "lap_back"
+     },
+     {
+      "type": "area",
+      "place": "cell:37,12",
+      "radius": 145,
+      "tag": "bunkmate"
+     }
+    ]
+   },
+   "once": false,
+   "do": [
+    {
+     "a": "flag",
+     "name": "lap_back",
+     "value": false
+    },
+    {
+     "a": "order",
+     "tag": "bunkmate",
+     "type": "run",
+     "place": "cell:37,7"
+    },
+    {
+     "a": "flag",
+     "name": "lap_out",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L219 all (flag range_open) (area @Y+1,-5 360 tag=squad 3)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "range_open"
+     },
+     {
+      "type": "area",
+      "place": "cell:34,5",
+      "radius": 360,
+      "tag": "squad",
+      "count": 3
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "squad",
+     "type": "stop"
+    },
+    {
+     "a": "kit",
+     "tag": "squad",
+     "mode": "approach"
+    },
+    {
+     "a": "anim",
+     "tag": "squad",
+     "name": "Civ_Equip",
+     "loop": false,
+     "blend": 0.12
+    },
+    {
+     "a": "wait",
+     "t": 1
+    },
+    {
+     "a": "kit",
+     "tag": "squad",
+     "mode": "take"
+    },
+    {
+     "a": "wait",
+     "t": 1.4
+    },
+    {
+     "a": "look",
+     "tag": "squad",
+     "name": "none"
+    },
+    {
+     "a": "civ",
+     "tag": "squad",
+     "on": false
+    },
+    {
+     "a": "kit",
+     "tag": "squad",
+     "mode": "wear"
+    },
+    {
+     "a": "order",
+     "tag": "squad",
+     "type": "move",
+     "place": "cell:35,7"
+    },
+    {
+     "a": "flag",
+     "name": "squad_equipped",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L232 all (flag squad_equipped) (area @Y+2,-3 290 tag=squad 3)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "squad_equipped"
+     },
+     {
+      "type": "area",
+      "place": "cell:35,7",
+      "radius": 290,
+      "tag": "squad",
+      "count": 3
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 0.9
+    },
+    {
+     "a": "order",
+     "tag": "squad",
+     "type": "stop"
+    },
+    {
+     "a": "face",
+     "tag": "squad",
+     "face": "cell:34,4"
+    },
+    {
+     "a": "anim",
+     "tag": "squad",
+     "name": "Rifle_IdleCheck",
+     "loop": true
+    }
+   ]
+  },
+  {
+   "name": "L238 all (flag sprint_order) (running tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "sprint_order"
+     },
+     {
+      "type": "running",
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "flag",
+     "name": "sprint_started",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L241 all (flag sprint_started) (area @S 155 tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "sprint_started"
+     },
+     {
+      "type": "area",
+      "place": "cell:22,9",
+      "radius": 155,
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "sprint"
+    },
+    {
+     "a": "spawn",
+     "faction": "enemy",
+     "class": "soldier",
+     "noselect": true,
+     "immortal": true,
+     "name": "Учебная мишень",
+     "practice": "rifle",
+     "count": 2,
+     "at": "cell:25,5",
+     "tag": "range_dummy"
+    },
+    {
+     "a": "face",
+     "tag": "range_dummy",
+     "face": "cell:25,8"
+    },
+    {
+     "a": "camera",
+     "place": "cell:24,7",
+     "frame": "ivan,range_dummy",
+     "zoom": 2070,
+     "yaw": 35,
+     "pitch": -58
+    },
+    {
+     "a": "objective",
+     "id": "cover",
+     "text": "Занять укрытие за мешками"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:25,8",
+     "text": "За мешки",
+     "dy": -0.32
+    },
+    {
+     "a": "hint",
+     "text": "Встаньте у отметки так, чтобы мешки оказались между Иваном и мишенями",
+     "dur": 20
+    },
+    {
+     "a": "flag",
+     "name": "cover_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L251 flag cover_order",
+   "when": {
+    "type": "flag",
+    "flag": "cover_order"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 0.75
+    },
+    {
+     "a": "capture",
+     "name": "range_first_lane",
+     "look_at": "G"
+    }
+   ]
+  },
+  {
+   "name": "L255 all (flag cover_order) (area @G 100 tag=ivan dy=-0.32) (cover tag=ivan from=range_dummy)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "cover_order"
+     },
+     {
+      "type": "area",
+      "place": "cell:25,8",
+      "radius": 100,
+      "tag": "ivan",
+      "dy": -0.32
+     },
+     {
+      "type": "cover",
+      "tag": "ivan",
+      "from": "range_dummy"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "cover"
+    },
+    {
+     "a": "immortal",
+     "tag": "range_dummy",
+     "on": false
+    },
+    {
+     "a": "hurt",
+     "tag": "range_dummy",
+     "frac": 0.2
+    },
+    {
+     "a": "objective",
+     "id": "rifle",
+     "text": "Поразить две мишени из винтовки"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "range_dummy",
+     "text": "Стрельба"
+    },
+    {
+     "a": "hint",
+     "text": "Щёлкните правой кнопкой по мишени. Повторите для второй",
+     "dur": 20
+    },
+    {
+     "a": "flag",
+     "name": "rifle_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L264 all (flag rifle_order) (dead tag=range_dummy)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "rifle_order"
+     },
+     {
+      "type": "dead",
+      "tag": "range_dummy"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "rifle"
+    },
+    {
+     "a": "hud",
+     "parts": "+commands"
+    },
+    {
+     "a": "spawn",
+     "faction": "enemy",
+     "class": "soldier",
+     "noselect": true,
+     "name": "Мишень для гранаты",
+     "practice": "grenade",
+     "count": 1,
+     "at": "cell:31,7",
+     "tag": "blast_dummy"
+    },
+    {
+     "a": "spawn",
+     "faction": "enemy",
+     "class": "soldier",
+     "noselect": true,
+     "name": "Мишень для гранаты",
+     "practice": "grenade",
+     "count": 1,
+     "at": "cell:31,9",
+     "tag": "blast_dummy"
+    },
+    {
+     "a": "hurt",
+     "tag": "blast_dummy",
+     "frac": 0.16
+    },
+    {
+     "a": "face",
+     "tag": "blast_dummy",
+     "face": "cell:25,8"
+    },
+    {
+     "a": "objective",
+     "id": "grenade",
+     "text": "Сбить мишени гранатой"
+    },
+    {
+     "a": "camera",
+     "place": "cell:30,8",
+     "zoom": 1820,
+     "yaw": -75
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:28,8",
+     "text": "Рубеж броска"
+    },
+    {
+     "a": "hint",
+     "text": "Подведите Ивана к рубежу броска",
+     "dur": 16
+    },
+    {
+     "a": "flag",
+     "name": "grenade_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L277 flag grenade_order",
+   "when": {
+    "type": "flag",
+    "flag": "grenade_order"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 0.85
+    },
+    {
+     "a": "capture",
+     "name": "range_crate_targets",
+     "look_at": "X"
+    }
+   ]
+  },
+  {
+   "name": "L281 all (flag grenade_order) (noflag grenade_done) (area @X+-3,0 150 tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "grenade_order"
+     },
+     {
+      "type": "noflag",
+      "flag": "grenade_done"
+     },
+     {
+      "type": "area",
+      "place": "cell:28,8",
+      "radius": 150,
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:31,8",
+     "text": "Между мишенями"
+    },
+    {
+     "a": "hint",
+     "text": "Выберите гранату на панели и щёлкните левой кнопкой между мишенями",
+     "dur": 25
+    }
+   ]
+  },
+  {
+   "name": "L285 all (flag grenade_order) (noflag grenade_done) (no_grenades tag=ivan)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "grenade_order"
+     },
+     {
+      "type": "noflag",
+      "flag": "grenade_done"
+     },
+     {
+      "type": "no_grenades",
+      "tag": "ivan"
+     }
+    ]
+   },
+   "once": false,
+   "do": [
+    {
+     "a": "grenades",
+     "tag": "ivan",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "L288 all (flag grenade_order) (dead tag=blast_dummy)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "grenade_order"
+     },
+     {
+      "type": "dead",
+      "tag": "blast_dummy"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "flag",
+     "name": "grenade_done",
+     "value": true
+    },
+    {
+     "a": "complete",
+     "id": "grenade"
+    },
+    {
+     "a": "hud",
+     "parts": "+bayonet"
+    },
+    {
+     "a": "spawn",
+     "faction": "enemy",
+     "class": "soldier",
+     "noselect": true,
+     "name": "Мишень для штыка",
+     "practice": "melee",
+     "count": 1,
+     "at": "cell:29,11",
+     "tag": "melee_dummy"
+    },
+    {
+     "a": "hurt",
+     "tag": "melee_dummy",
+     "frac": 0.22
+    },
+    {
+     "a": "face",
+     "tag": "melee_dummy",
+     "face": "cell:31,8"
+    },
+    {
+     "a": "objective",
+     "id": "melee",
+     "text": "Ударить учебную мишень штыком"
+    },
+    {
+     "a": "camera",
+     "place": "cell:29,10",
+     "zoom": 1750,
+     "yaw": -75
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "melee_dummy"
+    },
+    {
+     "a": "hint",
+     "text": "Выберите Ивана, нажмите «Штык» рядом со «Стоп» на панели действий и щёлкните по мишени. Иван подойдёт сам.",
+     "dur": 25
+    },
+    {
+     "a": "flag",
+     "name": "melee_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L301 flag melee_order",
+   "when": {
+    "type": "flag",
+    "flag": "melee_order"
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "wait",
+     "t": 0.85
+    },
+    {
+     "a": "capture",
+     "name": "range_straw_target",
+     "look_at": "M"
+    }
+   ]
+  },
+  {
+   "name": "L305 all (flag melee_order) (dead tag=melee_dummy)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "melee_order"
+     },
+     {
+      "type": "dead",
+      "tag": "melee_dummy"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "melee"
+    },
+    {
+     "a": "order",
+     "tag": "off",
+     "type": "move",
+     "place": "cell:22,15"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "engineer",
+     "immortal": true,
+     "name": "Федя",
+     "count": 1,
+     "at": "cell:23,15",
+     "tag": "engineer"
+    },
+    {
+     "a": "camera",
+     "place": "cell:24,14",
+     "zoom": 1750,
+     "yaw": -70
+    },
+    {
+     "a": "objective",
+     "id": "engineering",
+     "text": "Открыть проход инженером"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "engineer",
+     "text": "Инженер Федя"
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Теперь принимаешь отделение, Иван. Синий гребень на шлеме — знак тактика. В бою твои приказы выполняю даже я. В казарме за порядок отвечаю я, а если потеряем командира, принимаю отряд.",
+     "voice": "V_ch2a_07"
+    },
+    {
+     "a": "attire",
+     "tag": "ivan",
+     "style": "commander"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Федя умеет убирать рыхлую породу. Выведи его к учебному забою.",
+     "voice": "V_ch2a_08"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:24,14",
+     "zoom": 1750,
+     "yaw": -70
+    },
+    {
+     "a": "hint",
+     "text": "Щёлкните по инженеру Феде левой кнопкой.",
+     "dur": 60
+    },
+    {
+     "a": "flag",
+     "name": "engineering_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L321 all (flag engineering_order) (selected tag=engineer)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "engineering_order"
+     },
+     {
+      "type": "selected",
+      "tag": "engineer"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:25,15",
+     "text": "Рыхлый грунт",
+     "dy": -1
+    },
+    {
+     "a": "hint",
+     "text": "Щёлкните правой кнопкой по рыхлой породе под стрелкой. Инженер подойдёт и прокопает клетку.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "digging_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L326 all (flag digging_order) (excavated @J+1,0)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "digging_order"
+     },
+     {
+      "type": "excavated",
+      "place": "cell:25,14"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "engineering"
+    },
+    {
+     "a": "engineering_stock",
+     "tag": "engineer"
+    },
+    {
+     "a": "flag",
+     "name": "engineer_store",
+     "value": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:27,14",
+     "zoom": 1850,
+     "yaw": -75
+    },
+    {
+     "a": "objective",
+     "id": "blastwork",
+     "text": "Расчистить плотную породу динамитом"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:27,14",
+     "text": "Место закладки"
+    },
+    {
+     "a": "hint",
+     "text": "Выберите Федю и динамит на панели способностей. Щёлкните ЛКМ по отметке возле породы. После установки Федя отойдёт сам.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "engineer_blast",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L336 all (flag engineer_store) (needs_engineering_stock tag=engineer)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "engineer_store"
+     },
+     {
+      "type": "needs_engineering_stock",
+      "tag": "engineer"
+     }
+    ]
+   },
+   "once": false,
+   "do": [
+    {
+     "a": "engineering_stock",
+     "tag": "engineer"
+    }
+   ]
+  },
+  {
+   "name": "L339 all (flag engineer_blast) (excavated @J+4,0)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "engineer_blast"
+     },
+     {
+      "type": "excavated",
+      "place": "cell:28,14"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "blastwork"
+    },
+    {
+     "a": "camera",
+     "place": "cell:27,16",
+     "zoom": 1950,
+     "yaw": -75
+    },
+    {
+     "a": "objective",
+     "id": "bags",
+     "text": "Построить укрытие из мешков на рубеже"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:26,16",
+     "text": "Позиция для мешков"
+    },
+    {
+     "a": "hint",
+     "text": "У инженера выберите мешки на панели команд. Колесо мыши поворачивает укрытие. ЛКМ у стрелки — начать постройку.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "engineer_bags",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L347 all (flag engineer_bags) (built_bags @J+2,2)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "engineer_bags"
+     },
+     {
+      "type": "built_bags",
+      "place": "cell:26,16"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "bags"
+    },
+    {
+     "a": "objective",
+     "id": "gun",
+     "text": "Развернуть станковый пулемёт у второй отметки"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:29,16",
+     "text": "Пулемётная позиция"
+    },
+    {
+     "a": "hint",
+     "text": "Выберите станковый пулемёт на панели способностей Феди. ЛКМ у второй отметки. Дождитесь, пока инженер соберёт станок.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "engineer_gun",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L354 all (flag engineer_gun) (built_mg @J+5,2)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "engineer_gun"
+     },
+     {
+      "type": "built_mg",
+      "place": "cell:29,16"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "gun"
+    },
+    {
+     "a": "flag",
+     "name": "engineer_store",
+     "value": false
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "hint",
+     "text": "",
+     "dur": 0
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "order",
+     "tag": "engineer",
+     "type": "move",
+     "place": "cell:30,17"
+    },
+    {
+     "a": "camera",
+     "place": "cell:28,16",
+     "zoom": 1520,
+     "yaw": -65,
+     "pitch": -49
+    },
+    {
+     "a": "wait",
+     "t": 1.45
+    },
+    {
+     "a": "capture",
+     "name": "range_workshop_finished",
+     "look_at": "J+5,2"
+    },
+    {
+     "a": "wait",
+     "t": 0.2
+    },
+    {
+     "a": "cinema",
+     "on": false
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Проход есть. Теперь выбирай медика. Раненого доверь ему.",
+     "voice": "V_ch2a_09"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "soldier",
+     "noselect": true,
+     "name": "Учебный раненый",
+     "count": 1,
+     "at": "cell:32,16",
+     "tag": "casualty"
+    },
+    {
+     "a": "down",
+     "tag": "casualty",
+     "protected": true
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "medic",
+     "name": "Учебный медик",
+     "count": 1,
+     "at": "cell:35,16",
+     "tag": "instructor_medic"
+    },
+    {
+     "a": "medic_auto",
+     "tag": "instructor_medic",
+     "on": false
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:33,16",
+     "zoom": 1750,
+     "yaw": -75
+    },
+    {
+     "a": "objective",
+     "id": "aid",
+     "text": "Подвести медика к раненому"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "instructor_medic",
+     "text": "Выбрать медика"
+    },
+    {
+     "a": "hint",
+     "text": "Выберите медика левой кнопкой, затем прикажите ему подойти к раненому",
+     "dur": 22
+    },
+    {
+     "a": "flag",
+     "name": "aid_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L378 all (flag aid_order) (selected tag=instructor_medic)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "aid_order"
+     },
+     {
+      "type": "selected",
+      "tag": "instructor_medic"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": true,
+     "tag": "casualty",
+     "text": "Раненый"
+    },
+    {
+     "a": "hint",
+     "text": "ПКМ рядом с раненым. Когда медик окажется рядом, он сам начнёт перевязку.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "medic_selected",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L383 all (flag medic_selected) (near tag=instructor_medic to=casualty dist=230)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "medic_selected"
+     },
+     {
+      "type": "near",
+      "tag": "instructor_medic",
+      "to": "casualty",
+      "dist": 230
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "order",
+     "tag": "instructor_medic",
+     "type": "stop"
+    },
+    {
+     "a": "medic_auto",
+     "tag": "instructor_medic",
+     "on": true
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "casualty",
+     "text": "Перевязка"
+    },
+    {
+     "a": "flag",
+     "name": "aid_arrived",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L389 all (flag aid_arrived) (active tag=casualty)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "aid_arrived"
+     },
+     {
+      "type": "active",
+      "tag": "casualty"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "aid"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "shield",
+     "name": "Клим",
+     "count": 1,
+     "at": "cell:33,15",
+     "tag": "shield"
+    },
+    {
+     "a": "objective",
+     "id": "brace",
+     "text": "Упереть щит на отмеченной позиции"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "shield",
+     "text": "Щитовик Клим"
+    },
+    {
+     "a": "camera",
+     "place": "cell:34,14",
+     "zoom": 1750,
+     "yaw": -65
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Клим держит проход. Поставь его на рубеж и вели упереть щит.",
+     "voice": "V_ch2a_10"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "hint",
+     "text": "Выберите щитовика Клима левой кнопкой.",
+     "dur": 60
+    },
+    {
+     "a": "flag",
+     "name": "brace_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L401 all (flag brace_order) (selected tag=shield)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "brace_order"
+     },
+     {
+      "type": "selected",
+      "tag": "shield"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:35,14",
+     "text": "Рубеж щитовика"
+    },
+    {
+     "a": "hint",
+     "text": "ПКМ по отметке. На месте нажмите «Упереть щит» на панели действий.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "shield_selected",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L406 all (flag shield_selected) (area @Y+2,4 165 tag=shield) (braced tag=shield)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "shield_selected"
+     },
+     {
+      "type": "area",
+      "place": "cell:35,14",
+      "radius": 165,
+      "tag": "shield"
+     },
+     {
+      "type": "braced",
+      "tag": "shield"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "complete",
+     "id": "brace"
+    },
+    {
+     "a": "spawn",
+     "faction": "player",
+     "class": "officer",
+     "name": "Поручик",
+     "count": 1,
+     "at": "cell:33,16",
+     "tag": "lieutenant"
+    },
+    {
+     "a": "objective",
+     "id": "signal",
+     "text": "Осветить дальний рубеж ракетой офицера"
+    },
+    {
+     "a": "point",
+     "on": true,
+     "tag": "lieutenant",
+     "text": "Поручик"
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Поручик прибыл. Задай ему цель для осветительной ракеты. Посмотри, как далеко теперь видно.",
+     "voice": "V_ch2a_11"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "camera",
+     "place": "cell:34,14",
+     "zoom": 1880,
+     "yaw": -75
+    },
+    {
+     "a": "hint",
+     "text": "Щёлкните по поручику левой кнопкой.",
+     "dur": 60
+    },
+    {
+     "a": "flag",
+     "name": "flare_order",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L417 all (flag flare_order) (selected tag=lieutenant)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "flare_order"
+     },
+     {
+      "type": "selected",
+      "tag": "lieutenant"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "point",
+     "on": true,
+     "place": "cell:36,12",
+     "text": "Сигнальный рубеж"
+    },
+    {
+     "a": "hint",
+     "text": "На панели действий нажмите осветительную ракету, затем левой кнопкой укажите отметку.",
+     "dur": 90
+    },
+    {
+     "a": "flag",
+     "name": "flare_selected",
+     "value": true
+    }
+   ]
+  },
+  {
+   "name": "L422 all (flag flare_selected) (noflag flare_done) (no_flares tag=lieutenant)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "flare_selected"
+     },
+     {
+      "type": "noflag",
+      "flag": "flare_done"
+     },
+     {
+      "type": "no_flares",
+      "tag": "lieutenant"
+     }
+    ]
+   },
+   "once": false,
+   "do": [
+    {
+     "a": "flares",
+     "tag": "lieutenant",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "name": "L425 all (flag flare_selected) (flare_lit @R+4,-4)",
+   "when": {
+    "type": "all",
+    "of": [
+     {
+      "type": "flag",
+      "flag": "flare_selected"
+     },
+     {
+      "type": "flare_lit",
+      "place": "cell:36,12"
+     }
+    ]
+   },
+   "once": true,
+   "do": [
+    {
+     "a": "flag",
+     "name": "flare_done",
+     "value": true
+    },
+    {
+     "a": "complete",
+     "id": "signal"
+    },
+    {
+     "a": "point",
+     "on": false
+    },
+    {
+     "a": "hint",
+     "text": "",
+     "dur": 0
+    },
+    {
+     "a": "cinema",
+     "on": true
+    },
+    {
+     "a": "camera",
+     "place": "cell:23,15",
+     "zoom": 1700,
+     "yaw": -70
+    },
+    {
+     "a": "fade",
+     "dir": "out",
+     "t": 1.1
+    },
+    {
+     "a": "wait",
+     "t": 1.2
+    },
+    {
+     "a": "say",
+     "speaker": "off",
+     "text": "Остальные кандидаты, снова к забою. Каждый проведёт отделение по тому же маршруту. Иван, до отбоя свободен.",
+     "voice": "V_ch2a_12"
+    },
+    {
+     "a": "wait_lines"
+    },
+    {
+     "a": "next",
+     "mission": "ch2b"
+    }
+   ]
+  }
+ ],
+ "fade_start": true,
+ "loading": {
+  "title": "Три года спустя",
+  "text": "Прошло около трёх лет с тех пор, как я потерял родителей. Месяц назад мне исполнилось девятнадцать, и ребята из полка подарили мне перьевую ручку и флягу.\nНа удивление, у всех у них семьи. Вите всего семнадцать, а у него уже сын — два месяца, ха-ха.\nКажись, сегодня День короля. Наконец поем крысиного мяса, а не эту похлёбку с грибами."
+ },
+ "map": [
+  "########################################",
+  "#hhhhhhhhhhhhhhhhh#hhhhhhhhhhhhhhhhhhhh#",
+  "#hkpr2lprha[e[l[phhhhhhhhhhhhhhhhhhhhhh#",
+  "#hrrrrrrrhrCrIrr?h.l.zv..v.l..eleee.eoh#",
+  "#hrtrtrrr+rruBrEL+..D...P...x.........h#",
+  "#hrrrTrrrh[[e[e[2hon..........z....j..h#",
+  "#hornrzrlhhhhhhhhhh....666..o...x....oh#",
+  "#hhhhhhhhhhhhhhhhh#.l___G.....X.o.....h#",
+  "###################z.S.......__.......h#",
+  "###################hx..j........Y.66..h#",
+  "###################hhl....v.M.x.......h#",
+  "###################hh7^......z....v..oh#",
+  "###################hh.j....**......x.hh#",
+  "###################hhv.J=..**....6.6.hh#",
+  "###################hh.........j......hh#",
+  "###################hhz.........R..Z2.hh#",
+  "###################hhx.........1.].l.hh#",
+  "###################hhhhvx..l..n..n.hhhh#",
+  "###################hhhhhhhhhhhhhhhhhhhh#",
+  "########################################"
+ ]
+}

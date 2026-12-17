@@ -1,0 +1,82 @@
+[
+ {
+  "id": "V_ch2b_01",
+  "speaker": "vitya",
+  "text": "Слышали? К платформе состав подали. На Март пойдём.",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 2
+ },
+ {
+  "id": "V_ch2b_02",
+  "speaker": "rec",
+  "text": "Через бронестену Марии Первой? Я видел, какие там ворота.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch2b_03",
+  "speaker": "ivan",
+  "text": "Говорят, наша смена идёт на прорыв первой. Значит, состав для нас.",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch2b_04",
+  "speaker": "rec",
+  "text": "Вань, а когда гули на вашу цитадель напали, охрана где была?",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": 1
+ },
+ {
+  "id": "V_ch2b_05",
+  "speaker": "ivan",
+  "text": "Не знаю. Помню только, что мама шкаф толкала, а в стенах уже трещало.",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch2b_06",
+  "speaker": "vitya",
+  "text": "В карауле шепчутся, будто Декрет им дорогу открыл. Грёбаные святоши.",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 2
+ },
+ {
+  "id": "V_ch2b_07",
+  "speaker": "ivan",
+  "text": "Кто сам видел, тот пусть и скажет. Я тогда пацаном был.",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch2b_08",
+  "speaker": "ivan",
+  "text": "Всё, доел. Пойду на отбой. Оставишь мне утром место у окна, Вить?",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 0
+ },
+ {
+  "id": "V_ch2b_09",
+  "speaker": "vitya",
+  "text": "На бронепоезде-то? Ладно, машинист. Доброй ночи.",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 2
+ },
+ {
+  "id": "V_ch2b_10",
+  "speaker": "rec",
+  "text": "До подъёма, Вань.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": 1
+ }
+]

@@ -1,0 +1,370 @@
+[
+ {
+  "id": "V_civ_m_01",
+  "speaker": "civ",
+  "text": "Опять грибы подорожали. Скоро за корзину сапоги отдавать будем.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": 0
+ },
+ {
+  "id": "V_civ_m_02",
+  "speaker": "civ",
+  "text": "Слыхал? На нижнем ярусе новую жилу нашли.",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_m_03",
+  "speaker": "civ",
+  "text": "Крышу бы подлатать, с потолка опять капает.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_civ_m_04",
+  "speaker": "civ",
+  "text": "Сосед обещал пилу вернуть ещё на прошлой неделе.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": 0
+ },
+ {
+  "id": "V_civ_m_05",
+  "speaker": "civ",
+  "text": "Поезд с углём снова задерживают.",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_m_06",
+  "speaker": "civ",
+  "text": "Хлеб сегодня свежий, бери, пока горячий.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_civ_m_07",
+  "speaker": "civ",
+  "text": "Сапоги совсем прохудились, надо к сапожнику.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": 0
+ },
+ {
+  "id": "V_civ_m_08",
+  "speaker": "civ",
+  "text": "Смена в шахте до полуночи, потом хоть высплюсь.",
+  "mood": "calm",
+  "voice": "denis",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_m_09",
+  "speaker": "civ",
+  "text": "Фонарь на углу опять погас. Кто масло менять будет?",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_civ_m_10",
+  "speaker": "civ",
+  "text": "Говорят, в казармах снова набирают новеньких.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": 0
+ },
+ {
+  "id": "V_civ_f_01",
+  "speaker": "civ",
+  "text": "Опять бельё не сохнет, сырость кругом.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 2
+ },
+ {
+  "id": "V_civ_f_02",
+  "speaker": "civ",
+  "text": "Дети, не бегайте у колодца!",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_civ_f_03",
+  "speaker": "civ",
+  "text": "Мука кончается, завтра пойду на рынок.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_f_04",
+  "speaker": "civ",
+  "text": "Соседка обещала рецепт грибной похлёбки.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 2
+ },
+ {
+  "id": "V_civ_f_05",
+  "speaker": "civ",
+  "text": "Свечей бы купить, а то ночи всё длиннее.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_civ_f_06",
+  "speaker": "civ",
+  "text": "Вода в колодце сегодня мутная.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_f_07",
+  "speaker": "civ",
+  "text": "Мой опять до ночи в мастерской.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 2
+ },
+ {
+  "id": "V_civ_f_08",
+  "speaker": "civ",
+  "text": "Платок совсем выцвел, надо новый сшить.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 0
+ },
+ {
+  "id": "V_civ_f_09",
+  "speaker": "civ",
+  "text": "Тише, малыш только уснул.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_f_10",
+  "speaker": "civ",
+  "text": "Пирог в печи, не забыть бы вынуть.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 2
+ },
+ {
+  "id": "V_civ_k_01",
+  "speaker": "civ",
+  "text": "Догони! Не догонишь!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_civ_k_02",
+  "speaker": "civ",
+  "text": "А мне папа деревянный меч вырезал!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_civ_k_03",
+  "speaker": "civ",
+  "text": "Мам, можно ещё погулять?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -3
+ },
+ {
+  "id": "V_civ_k_04",
+  "speaker": "civ",
+  "text": "Спорим, я до колодца первым добегу?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -2
+ },
+ {
+  "id": "V_civ_k_05",
+  "speaker": "civ",
+  "text": "Смотри, светлячок в грибах!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -4
+ },
+ {
+  "id": "V_civ_k_06",
+  "speaker": "civ",
+  "text": "Чур, я командир!",
+  "mood": "shout",
+  "voice": "irina",
+  "pitch": -3
+ },
+ {
+  "id": "V_civ_d01a",
+  "speaker": "civ",
+  "text": "Как шахта сегодня?",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_civ_d01b",
+  "speaker": "civ",
+  "text": "Жила пошла, да крепь трещит. Опять подпирать.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": 0
+ },
+ {
+  "id": "V_civ_d02a",
+  "speaker": "civ",
+  "text": "Почём у тебя сегодня мука?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_d02b",
+  "speaker": "civ",
+  "text": "Как вчера. Только меньше её стало.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_d03a",
+  "speaker": "civ",
+  "text": "Ужин скоро?",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_civ_d03b",
+  "speaker": "civ",
+  "text": "Скоро. Руки сперва вымой, шахтёр.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_d04a",
+  "speaker": "civ",
+  "text": "Ты дров принёс?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_d04b",
+  "speaker": "civ",
+  "text": "Принёс, принёс. Вон, у стены сложил.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": 0
+ },
+ {
+  "id": "V_civ_d05a",
+  "speaker": "civ",
+  "text": "Пошли к колодцу, там светлячки!",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -3
+ },
+ {
+  "id": "V_civ_d05b",
+  "speaker": "civ",
+  "text": "Мама не пускает. Ладно, только быстро!",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -3
+ },
+ {
+  "id": "V_civ_d06a",
+  "speaker": "civ",
+  "text": "Ты где так извозился?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_d06b",
+  "speaker": "civ",
+  "text": "Мы в солдат играли, мам!",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -3
+ },
+ {
+  "id": "V_civ_d07a",
+  "speaker": "civ",
+  "text": "Слыхал, сменам опять часы прибавили?",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_civ_d07b",
+  "speaker": "civ",
+  "text": "Слыхал. Король велел — куда денешься.",
+  "mood": "calm",
+  "voice": "ruslan",
+  "pitch": 0
+ },
+ {
+  "id": "V_civ_d08a",
+  "speaker": "civ",
+  "text": "Эй, малец, не путайся под ногами!",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_civ_d08b",
+  "speaker": "civ",
+  "text": "Простите, дядь!",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": -3
+ },
+ {
+  "id": "V_civ_d09a",
+  "speaker": "civ",
+  "text": "Твой-то с фронта пишет?",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_d09b",
+  "speaker": "civ",
+  "text": "Пишет. Редко только. Говорит, кормят хорошо — врёт, наверно.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ },
+ {
+  "id": "V_civ_d10a",
+  "speaker": "civ",
+  "text": "Сапоги починил, забирай.",
+  "mood": "calm",
+  "voice": "dmitri",
+  "pitch": -1
+ },
+ {
+  "id": "V_civ_d10b",
+  "speaker": "civ",
+  "text": "Спасибо! А то совсем развалились.",
+  "mood": "calm",
+  "voice": "irina",
+  "pitch": 1
+ }
+]

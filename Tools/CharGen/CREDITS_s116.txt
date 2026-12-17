@@ -1,0 +1,4 @@
+Сессия 116 — блокнот Ивана
+* Звуки блокнота S_BookOpen, S_BookClose, S_BookFlip_0..2 — Kenney «RPG Audio» (kenney.nl), лицензия CC0.
+* Рукописный шрифт Fonts\MarckScript-Regular.ttf — Marck Script (Denis Masharov), Google Fonts, лицензия SIL Open Font License 1.1 (OFL_MarckScript.txt).
+* Разворот блокнота T_UI_Notebook — сгенерирован.
